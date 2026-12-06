@@ -1,0 +1,92 @@
+{
+    "report_header": {
+        "Netlist": "netlist",
+        "Floorplan": "impl_1",
+        "Design limits": "<entire design considered>\n",
+        "Max checks": "<unlimited>",
+        "Checks found": "21",
+        "Schema Version": "1.0"
+    },
+    "tables": {
+        "Report Summary": {
+            "headers": [
+                "rule",
+                "severity",
+                "description",
+                "count",
+                "details"
+            ],
+            "data": [
+                [
+                    "AVAL-344",
+                    "Advisory",
+                    "Design_needs_USER_RAM_AVERAGE_ACTIVITY_set",
+                    "1",
+                    [
+                        "The design property USER_RAM_AVERAGE_ACTIVITY on the top-level current_design object is unset (or set to -1).  The estimated RAM_AVERAGE_ACTIVITY used for the design is 0 and assumes a worst-case switching scenario for the URAM and BRAM.  RAM activity directly impacts clock uncertainty and the RAM_AVERAGE_ACTIVITY property may not be accurate for designs that are not final.  It is recommended that the USER_RAM_AVERAGE_ACTIVITY property be specified.  Please refer to the Versal ACAP Clocking Resources Architecture Manual and the Versal ACAP Hardware, IP, and Platform Development Methodology User Guide for more information on specifying the USER_RAM_AVERAGE_ACTIVITY."
+                    ]
+                ],
+                [
+                    "CLKC-69",
+                    "Advisory",
+                    "MMCME5 not driven by IO has BUFG in feedback loop",
+                    "1",
+                    [
+                        "The MMCME5 cell <cell: bd_system_i\/clk_wizard_0\/inst\/clock_primitive_inst\/MMCME5_inst> has a BUFGCE <cell: bd_system_i\/clk_wizard_0\/inst\/clock_primitive_inst\/BUFG_clkfbin_inst> clock buffer in the feedback loop, but the clock input is not directly driven by an I\/O to create a Zero Delay Buffer Clock (a common use for having a buffer in the feedback loop). If there is no specific need for this buffer in the feedback loop (e.g. no timing paths between CLKINx\/CLKOUTx domains or low latency requirement), then it is suggested to remove that BUFG* from the feedback path. This will allow for a lower power solution and free the clock resource for other purposes."
+                    ]
+                ],
+                [
+                    "CLKC-75",
+                    "Advisory",
+                    "MMCME5 with global clock driver has no LOC",
+                    "1",
+                    [
+                        "The MMCME5 cell <cell: bd_system_i\/clk_wizard_0\/inst\/clock_primitive_inst\/MMCME5_inst> CLKIN1 or CLKIN2 pin is driven by global Clock buffer(s) <cell: bd_system_i\/CIPS_0\/inst\/pspmc_0\/inst\/buffer_pl_clk_0.PL_CLK_0_BUFG> and does not have a LOC constraint. It is recommended to LOC the MMCM and use the CLOCK_DEDICATED_ROUTE constraint on the net(s) driven by the global Clock buffer(s)."
+                    ]
+                ],
+                [
+                    "LUTAR-1",
+                    "Warning",
+                    "LUT drives async reset alert",
+                    "2",
+                    [
+                        "LUT cell <cell: bd_system_i\/Serdes1\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/state[1]_i_1>, with 2 or more inputs, drives asynchronous preset\/clear pin(s) bd_system_i\/Serdes1\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/rrst_r_reg[0]\/PRE,\nbd_system_i\/Serdes1\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/rrst_r_reg[1]\/PRE,\nbd_system_i\/Serdes1\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/rrst_r_reg[2]\/PRE\nbd_system_i\/Serdes1\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/rrst_r_reg[3]\/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.",
+                        "LUT cell <cell: bd_system_i\/Serdes2\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/state[1]_i_1>, with 2 or more inputs, drives asynchronous preset\/clear pin(s) bd_system_i\/Serdes2\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/rrst_r_reg[0]\/PRE,\nbd_system_i\/Serdes2\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/rrst_r_reg[1]\/PRE,\nbd_system_i\/Serdes2\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/rrst_r_reg[2]\/PRE\nbd_system_i\/Serdes2\/gt_quad_base_0\/inst\/ch3_rx_function_inst\/rrst_r_reg[3]\/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path."
+                    ]
+                ],
+                [
+                    "TIMING-18",
+                    "Warning",
+                    "Missing input or output delay",
+                    "10",
+                    [
+                        "An input delay is missing on PL_GPIO_tri_io[0] relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An input delay is missing on PL_GPIO_tri_io[1] relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An input delay is missing on PL_GPIO_tri_io[2] relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An input delay is missing on PL_GPIO_tri_io[3] relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An input delay is missing on PL_UART_rxd relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An output delay is missing on PL_GPIO_tri_io[0] relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An output delay is missing on PL_GPIO_tri_io[1] relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An output delay is missing on PL_GPIO_tri_io[2] relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An output delay is missing on PL_GPIO_tri_io[3] relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>.",
+                        "An output delay is missing on PL_UART_txd relative to the rising and\/or falling clock edge(s) of <clock: clk_pl_0>."
+                    ]
+                ],
+                [
+                    "TIMING-26",
+                    "Warning",
+                    "Missing clock on gigabit transceiver (GT)",
+                    "6",
+                    [
+                        "The output clock pin bd_system_i\/Serdes1\/gt_quad_base_0\/inst\/quad_inst\/CH0_RXOUTCLK does not have clock defined. Create a primary clock on the Bank106_GT_REFCLK_clk_p[0] input port in order to let Vivado auto-derive the missing GT clocks",
+                        "The output clock pin bd_system_i\/Serdes1\/gt_quad_base_0\/inst\/quad_inst\/CH0_TXOUTCLK does not have clock defined. Create a primary clock on the Bank106_GT_REFCLK_clk_p[0] input port in order to let Vivado auto-derive the missing GT clocks",
+                        "The output clock pin bd_system_i\/Serdes2\/gt_quad_base_0\/inst\/quad_inst\/CH0_RXOUTCLK does not have clock defined. Create a primary clock on the Bank200_GT_REFCLK_clk_p[0] input port in order to let Vivado auto-derive the missing GT clocks",
+                        "The output clock pin bd_system_i\/Serdes2\/gt_quad_base_0\/inst\/quad_inst\/CH0_TXOUTCLK does not have clock defined. Create a primary clock on the Bank200_GT_REFCLK_clk_p[0] input port in order to let Vivado auto-derive the missing GT clocks",
+                        "The output clock pin bd_system_i\/Serdes3\/gtwiz_versal_0\/inst\/intf_quad_map_inst\/quad_top_inst\/gt_quad_base_0_inst\/inst\/quad_inst\/CH0_RXOUTCLK does not have clock defined. Create a primary clock on the Bank206_GT_REFCLK_clk_p[0] input port in order to let Vivado auto-derive the missing GT clocks",
+                        "The output clock pin bd_system_i\/Serdes3\/gtwiz_versal_0\/inst\/intf_quad_map_inst\/quad_top_inst\/gt_quad_base_0_inst\/inst\/quad_inst\/CH0_TXOUTCLK does not have clock defined. Create a primary clock on the Bank206_GT_REFCLK_clk_p[0] input port in order to let Vivado auto-derive the missing GT clocks"
+                    ]
+                ]
+            ]
+        }
+    }
+}

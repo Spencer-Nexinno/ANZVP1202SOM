@@ -1,0 +1,21 @@
+set(sys_noc_lpddr4_ddr_memory_DDR_LOW_1 "0x800000000;0x200000000")
+set(noc_lpddr4_ddr_memory_DDR_CH_1 "0x50000000000;0x200000000")
+set(noc_lpddr4_ddr_memory_DDR_CH_2 "0x60100000000;0x200000000")
+set(CIPS_0_pspmc_0_psv_ocm_ram_0_memory_0 "0xfffc0000;0x40000")
+set(DDR sys_noc_lpddr4_ddr_memory_DDR_LOW_1)
+set(CODE sys_noc_lpddr4_ddr_memory_DDR_LOW_1)
+set(DATA sys_noc_lpddr4_ddr_memory_DDR_LOW_1)
+set(TOTAL_MEM_CONTROLLERS "sys_noc_lpddr4_ddr_memory_DDR_LOW_1;noc_lpddr4_ddr_memory_DDR_CH_1;noc_lpddr4_ddr_memory_DDR_CH_2;CIPS_0_pspmc_0_psv_ocm_ram_0_memory_0")
+set(MEMORY_SECTION "MEMORY
+{
+	psv_pmc_ram_psv_pmc_ram : ORIGIN = 0xF2000000, LENGTH = 0x20000
+	psv_r5_0_atcm_global_MEM_0 : ORIGIN = 0xFFE00000, LENGTH = 0x40000
+	psv_r5_1_atcm_global_MEM_0 : ORIGIN = 0xFFE90000, LENGTH = 0x10000
+	psv_r5_1_btcm_global_MEM_0 : ORIGIN = 0xFFEB0000, LENGTH = 0x10000
+	sys_noc_lpddr4_ddr_memory_DDR_LOW_1 : ORIGIN = 0x800000000, LENGTH = 0x200000000
+	noc_lpddr4_ddr_memory_DDR_CH_1 : ORIGIN = 0x50000000000, LENGTH = 0x200000000
+	noc_lpddr4_ddr_memory_DDR_CH_2 : ORIGIN = 0x60100000000, LENGTH = 0x200000000
+	CIPS_0_pspmc_0_psv_ocm_ram_0_memory_0 : ORIGIN = 0xfffc0000, LENGTH = 0x40000
+}")
+set(STACK_SIZE 0x2000)
+set(HEAP_SIZE 0x2000)

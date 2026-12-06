@@ -1,0 +1,23 @@
+#
+# An unexpected error has occurred (6) Aborted
+#
+Stack:
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x45cb0) [0x7a7c65245cb0]
+/usr/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c) [0x7a7c652a616c]
+/usr/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e) [0x7a7c65245b7e]
+/usr/lib/x86_64-linux-gnu/libc.so.6(abort+0x27) [0x7a7c652288ec]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/Ubuntu/libstdc++.so.6(+0x8ba13) [0x7a7c65a8ba13]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/Ubuntu/libstdc++.so.6(+0x91b86) [0x7a7c65a91b86]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/Ubuntu/libstdc++.so.6(+0x90c79) [0x7a7c65a90c79]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/Ubuntu/libstdc++.so.6(__gxx_personality_v0+0x2c5) [0x7a7c65a915c5]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/Ubuntu/libgcc_s.so.1(+0x104e3) [0x7a7c656104e3]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/Ubuntu/libgcc_s.so.1(_Unwind_Resume+0x125) [0x7a7c65610d65]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/libxv_labtools.so(+0x4125d2) [0x7a7c3e0125d2]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/libxv_labtools.so(+0x412fd1) [0x7a7c3e012fd1]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/libxv_labtools.so(+0x4132c3) [0x7a7c3e0132c3]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/libxv_labtools.so(+0x2acaaf) [0x7a7c3deacaaf]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/libxv_labtools.so(LTDTimer::runTask(LTDTimerTask*)+0x1d) [0x7a7c3e0d592d]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/libxv_labtools.so(LTDTimer::run()+0x3c8) [0x7a7c3e0d68d8]
+/opt/Xilinx/2026.1/Vivado/lib/lnx64.o/libboost_thread.so.1.72.0(+0x15629) [0x7a7c70187629]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0xa3dba) [0x7a7c652a3dba]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x13758c) [0x7a7c6533758c]

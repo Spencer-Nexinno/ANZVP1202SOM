@@ -1,0 +1,19 @@
+`ifndef __AXI4LITE_DEFS__
+`define __AXI4LITE_DEFS__
+/*-----------------------------------------------------------------------
+  ADDRESS MAP
+------------------------------------------------------------------------
+  0x000 BRIDGE_RESET
+  0x004 IP_VERSION_REG
+  0x008 INTERRUPT_STATUS
+  0x0C INTERRUPT_MASK
+------------------------------------------------------------------------*/
+// ----------------------------------------------
+// ----------------------------------------------
+
+`define BRIDGE_RESET                                  'h0
+`define IP_VERSION_REG                                'h1
+`define INTERRUPT_STATUS                              'h2
+`define INTERRUPT_MASK                                'h3
+
+`endif

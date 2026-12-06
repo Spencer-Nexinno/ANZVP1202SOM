@@ -1,0 +1,198 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Dec  6 11:50:38 2026
+| Host         : eelab02-cto running 64-bit Ubuntu 26.04.1 LTS
+| Command      : report_utilization -file bd_system_axi_intc_0_0_utilization_synth.rpt -pb bd_system_axi_intc_0_0_utilization_synth.pb
+| Design       : bd_system_axi_intc_0_0
+| Device       : xcvp1202-vsva2785-1MP-i-S
+| Speed File   : -1MP
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Netlist Logic
+2. BLOCKRAM
+3. ARITHMETIC
+4. I/O
+5. CLOCK
+6. NOC Interfaces
+7. AI Engines
+8. ADVANCED
+9. Primitives
+10. Black Boxes
+11. Instantiated Netlists
+
+1. Netlist Logic
+----------------
+
++-------------------------+------+-------+------------+-----------+-------+
+|        Site Type        | Used | Fixed | Prohibited | Available | Util% |
++-------------------------+------+-------+------------+-----------+-------+
+| Registers               |   63 |     0 |          0 |   1800448 | <0.01 |
+|   Register as Flip Flop |   63 |     0 |          0 |   1800448 | <0.01 |
+|   Register as Latch     |    0 |     0 |          0 |   1800448 |  0.00 |
+| CLB LUTs*               |   62 |     0 |          0 |    900224 | <0.01 |
+|   LUT as Logic          |   62 |     0 |          0 |    900224 | <0.01 |
+|   LUT as Memory         |    0 |     0 |          0 |    450112 |  0.00 |
+| LOOKAHEAD8              |    0 |     0 |          0 |    112528 |  0.00 |
+| Unique Control Sets     |   10 |       |          0 |    225056 | <0.01 |
++-------------------------+------+-------+------------+-----------+-------+
+* Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
+Warning! LUT value is adjusted to account for LUT combining.
+Warning! For any ECO changes, please run place_design if there are unplaced instances
+** Note: Available Control Sets calculated as Slices * 2, Review the Control Sets Report for more information regarding control sets.
+
+
+2. BLOCKRAM
+-----------
+
++--------------------------+------+-------+------------+-----------+-------+
+|         Site Type        | Used | Fixed | Prohibited | Available | Util% |
++--------------------------+------+-------+------------+-----------+-------+
+| Block RAM Tile           |    0 |     0 |          0 |      1341 |  0.00 |
+|   RAMB36E5               |    0 |     0 |          0 |      1341 |  0.00 |
+|   RAMB18E5*              |    0 |     0 |          0 |      2682 |  0.00 |
+| Block RAM Imux registers |    0 |     0 |            |           |       |
+|   Pipelining             |    0 |       |            |           |       |
+| URAM                     |    0 |     0 |          0 |       677 |  0.00 |
+| URAM Imux registers      |    0 |     0 |            |           |       |
+|   Pipelining             |    0 |       |            |           |       |
++--------------------------+------+-------+------------+-----------+-------+
+* Note: Each RAMB18 is counted as 0.5 Block RAM tiles
+
+
+3. ARITHMETIC
+-------------
+
++--------------------+------+-------+------------+-----------+-------+
+|      Site Type     | Used | Fixed | Prohibited | Available | Util% |
++--------------------+------+-------+------------+-----------+-------+
+| DSP Slices         |    0 |     0 |          0 |      3984 |  0.00 |
+|   DSP58            |    0 |     0 |            |           |       |
+|   DSPCPLX          |    0 |     0 |            |           |       |
+|   DSPFP32          |    0 |     0 |            |           |       |
+|   DSP48E5          |    0 |     0 |            |           |       |
+| DSP Imux registers |    0 |     0 |            |           |       |
+|   Pipelining       |    0 |       |            |           |       |
++--------------------+------+-------+------------+-----------+-------+
+* There are 4 DFE_CHANNELIZER bels per site, each bel contains up to 4 channelizer filters. 
+
+
+4. I/O
+------
+
++------------+------+-------+------------+-----------+-------+
+|  Site Type | Used | Fixed | Prohibited | Available | Util% |
++------------+------+-------+------------+-----------+-------+
+| Bonded IOB |    0 |     0 |          0 |       702 |  0.00 |
+|   XPIO IOB |    0 |     0 |          0 |       702 |  0.00 |
++------------+------+-------+------------+-----------+-------+
+* Note: Refer to report_io for information on MIO pins.
+
+
+5. CLOCK
+--------
+
++------------------------+------+-------+------------+-----------+-------+
+|        Site Type       | Used | Fixed | Prohibited | Available | Util% |
++------------------------+------+-------+------------+-----------+-------+
+| BUFGCE_DIV/MBUFGCE_DIV |    0 |     0 |          0 |        44 |  0.00 |
+| BUFG_PS/MBUFG_PS       |    0 |     0 |          0 |        36 |  0.00 |
+| BUFG_GT/MBUFG_GT       |    0 |     0 |          0 |       120 |  0.00 |
+| BUFGCE/MBUFGCE         |    0 |     0 |          0 |       312 |  0.00 |
+| BUFGCTRL/MBUFGCTRL*    |    0 |     0 |          0 |        88 |  0.00 |
+| BUFG_FABRIC            |    0 |     0 |          0 |       384 |  0.00 |
+| DPLL                   |    0 |     0 |          0 |        21 |  0.00 |
+| XPLL                   |    0 |     0 |          0 |        26 |  0.00 |
+| MMCM                   |    0 |     0 |          0 |        13 |  0.00 |
++------------------------+------+-------+------------+-----------+-------+
+* Note: Each used BUFGCTRL/MBUFGCTRL counts as two GLOBAL CLOCK BUFFERs. This table does not include global clocking resources, only buffer cell usage. See the Clock Utilization Report (report_clock_utilization) for detailed accounting of global clocking resource availability.
+
+
+6. NOC Interfaces
+-----------------
+
++--------------------+------+-------+------------+-----------+-------+
+|      Site Type     | Used | Fixed | Prohibited | Available | Util% |
++--------------------+------+-------+------------+-----------+-------+
+| NOC Master 512 bit |    0 |     0 |          0 |        28 |  0.00 |
+| NOC Slave 512 bit  |    0 |     0 |          0 |        28 |  0.00 |
+| NOC Master 128 bit |    0 |     0 |          0 |        10 |  0.00 |
+| NOC Slave 128 bit  |    0 |     0 |          0 |         6 |  0.00 |
++--------------------+------+-------+------------+-----------+-------+
+
+
+7. AI Engines
+-------------
+
++-----------+------+-------+------------+-----------+-------+
+| Site Type | Used | Fixed | Prohibited | Available | Util% |
++-----------+------+-------+------------+-----------+-------+
+
+
+8. ADVANCED
+-----------
+
++--------------------+------+-------+------------+-----------+-------+
+|      Site Type     | Used | Fixed | Prohibited | Available | Util% |
++--------------------+------+-------+------------+-----------+-------+
+| CPM5               |    0 |     0 |          0 |         1 |  0.00 |
+| DCMAC              |    0 |     0 |          0 |         1 |  0.00 |
+| DDRMC              |    0 |     0 |          0 |         4 |  0.00 |
+| DDRMC_RIU          |    0 |     0 |          0 |         4 |  0.00 |
+| GTME5_QUAD         |    0 |     0 |          0 |         5 |  0.00 |
+| GTYP_QUAD          |    0 |     0 |          0 |         7 |  0.00 |
+| HSC                |    0 |     0 |          0 |         1 |  0.00 |
+| MRMAC              |    0 |     0 |          0 |         2 |  0.00 |
+| NPI_NIR            |    0 |     0 |          0 |         1 |  0.00 |
+| OBUFDS_GTE5        |    0 |     0 |          0 |        14 |  0.00 |
+| OBUFDS_GTE5_ADV    |    0 |     0 |          0 |        14 |  0.00 |
+| OBUFDS_GTME5       |    0 |     0 |          0 |        10 |  0.00 |
+| OBUFDS_GTME5_ADV   |    0 |     0 |          0 |        10 |  0.00 |
+| OBUFTDS_COMP       |    0 |     0 |          0 |       351 |  0.00 |
+| PCIE50E5           |    0 |     0 |          0 |         2 |  0.00 |
+| PS9                |    0 |     0 |          0 |         1 |  0.00 |
+| BLI Registers      |    0 |     0 |          0 |     50032 |  0.00 |
+| BLI Imux Registers |    0 |     0 |            |           |       |
+|   Pipelining       |    0 |     0 |            |           |       |
+| ADVANCED Imux      |    0 |     0 |            |           |       |
++--------------------+------+-------+------------+-----------+-------+
+
+
+9. Primitives
+-------------
+
++----------+------+---------------------+
+| Ref Name | Used | Functional Category |
++----------+------+---------------------+
+| FDRE     |   61 |            Register |
+| LUT5     |   21 |                 CLB |
+| LUT3     |   21 |                 CLB |
+| LUT6     |   13 |                 CLB |
+| LUT4     |   11 |                 CLB |
+| LUT2     |   11 |                 CLB |
+| LUT1     |    2 |                 CLB |
+| FDSE     |    2 |            Register |
++----------+------+---------------------+
+
+
+10. Black Boxes
+---------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+11. Instantiated Netlists
+-------------------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+

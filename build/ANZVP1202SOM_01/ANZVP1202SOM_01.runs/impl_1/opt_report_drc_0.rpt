@@ -1,0 +1,41 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Dec  6 18:06:04 2026
+| Host         : eelab02-cto running 64-bit Ubuntu 26.04.1 LTS
+| Command      : report_drc -file opt_report_drc_0.rpt -pb opt_report_drc_0.pb -rpx opt_report_drc_0.rpx
+| Design       : ANZVP1202SOM_top
+| Device       : xcvp1202-vsva2785-1MP-i-S
+| Speed File   : -1MP
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: checkpoint_ANZVP1202SOM_top
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 1
++----------+----------+--------------------+--------+
+| Rule     | Severity | Description        | Checks |
++----------+----------+--------------------+--------+
+| NOCCHK-1 | Error    | Check NOC solution | 1      |
++----------+----------+--------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+NOCCHK-1#1 Error
+Check NOC solution  
+The NOC solution is invalid and cannot be used to generate PDI. Please run update_noc_qos TCL command to generate a new NOC solution.
+Related violations: <none>
+
+

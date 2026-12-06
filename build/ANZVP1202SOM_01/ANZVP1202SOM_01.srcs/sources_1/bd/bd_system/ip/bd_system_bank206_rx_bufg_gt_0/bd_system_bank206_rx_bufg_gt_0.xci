@@ -1,0 +1,88 @@
+{
+  "schema": "xilinx.com:schema:json_instance:1.0",
+  "ip_inst": {
+    "xci_name": "bd_system_bank206_rx_bufg_gt_0",
+    "cell_name": "Serdes3/bank206_rx_bufg_gt",
+    "component_reference": "xilinx.com:ip:bufg_gt:1.0",
+    "ip_revision": "11",
+    "gen_directory": "../../../../../../ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_bank206_rx_bufg_gt_0",
+    "parameters": {
+      "component_parameters": {
+        "Component_Name": [ { "value": "bd_system_bank206_rx_bufg_gt_0", "resolve_type": "user", "usage": "all" } ],
+        "FREQ_HZ": [ { "value": "322266000.0", "value_src": "propagated", "resolve_type": "user", "format": "float", "usage": "all" } ],
+        "LOC": [ { "value": "UNPLACED", "resolve_type": "user", "usage": "all" } ]
+      },
+      "project_parameters": {
+        "ARCHITECTURE": [ { "value": "versal", "resolve_type": "generated", "usage": "all" } ],
+        "BASE_BOARD_PART": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "BOARD_CONNECTIONS": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "DEVICE": [ { "value": "xcvp1202", "resolve_type": "generated", "usage": "all" } ],
+        "PACKAGE": [ { "value": "vsva2785", "resolve_type": "generated", "usage": "all" } ],
+        "PREFHDL": [ { "value": "VERILOG", "resolve_type": "generated", "usage": "all" } ],
+        "SILICON_REVISION": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "SIMULATOR_LANGUAGE": [ { "value": "MIXED", "resolve_type": "generated", "usage": "all" } ],
+        "SPEEDGRADE": [ { "value": "-1MP", "resolve_type": "generated", "usage": "all" } ],
+        "STATIC_POWER": [ { "value": "S", "resolve_type": "generated", "usage": "all" } ],
+        "TEMPERATURE_GRADE": [ { "value": "I", "resolve_type": "generated", "usage": "all" } ]
+      },
+      "runtime_parameters": {
+        "IPCONTEXT": [ { "value": "IP_Integrator" } ],
+        "IPREVISION": [ { "value": "11" } ],
+        "MANAGED": [ { "value": "TRUE" } ],
+        "OUTPUTDIR": [ { "value": "../../../../../../ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_bank206_rx_bufg_gt_0" } ],
+        "SELECTEDSIMMODEL": [ { "value": "" } ],
+        "SHAREDDIR": [ { "value": "../../ipshared" } ],
+        "SWVERSION": [ { "value": "2026.1" } ],
+        "SYNTHESISFLOW": [ { "value": "OUT_OF_CONTEXT" } ]
+      }
+    },
+    "boundary": {
+      "ports": {
+        "outclk": [ { "direction": "in" } ],
+        "gt_bufgtce": [ { "direction": "in", "driver_value": "1" } ],
+        "gt_bufgtcemask": [ { "direction": "in", "driver_value": "0" } ],
+        "gt_bufgtclr": [ { "direction": "in", "driver_value": "0" } ],
+        "gt_bufgtclrmask": [ { "direction": "in", "driver_value": "0" } ],
+        "gt_bufgtdiv": [ { "direction": "in", "size_left": "2", "size_right": "0", "driver_value": "0" } ],
+        "usrclk": [ { "direction": "out" } ]
+      },
+      "interfaces": {
+        "outclk": {
+          "vlnv": "xilinx.com:signal:clock:1.0",
+          "abstraction_type": "xilinx.com:signal:clock_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "FREQ_HZ": [ { "value": "322266000.0", "value_src": "ip_propagated", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "FREQ_TOLERANCE_HZ": [ { "value": "0", "value_permission": "bd", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "PHASE": [ { "value": "0.0", "value_permission": "bd", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "CLK_DOMAIN": [ { "value": "bd_system_gtwiz_versal_0_0_QUAD0_RX0_outclk", "value_src": "default_prop", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_BUSIF": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_PORT": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_RESET": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "CLK": [ { "physical_name": "outclk" } ]
+          }
+        },
+        "usrclk": {
+          "vlnv": "xilinx.com:signal:gt_usrclk:1.0",
+          "abstraction_type": "xilinx.com:signal:gt_usrclk_rtl:1.0",
+          "mode": "master",
+          "parameters": {
+            "FREQ_HZ": [ { "value": "322266000.0", "value_src": "propagated", "value_permission": "bd", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "PARENT_ID": [ { "value": "undef", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "PHASE": [ { "value": "0.0", "value_src": "propagated", "value_permission": "bd", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "CLK_DOMAIN": [ { "value": "bd_system_gtwiz_versal_0_0_QUAD0_RX0_outclk", "value_src": "propagated", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_BUSIF": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_RESET": [ { "value": "", "value_permission": "bd", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "CLK": [ { "physical_name": "usrclk" } ]
+          }
+        }
+      }
+    }
+  },
+  "checksum": "5929c870"
+}

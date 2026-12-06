@@ -20,7 +20,7 @@ set script_folder [_tcl::get_script_folder]
 ################################################################
 # Check if script is running in correct Vivado version.
 ################################################################
-set scripts_vivado_version 2025.2
+set scripts_vivado_version 2026.1
 set current_vivado_version [version -short]
 
 if { [string first $scripts_vivado_version $current_vivado_version] == -1 } {
@@ -138,6 +138,7 @@ xilinx.com:ip:smartconnect:1.0\
 xilinx.com:ip:axi_gpio:2.0\
 xilinx.com:ip:axi_uartlite:2.0\
 xilinx.com:ip:gt_quad_base:1.1\
+xilinx.com:ip:gtwiz_versal:1.0\
 xilinx.com:ip:bufg_gt:1.0\
 xilinx.com:ip:util_ds_buf:2.2\
 "
@@ -217,7 +218,7 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   # Create instance: gt_quad_base_0, and set properties
   set gt_quad_base_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:gt_quad_base:1.1 gt_quad_base_0 ]
   set_property -dict [list \
-    CONFIG.APB3_CLK_FREQUENCY {156.248437} \
+    CONFIG.APB3_CLK_FREQUENCY {100.000000} \
     CONFIG.CHANNEL_ORDERING {} \
     CONFIG.PORTS_INFO_DICT {LANE_SEL_DICT {PROT0 {RX0 RX1 RX2 RX3 TX0 TX1 TX2 TX3}} GT_TYPE GTYP REG_CONF_INTF AXI_LITE BOARD_PARAMETER { }} \
     CONFIG.PROT0_PRESET {GTYP-Ethernet_25G_RAW} \
@@ -273,6 +274,61 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   current_bd_instance $oldCurInst
 }
 
+# Hierarchical cell: Serdes3
+proc create_hier_cell_Serdes3 { parentCell nameHier } {
+
+  if { $parentCell eq "" || $nameHier eq "" } {
+     return
+  }
+
+  set parentObj [get_bd_cells $parentCell]
+  set oldCurInst [current_bd_instance .]
+  current_bd_instance $parentObj
+
+  set hier_obj [create_bd_cell -type hier $nameHier]
+  current_bd_instance $hier_obj
+
+  create_bd_intf_pin -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 Bank206_GT_REFCLK
+  create_bd_intf_pin -mode Master -vlnv xilinx.com:interface:gt_rtl:1.0 bank206_GT_Serial
+  create_bd_pin -dir I -type clk freerun_clk
+  create_bd_pin -dir I -type rst rst_in
+
+  set gtwiz_0 [create_bd_cell -type ip -vlnv xilinx.com:ip:gtwiz_versal:1.0 gtwiz_versal_0]
+  set_property -dict [list \
+    CONFIG.GT_TYPE {GTM} \
+    CONFIG.INTF0_GT_DIRECTION {DUPLEX} \
+    CONFIG.INTF0_NO_OF_LANES {4} \
+    CONFIG.INTF0_LANE_MAP {INTF0 {QUAD0_RX0 QUAD0_RX1 QUAD0_RX2 QUAD0_RX3 QUAD0_TX0 QUAD0_TX1 QUAD0_TX2 QUAD0_TX3}} \
+  ] $gtwiz_0
+  set_property CONFIG.INTF0_PRESET {GTM-NRZ_Ethernet_25G} $gtwiz_0
+
+  set util_ds_buf_0 [create_bd_cell -type ip -vlnv xilinx.com:ip:util_ds_buf:2.2 util_ds_buf_0]
+  set_property CONFIG.C_BUF_TYPE {IBUFDS_GTME5} $util_ds_buf_0
+
+  set bank206_tx_bufg_gt [create_bd_cell -type ip -vlnv xilinx.com:ip:bufg_gt:1.0 bank206_tx_bufg_gt]
+  set bank206_rx_bufg_gt [create_bd_cell -type ip -vlnv xilinx.com:ip:bufg_gt:1.0 bank206_rx_bufg_gt]
+
+  connect_bd_intf_net [get_bd_intf_pins /Serdes3/util_ds_buf_0/CLK_IN_D1] [get_bd_intf_pins /Serdes3/Bank206_GT_REFCLK]
+  connect_bd_intf_net [get_bd_intf_pins /Serdes3/gtwiz_versal_0/Quad0_GT_Serial] [get_bd_intf_pins /Serdes3/bank206_GT_Serial]
+  connect_bd_net [get_bd_pins /Serdes3/util_ds_buf_0/IBUFDS_GTME5_O] [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_GTREFCLK0]
+  connect_bd_net [get_bd_pins /Serdes3/freerun_clk] [get_bd_pins /Serdes3/gtwiz_versal_0/gtwiz_freerun_clk]
+  connect_bd_net [get_bd_pins /Serdes3/rst_in] [get_bd_pins /Serdes3/gtwiz_versal_0/INTF0_rst_all_in]
+  connect_bd_net [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_TX0_outclk] [get_bd_pins /Serdes3/bank206_tx_bufg_gt/outclk]
+  connect_bd_net [get_bd_pins /Serdes3/bank206_tx_bufg_gt/usrclk] \
+    [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_TX0_usrclk] \
+    [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_TX1_usrclk] \
+    [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_TX2_usrclk] \
+    [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_TX3_usrclk]
+  connect_bd_net [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_RX0_outclk] [get_bd_pins /Serdes3/bank206_rx_bufg_gt/outclk]
+  connect_bd_net [get_bd_pins /Serdes3/bank206_rx_bufg_gt/usrclk] \
+    [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_RX0_usrclk] \
+    [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_RX1_usrclk] \
+    [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_RX2_usrclk] \
+    [get_bd_pins /Serdes3/gtwiz_versal_0/QUAD0_RX3_usrclk]
+
+  current_bd_instance $oldCurInst
+}
+
 # Hierarchical cell: Serdes1
 proc create_hier_cell_Serdes1 { parentCell nameHier } {
 
@@ -321,7 +377,7 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   # Create instance: gt_quad_base_0, and set properties
   set gt_quad_base_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:gt_quad_base:1.1 gt_quad_base_0 ]
   set_property -dict [list \
-    CONFIG.APB3_CLK_FREQUENCY {156.248437} \
+    CONFIG.APB3_CLK_FREQUENCY {100.000000} \
     CONFIG.CHANNEL_ORDERING {} \
     CONFIG.PORTS_INFO_DICT {LANE_SEL_DICT {PROT0 {RX0 RX1 RX2 RX3 TX0 TX1 TX2 TX3}} GT_TYPE GTYP REG_CONF_INTF AXI_LITE BOARD_PARAMETER { }} \
     CONFIG.PROT0_PRESET {GTYP-Ethernet_25G_RAW} \
@@ -445,10 +501,18 @@ proc create_root_design { parentCell } {
   set PL_UART [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:uart_rtl:1.0 PL_UART ]
 
   set Bank106_GT_REFCLK [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 Bank106_GT_REFCLK ]
+  set_property CONFIG.FREQ_HZ {156250000} $Bank106_GT_REFCLK
 
   set bank200_GT_Serial [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:gt_rtl:1.0 bank200_GT_Serial ]
 
   set Bank200_GT_REFCLK [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 Bank200_GT_REFCLK ]
+  set_property CONFIG.FREQ_HZ {156250000} $Bank200_GT_REFCLK
+
+  set bank206_GT_Serial [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:gt_rtl:1.0 bank206_GT_Serial ]
+
+  set Bank206_GT_REFCLK [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 Bank206_GT_REFCLK ]
+  set_property CONFIG.FREQ_HZ {156250000} $Bank206_GT_REFCLK
+
 
 
   # Create ports
@@ -1638,7 +1702,7 @@ proc create_root_design { parentCell } {
     CONFIG.CLKOUT_MATCHED_ROUTING {false,false,false,false,false,false,false} \
     CONFIG.CLKOUT_PORT {clk_out1,clk_out2,clk_out3,clk_out4,clk_out5,clk_out6,clk_out7} \
     CONFIG.CLKOUT_REQUESTED_DUTY_CYCLE {50.000,50.000,50.000,50.000,50.000,50.000,50.000} \
-    CONFIG.CLKOUT_REQUESTED_OUT_FREQUENCY {156.250000,104.166666,312.500000,100.000,100.000,100.000,100.000} \
+    CONFIG.CLKOUT_REQUESTED_OUT_FREQUENCY {100.000,156.250000,312.500000,100.000,100.000,100.000,100.000} \
     CONFIG.CLKOUT_REQUESTED_PHASE {0.000,0.000,0.000,0.000,0.000,0.000,0.000} \
     CONFIG.CLKOUT_USED {true,false,false,false,false,false,false} \
     CONFIG.JITTER_SEL {Min_O_Jitter} \
@@ -1778,12 +1842,12 @@ proc create_root_design { parentCell } {
     CONFIG.MC_COMPONENT_DENSITY {16Gb} \
     CONFIG.MC_COMPONENT_WIDTH {x32} \
     CONFIG.MC_CONFIG_NUM {config26} \
-    CONFIG.MC_CS_WIDTH {2} \
+    CONFIG.MC_CS_WIDTH {1} \
     CONFIG.MC_DATAWIDTH {32} \
     CONFIG.MC_DM_WIDTH {4} \
     CONFIG.MC_DQS_WIDTH {4} \
     CONFIG.MC_DQ_WIDTH {32} \
-    CONFIG.MC_ECC_SCRUB_SIZE {8192} \
+    CONFIG.MC_ECC_SCRUB_SIZE {4096} \
     CONFIG.MC_F1_CASLATENCY {32} \
     CONFIG.MC_F1_CASWRITELATENCY {16} \
     CONFIG.MC_F1_LPDDR4_MR13 {0x00C0} \
@@ -1825,12 +1889,12 @@ proc create_root_design { parentCell } {
     CONFIG.MC_IP_TIMEPERIOD1 {540} \
     CONFIG.MC_LP4_CA_A_WIDTH {6} \
     CONFIG.MC_LP4_CA_B_WIDTH {6} \
-    CONFIG.MC_LP4_CKE_A_WIDTH {2} \
-    CONFIG.MC_LP4_CKE_B_WIDTH {2} \
+    CONFIG.MC_LP4_CKE_A_WIDTH {1} \
+    CONFIG.MC_LP4_CKE_B_WIDTH {1} \
     CONFIG.MC_LP4_CKT_A_WIDTH {1} \
     CONFIG.MC_LP4_CKT_B_WIDTH {1} \
-    CONFIG.MC_LP4_CS_A_WIDTH {2} \
-    CONFIG.MC_LP4_CS_B_WIDTH {2} \
+    CONFIG.MC_LP4_CS_A_WIDTH {1} \
+    CONFIG.MC_LP4_CS_B_WIDTH {1} \
     CONFIG.MC_LP4_DMI_A_WIDTH {2} \
     CONFIG.MC_LP4_DMI_B_WIDTH {2} \
     CONFIG.MC_LP4_DQS_A_WIDTH {2} \
@@ -1845,7 +1909,7 @@ proc create_root_design { parentCell } {
     CONFIG.MC_ODT_WIDTH {0} \
     CONFIG.MC_PER_RD_INTVL {0} \
     CONFIG.MC_PRE_DEF_ADDR_MAP_SEL {ROW_BANK_COLUMN} \
-    CONFIG.MC_RANK {2} \
+    CONFIG.MC_RANK {1} \
     CONFIG.MC_TCCD {8} \
     CONFIG.MC_TCCD_L {0} \
     CONFIG.MC_TCCD_L_MIN {0} \
@@ -1970,12 +2034,12 @@ proc create_root_design { parentCell } {
     CONFIG.MC_COMPONENT_DENSITY {16Gb} \
     CONFIG.MC_COMPONENT_WIDTH {x32} \
     CONFIG.MC_CONFIG_NUM {config26} \
-    CONFIG.MC_CS_WIDTH {2} \
+    CONFIG.MC_CS_WIDTH {1} \
     CONFIG.MC_DATAWIDTH {32} \
     CONFIG.MC_DM_WIDTH {4} \
     CONFIG.MC_DQS_WIDTH {4} \
     CONFIG.MC_DQ_WIDTH {32} \
-    CONFIG.MC_ECC_SCRUB_SIZE {8192} \
+    CONFIG.MC_ECC_SCRUB_SIZE {4096} \
     CONFIG.MC_F1_CASLATENCY {32} \
     CONFIG.MC_F1_CASWRITELATENCY {16} \
     CONFIG.MC_F1_LPDDR4_MR13 {0x00C0} \
@@ -2018,12 +2082,12 @@ proc create_root_design { parentCell } {
     CONFIG.MC_IP_TIMEPERIOD1 {540} \
     CONFIG.MC_LP4_CA_A_WIDTH {6} \
     CONFIG.MC_LP4_CA_B_WIDTH {6} \
-    CONFIG.MC_LP4_CKE_A_WIDTH {2} \
-    CONFIG.MC_LP4_CKE_B_WIDTH {2} \
+    CONFIG.MC_LP4_CKE_A_WIDTH {1} \
+    CONFIG.MC_LP4_CKE_B_WIDTH {1} \
     CONFIG.MC_LP4_CKT_A_WIDTH {1} \
     CONFIG.MC_LP4_CKT_B_WIDTH {1} \
-    CONFIG.MC_LP4_CS_A_WIDTH {2} \
-    CONFIG.MC_LP4_CS_B_WIDTH {2} \
+    CONFIG.MC_LP4_CS_A_WIDTH {1} \
+    CONFIG.MC_LP4_CS_B_WIDTH {1} \
     CONFIG.MC_LP4_DMI_A_WIDTH {2} \
     CONFIG.MC_LP4_DMI_B_WIDTH {2} \
     CONFIG.MC_LP4_DQS_A_WIDTH {2} \
@@ -2038,7 +2102,7 @@ proc create_root_design { parentCell } {
     CONFIG.MC_ODT_WIDTH {0} \
     CONFIG.MC_PER_RD_INTVL {0} \
     CONFIG.MC_PRE_DEF_ADDR_MAP_SEL {ROW_BANK_COLUMN} \
-    CONFIG.MC_RANK {2} \
+    CONFIG.MC_RANK {1} \
     CONFIG.MC_TCCD {8} \
     CONFIG.MC_TCCD_L {0} \
     CONFIG.MC_TCCD_L_MIN {0} \
@@ -2156,12 +2220,15 @@ proc create_root_design { parentCell } {
   set axi_uartlite_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_uartlite:2.0 axi_uartlite_0 ]
   set_property -dict [list \
     CONFIG.C_BAUDRATE {115200} \
-    CONFIG.C_S_AXI_ACLK_FREQ_HZ {156248437} \
+    CONFIG.C_S_AXI_ACLK_FREQ_HZ {100000000} \
   ] $axi_uartlite_0
 
 
   # Create instance: Serdes2
   create_hier_cell_Serdes2 [current_bd_instance .] Serdes2
+
+  # Create instance: Serdes3
+  create_hier_cell_Serdes3 [current_bd_instance .] Serdes3
 
   # Create interface connections
   connect_bd_intf_net -intf_net Bank106_GT_REFCLK_0_1 [get_bd_intf_ports Bank200_GT_REFCLK] [get_bd_intf_pins Serdes2/Bank106_GT_REFCLK]
@@ -2176,6 +2243,8 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net CIPS_0_PMC_NOC_AXI_0 [get_bd_intf_pins CIPS_0/PMC_NOC_AXI_0] [get_bd_intf_pins cips_noc/S07_AXI]
   connect_bd_intf_net -intf_net CLK_IN_D_0_1 [get_bd_intf_ports Bank106_GT_REFCLK] [get_bd_intf_pins Serdes1/Bank_GTY_REFCLK]
   connect_bd_intf_net -intf_net Serdes2_bank106_GT_Serial [get_bd_intf_ports bank200_GT_Serial] [get_bd_intf_pins Serdes2/bank106_GT_Serial]
+  connect_bd_intf_net -intf_net Serdes3_bank206_GT_Serial [get_bd_intf_ports bank206_GT_Serial] [get_bd_intf_pins Serdes3/bank206_GT_Serial]
+  connect_bd_intf_net -intf_net Serdes3_Bank206_GT_REFCLK [get_bd_intf_ports Bank206_GT_REFCLK] [get_bd_intf_pins Serdes3/Bank206_GT_REFCLK]
   connect_bd_intf_net -intf_net Serdes_GT_Serial_0 [get_bd_intf_ports bank106_GT_Serial] [get_bd_intf_pins Serdes1/bank_GTY_Serial]
   connect_bd_intf_net -intf_net axi_gpio_0_GPIO [get_bd_intf_ports PL_GPIO] [get_bd_intf_pins axi_gpio_0/GPIO]
   connect_bd_intf_net -intf_net axi_uartlite_0_UART [get_bd_intf_ports PL_UART] [get_bd_intf_pins axi_uartlite_0/UART]
@@ -2231,45 +2300,47 @@ proc create_root_design { parentCell } {
   [get_bd_pins cips_noc/aclk0] \
   [get_bd_pins proc_sys_reset_0/slowest_sync_clk] \
   [get_bd_pins smartconnect_0/aclk] \
-  [get_bd_pins Serdes2/s_axi_lite_clk]
+  [get_bd_pins Serdes2/s_axi_lite_clk] \
+  [get_bd_pins Serdes3/freerun_clk]
   connect_bd_net -net clk_wizard_0_locked  [get_bd_pins clk_wizard_0/locked] \
   [get_bd_pins proc_sys_reset_0/dcm_locked]
   connect_bd_net -net proc_sys_reset_0_peripheral_aresetn  [get_bd_pins proc_sys_reset_0/peripheral_aresetn] \
   [get_bd_pins axi_gpio_0/s_axi_aresetn] \
   [get_bd_pins axi_intc_0/s_axi_aresetn] \
   [get_bd_pins axi_uartlite_0/s_axi_aresetn] \
-  [get_bd_pins smartconnect_0/aresetn]
+  [get_bd_pins smartconnect_0/aresetn] \
+  [get_bd_pins Serdes3/rst_in]
 
   # Create address segments
-  assign_bd_address -offset 0x050000000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
-  assign_bd_address -offset 0x060100000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
-  assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
-  assign_bd_address -offset 0x050000000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_1] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
-  assign_bd_address -offset 0x060100000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_1] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
-  assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_1] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
-  assign_bd_address -offset 0x050000000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
-  assign_bd_address -offset 0x060100000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
-  assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
-  assign_bd_address -offset 0x050000000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_1] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
-  assign_bd_address -offset 0x060100000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_1] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
-  assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_1] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
-  assign_bd_address -offset 0x050000000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_2] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
-  assign_bd_address -offset 0x060100000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_2] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
-  assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_2] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
-  assign_bd_address -offset 0x050000000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_3] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
-  assign_bd_address -offset 0x060100000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_3] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
-  assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_3] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
-  assign_bd_address -offset 0x050000000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/LPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
-  assign_bd_address -offset 0x060100000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/LPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
-  assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/LPD_AXI_NOC_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
+  assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
+  assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
+  assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_1] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
+  assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_1] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_1] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
+  assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
+  assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
+  assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_1] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
+  assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_1] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_1] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
+  assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_2] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
+  assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_2] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_2] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
+  assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_3] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
+  assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_3] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_CCI_NOC_3] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
+  assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/LPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
+  assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/LPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/LPD_AXI_NOC_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
   assign_bd_address -offset 0xA4010000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_gpio_0/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4000000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_intc_0/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4020000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_uartlite_0/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4040000 -range 0x00040000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs Serdes1/gt_quad_base_0/AXI_LITE/Reg] -force
   assign_bd_address -offset 0xA4080000 -range 0x00040000 -with_name SEG_gt_quad_base_0_Reg_1 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs Serdes2/gt_quad_base_0/AXI_LITE/Reg] -force
-  assign_bd_address -offset 0x050000000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
-  assign_bd_address -offset 0x060100000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
-  assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
+  assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
+  assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
+  assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
 
 
   # Restore current instance

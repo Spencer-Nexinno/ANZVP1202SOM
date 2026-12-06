@@ -1,0 +1,56 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Dec  6 18:08:36 2026
+| Host         : eelab02-cto running 64-bit Ubuntu 26.04.1 LTS
+| Command      : report_drc -file route_report_drc_0.rpt -pb route_report_drc_0.pb -rpx route_report_drc_0.rpx
+| Design       : ANZVP1202SOM_top
+| Device       : xcvp1202-vsva2785-1MP-i-S
+| Speed File   : -1MP
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: checkpoint_ANZVP1202SOM_top
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 1
++-----------+----------+-------------------+--------+
+| Rule      | Severity | Description       | Checks |
++-----------+----------+-------------------+--------+
+| RTSTAT-10 | Warning  | No routable loads | 1      |
++-----------+----------+-------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+RTSTAT-10#1 Warning
+No routable loads  
+4572 net(s) have no routable loads. The problem bus(es) and/or net(s) are bd_system_i/CIPS_0/inst/pspmc_0/inst/apu_event_o,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/apu_event_standby_wfe[1:0],
+bd_system_i/CIPS_0/inst/pspmc_0/inst/apu_event_standby_wfi[1:0],
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_capture,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_drck,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_reset,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_runtest,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_sel,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_shift,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_tck,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_tdi,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_tms,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user1_usr_update,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user2_usr_capture,
+bd_system_i/CIPS_0/inst/pspmc_0/inst/bscan_user2_usr_drck
+ (the first 15 of 894 listed).
+Related violations: <none>
+
+

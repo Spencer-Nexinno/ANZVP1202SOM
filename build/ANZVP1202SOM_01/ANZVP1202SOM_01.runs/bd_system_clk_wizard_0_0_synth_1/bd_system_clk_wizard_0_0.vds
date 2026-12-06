@@ -1,0 +1,406 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite GOLD license has been detected. Your current license is active and will expire on Permanent.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sun Dec  6 11:48:51 2026
+# Process ID         : 155538
+# Current directory  : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_clk_wizard_0_0_synth_1
+# Command line       : vivado -log bd_system_clk_wizard_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source bd_system_clk_wizard_0_0.tcl
+# Log file           : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_clk_wizard_0_0_synth_1/bd_system_clk_wizard_0_0.vds
+# Journal file       : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_clk_wizard_0_0_synth_1/vivado.jou
+# Running On         : eelab02-cto
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 26.04.1 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13800H
+# CPU Frequency      : 3800.000 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 65633 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 74222 MB
+# Available Virtual  : 65233 MB
+#-----------------------------------------------------------
+source bd_system_clk_wizard_0_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:08 . Memory (MB): peak = 1812.070 ; gain = 278.059 ; free physical = 41333 ; free virtual = 53285
+Command: synth_design -top bd_system_clk_wizard_0_0 -part xcvp1202-vsva2785-1MP-i-S -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvp1202'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvp1202'
+INFO: [Device 21-403] Loading part xcvp1202-vsva2785-1MP-i-S
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 156938
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3396.945 ; gain = 258.852 ; free physical = 12682 ; free virtual = 24618
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'bd_system_clk_wizard_0_0' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/synth/bd_system_clk_wizard_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'bd_system_clk_wizard_0_0_clk_wiz_top' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:47]
+INFO: [Synth 8-6157] synthesizing module 'bd_system_clk_wizard_0_0_clocking_structure' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clocking_structure.v:47]
+INFO: [Synth 8-6157] synthesizing module 'MMCME5' [/opt/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:96319]
+INFO: [Synth 8-6155] done synthesizing module 'MMCME5' (0#1) [/opt/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:96319]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [/opt/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [/opt/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_clk_wizard_0_0_clocking_structure' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clocking_structure.v:47]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_clk_wizard_0_0_clk_wiz_top' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:47]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_clk_wizard_0_0' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/synth/bd_system_clk_wizard_0_0.v:53]
+WARNING: [Synth 8-3848] Net s_axi_awready in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:343]
+WARNING: [Synth 8-3848] Net s_axi_wready in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:344]
+WARNING: [Synth 8-3848] Net s_axi_bresp in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:345]
+WARNING: [Synth 8-3848] Net s_axi_bvalid in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:346]
+WARNING: [Synth 8-3848] Net s_axi_arready in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:347]
+WARNING: [Synth 8-3848] Net s_axi_rdata in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:348]
+WARNING: [Synth 8-3848] Net s_axi_rresp in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:349]
+WARNING: [Synth 8-3848] Net s_axi_rvalid in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:350]
+WARNING: [Synth 8-3848] Net clk_stop in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:379]
+WARNING: [Synth 8-3848] Net clk_glitch in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:380]
+WARNING: [Synth 8-3848] Net clk_oor in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:381]
+WARNING: [Synth 8-3848] Net interrupt in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:382]
+WARNING: [Synth 8-3848] Net locked_fb in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:403]
+WARNING: [Synth 8-3848] Net clkfb_out_p in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:408]
+WARNING: [Synth 8-3848] Net clkfb_out_n in module/entity bd_system_clk_wizard_0_0_clk_wiz_top does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_clk_wiz_top.v:409]
+INFO: [Synth 8-7129] Port clkin1_deskew in module bd_system_clk_wizard_0_0_clocking_structure is either unconnected or has no load
+INFO: [Synth 8-7129] Port clkin2_deskew in module bd_system_clk_wizard_0_0_clocking_structure is either unconnected or has no load
+INFO: [Synth 8-7129] Port clkfb1_deskew in module bd_system_clk_wizard_0_0_clocking_structure is either unconnected or has no load
+INFO: [Synth 8-7129] Port clkfb2_deskew in module bd_system_clk_wizard_0_0_clocking_structure is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awready in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wready in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_bresp[1] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_bresp[0] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_bvalid in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_arready in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[31] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[30] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[29] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[28] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[27] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[26] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[25] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[24] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[23] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[22] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[21] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[20] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[19] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[18] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[17] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[16] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[15] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[14] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[13] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[12] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[11] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[10] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[9] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[8] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[7] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[6] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[5] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[4] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[3] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[2] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[1] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rdata[0] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rresp[1] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rresp[0] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_rvalid in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_stop[3] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_stop[2] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_stop[1] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_stop[0] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_glitch[3] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_glitch[2] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_glitch[1] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_glitch[0] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_oor[3] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_oor[2] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_oor[1] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clk_oor[0] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port interrupt in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port locked_fb in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clkfb_out_p in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port clkfb_out_n in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_aclk in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_aresetn in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[10] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[9] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[8] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[7] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[6] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[5] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[4] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[3] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[2] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[1] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awaddr[0] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_awvalid in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[31] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[30] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[29] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[28] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[27] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[26] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[25] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[24] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[23] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[22] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[21] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[20] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[19] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[18] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[17] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[16] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[15] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[14] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[13] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[12] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[11] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[10] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[9] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[8] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_wdata[7] in module bd_system_clk_wizard_0_0_clk_wiz_top is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 3488.883 ; gain = 350.789 ; free physical = 11696 ; free virtual = 23639
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 3488.883 ; gain = 350.789 ; free physical = 11664 ; free virtual = 23602
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 3488.883 ; gain = 350.789 ; free physical = 11664 ; free virtual = 23602
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3496.883 ; gain = 0.000 ; free physical = 11494 ; free virtual = 23435
+INFO: [Netlist 29-17] Analyzing 2 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_ooc.xdc] for cell 'inst'
+WARNING: [Vivado 12-2489] -period contains time 10.000100 which will be rounded to 10.000 to ensure it is an integer multiple of 1 picosecond [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_ooc.xdc:9]
+create_clock: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3739.223 ; gain = 134.969 ; free physical = 9485 ; free virtual = 21436
+Finished Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_ooc.xdc] for cell 'inst'
+Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_board.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_board.xdc] for cell 'inst'
+Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0.xdc] for cell 'inst'
+Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_clk_wizard_0_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_clk_wizard_0_0_synth_1/dont_touch.xdc]
+Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_late.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_clk_wizard_0_0/bd_system_clk_wizard_0_0_late.xdc] for cell 'inst'
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3739.223 ; gain = 0.000 ; free physical = 9494 ; free virtual = 21445
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 2 instances were transformed.
+  BUFG => BUFGCE: 2 instances
+
+INFO: [Timing 38-2] Deriving generated clocks
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3750.129 ; gain = 6.938 ; free physical = 9448 ; free virtual = 21399
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3750.129 ; gain = 612.035 ; free physical = 8757 ; free virtual = 20720
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvp1202-vsva2785-1MP-i-S
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3758.133 ; gain = 620.039 ; free physical = 8757 ; free virtual = 20720
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3758.133 ; gain = 620.039 ; free physical = 8750 ; free virtual = 20712
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3758.133 ; gain = 620.039 ; free physical = 8678 ; free virtual = 20641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 3984 (col length:166)
+BRAMs: 2682 (col length: RAMB18 168 RAMB36 84)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 3758.133 ; gain = 620.039 ; free physical = 8145 ; free virtual = 20110
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 4841.012 ; gain = 1702.918 ; free physical = 7489 ; free virtual = 19459
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 4841.012 ; gain = 1702.918 ; free physical = 7488 ; free virtual = 19458
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `bd_system_clk_wizard_0_0_clk_wiz_top`
+   Worst Slack before retiming is invalid and worst slack after retiming is invalid
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `bd_system_clk_wizard_0_0_clk_wiz_top' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `bd_system_clk_wizard_0_0`
+   Worst Slack before retiming is invalid and worst slack after retiming is invalid
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `bd_system_clk_wizard_0_0' done
+
+
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:52 ; elapsed = 00:00:53 . Memory (MB): peak = 4851.027 ; gain = 1712.934 ; free physical = 7457 ; free virtual = 19427
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5816] Retiming module `bd_system_clk_wizard_0_0_clk_wiz_top`
+   Worst Slack before retiming is invalid and worst slack after retiming is invalid
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `bd_system_clk_wizard_0_0_clk_wiz_top' done
+
+
+INFO: [Synth 8-5816] Retiming module `bd_system_clk_wizard_0_0`
+   Worst Slack before retiming is invalid and worst slack after retiming is invalid
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `bd_system_clk_wizard_0_0' done
+
+
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:58 ; elapsed = 00:01:01 . Memory (MB): peak = 5064.840 ; gain = 1926.746 ; free physical = 4128 ; free virtual = 16120
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:58 ; elapsed = 00:01:01 . Memory (MB): peak = 5064.840 ; gain = 1926.746 ; free physical = 4128 ; free virtual = 16120
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:58 ; elapsed = 00:01:01 . Memory (MB): peak = 5064.840 ; gain = 1926.746 ; free physical = 4128 ; free virtual = 16120
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:58 ; elapsed = 00:01:01 . Memory (MB): peak = 5064.840 ; gain = 1926.746 ; free physical = 4128 ; free virtual = 16120
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:58 ; elapsed = 00:01:01 . Memory (MB): peak = 5064.840 ; gain = 1926.746 ; free physical = 4128 ; free virtual = 16120
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:58 ; elapsed = 00:01:01 . Memory (MB): peak = 5064.840 ; gain = 1926.746 ; free physical = 4128 ; free virtual = 16120
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     2|
+|2     |LUT1   |     1|
+|3     |MMCME5 |     1|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:59 ; elapsed = 00:01:01 . Memory (MB): peak = 5064.840 ; gain = 1926.746 ; free physical = 4128 ; free virtual = 16120
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 5064.840 ; gain = 1665.500 ; free physical = 3825 ; free virtual = 15811
+Synthesis Optimization Complete : Time (s): cpu = 00:00:59 ; elapsed = 00:01:02 . Memory (MB): peak = 5064.840 ; gain = 1926.746 ; free physical = 3825 ; free virtual = 15811
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5064.840 ; gain = 0.000 ; free physical = 3818 ; free virtual = 15804
+INFO: [Netlist 29-17] Analyzing 2 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5064.840 ; gain = 0.000 ; free physical = 8348 ; free virtual = 20319
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 2 instances were transformed.
+  BUFG => BUFGCE: 2 instances
+
+Synth Design complete | Checksum: c8d540c0
+INFO: [Common 17-83] Releasing license: Synthesis
+147 Infos, 16 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:19 ; elapsed = 00:01:20 . Memory (MB): peak = 5064.840 ; gain = 3249.129 ; free physical = 12094 ; free virtual = 24065
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3948.048; main = 3802.718; forked = 169.778
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6068.129; main = 5043.449; forked = 1039.098
+INFO: [Common 17-1381] The checkpoint '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_clk_wizard_0_0_synth_1/bd_system_clk_wizard_0_0.dcp' has been generated.
+INFO: [Ipptcl 7-1612] Added synthesis output to IP cache for IP bd_system_clk_wizard_0_0, cache-ID = c378ffb3f85678db
+INFO: [Common 17-1381] The checkpoint '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_clk_wizard_0_0_synth_1/bd_system_clk_wizard_0_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file bd_system_clk_wizard_0_0_utilization_synth.rpt -pb bd_system_clk_wizard_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 11:50:26 2026...

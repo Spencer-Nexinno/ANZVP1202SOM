@@ -1,0 +1,1617 @@
+
+*** Running vivado
+    with args -log ANZVP1202SOM_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source ANZVP1202SOM_top.tcl -notrace
+
+INFO: [Common 17-3922] A valid Vivado Design Suite GOLD license has been detected. Your current license is active and will expire on Permanent.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sun Dec  6 18:03:00 2026
+# Process ID         : 212602
+# Current directory  : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1
+# Command line       : vivado -log ANZVP1202SOM_top.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source ANZVP1202SOM_top.tcl -notrace
+# Log file           : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top.vdi
+# Journal file       : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/vivado.jou
+# Running On         : eelab02-cto
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 26.04.1 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13800H
+# CPU Frequency      : 2026.492 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 65633 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 74222 MB
+# Available Virtual  : 62570 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sun Dec  6 18:03:00 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source ANZVP1202SOM_top.tcl -notrace
+Command: open_checkpoint /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top.dcp
+INFO: [Device 21-403] Loading part xcvp1202-vsva2785-1MP-i-S
+Netlist sorting complete. Time (s): cpu = 00:00:00.23 ; elapsed = 00:00:00.23 . Memory (MB): peak = 3125.160 ; gain = 0.000 ; free physical = 41942 ; free virtual = 57672
+WARNING: [Netlist 29-1115] Found multi-term driver net: bd_system_i/Serdes3/util_ds_buf_0/U0/<const0>.
+WARNING: [Netlist 29-1115] Found multi-term driver net: bd_system_i/Serdes2/util_ds_buf_0/U0/<const0>.
+WARNING: [Netlist 29-1115] Found multi-term driver net: bd_system_i/Serdes1/util_ds_buf_0/U0/<const0>.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2026.1/data/ip'.
+INFO: [Project 1-479] Netlist was created with Vivado 2026.1
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3343.941 ; gain = 0.000 ; free physical = 41814 ; free virtual = 57530
+Reading Traffic File '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top/ANZVP1202SOM_top.nts'
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 11 insts (0 INI), 24 paths (0 INI). After Merge: 11 insts (0 INI), 24 paths (0 INI). Noc Frequency: 960 0 error slaves
+Reading NOC Solution File '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top/ANZVP1202SOM_top.ncr'
+INFO: [Constraints 18-5158] Loading Memory Image Database: /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top/ANZVP1202SOM_top_mem_image.db
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4050.484 ; gain = 0.000 ; free physical = 41127 ; free virtual = 56854
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.34 ; elapsed = 00:00:00.37 . Memory (MB): peak = 4125.359 ; gain = 74.875 ; free physical = 41036 ; free virtual = 56767
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4125.359 ; gain = 0.000 ; free physical = 41036 ; free virtual = 56767
+Read placeStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 4188.992 ; gain = 31.617 ; free physical = 41040 ; free virtual = 56762
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4188.992 ; gain = 0.000 ; free physical = 41040 ; free virtual = 56762
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.08 . Memory (MB): peak = 4188.992 ; gain = 0.000 ; free physical = 41034 ; free virtual = 56756
+Read Physdb Files: Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 4188.992 ; gain = 138.508 ; free physical = 41034 ; free virtual = 56756
+Restored from archive | CPU: 20.050000 secs | Memory: 568.588112 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 4835.484 ; gain = 787.969 ; free physical = 40351 ; free virtual = 56068
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4835.484 ; gain = 0.000 ; free physical = 40064 ; free virtual = 55891
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2026.1 (64-bit) build 6511674
+open_checkpoint: Time (s): cpu = 00:01:19 ; elapsed = 00:01:10 . Memory (MB): peak = 4835.520 ; gain = 3301.449 ; free physical = 40091 ; free virtual = 55909
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1202'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1202'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:00.89 . Memory (MB): peak = 4850.328 ; gain = 14.809 ; free physical = 40096 ; free virtual = 55899
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+
+Phase 1.1.1 Generate And Synthesize MIG/Advanced IO Wizard Cores
+INFO: [IP_Flow 19-12206] Starting IP regeneration with 7 cores.
+INFO: [Mig 66-454] Using cached IP synthesis design for IP xilinx.com:ip:noc_mc_ddr4_phy:1.0, cache-ID = 1da54d934edc2428.
+INFO: [Mig 66-454] Using cached IP synthesis design for IP xilinx.com:ip:noc_mc_ddr4_phy:1.0, cache-ID = a3d8baffc96e1f96.
+INFO: [Mig 66-454] Using cached IP synthesis design for IP xilinx.com:ip:noc_mc_ddr4_phy:1.0, cache-ID = daba6427705f96c8.
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5189.711 ; gain = 0.000 ; free physical = 40002 ; free virtual = 55812
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5220.648 ; gain = 0.000 ; free physical = 39966 ; free virtual = 55777
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5233.523 ; gain = 0.000 ; free physical = 39955 ; free virtual = 55779
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5236.523 ; gain = 0.000 ; free physical = 39903 ; free virtual = 55723
+Phase 1.1.1 Generate And Synthesize MIG/Advanced IO Wizard Cores | Checksum: 19430c7e6
+
+Time (s): cpu = 00:01:18 ; elapsed = 00:01:15 . Memory (MB): peak = 5236.523 ; gain = 104.305 ; free physical = 39899 ; free virtual = 55719
+Phase 1.1 Core Generation And Design Setup | Checksum: 19430c7e6
+
+Time (s): cpu = 00:01:18 ; elapsed = 00:01:15 . Memory (MB): peak = 5236.523 ; gain = 104.305 ; free physical = 39895 ; free virtual = 55715
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 19430c7e6
+
+Time (s): cpu = 00:01:18 ; elapsed = 00:01:15 . Memory (MB): peak = 5236.523 ; gain = 104.305 ; free physical = 39883 ; free virtual = 55703
+Phase 1 Initialization | Checksum: 19430c7e6
+
+Time (s): cpu = 00:01:18 ; elapsed = 00:01:15 . Memory (MB): peak = 5236.523 ; gain = 104.305 ; free physical = 39883 ; free virtual = 55703
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 19430c7e6
+
+Time (s): cpu = 00:01:19 ; elapsed = 00:01:15 . Memory (MB): peak = 5242.461 ; gain = 110.242 ; free physical = 39857 ; free virtual = 55677
+
+Phase 2.2 Timer Update
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-2] Deriving generated clocks
+Phase 2.2 Timer Update | Checksum: 19430c7e6
+
+Time (s): cpu = 00:01:35 ; elapsed = 00:01:29 . Memory (MB): peak = 6288.555 ; gain = 1156.336 ; free physical = 38951 ; free virtual = 54761
+Phase 2 Timer Update And Timing Data Collection | Checksum: 19430c7e6
+
+Time (s): cpu = 00:01:35 ; elapsed = 00:01:29 . Memory (MB): peak = 6288.555 ; gain = 1156.336 ; free physical = 38951 ; free virtual = 54761
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 3 AND Number of Transformed insts Created are: 3
+INFO: [Opt 31-138] Pushed 8 inverter(s) to 514 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 25ba3f5f7
+
+Time (s): cpu = 00:01:36 ; elapsed = 00:01:30 . Memory (MB): peak = 6344.582 ; gain = 1212.363 ; free physical = 38961 ; free virtual = 54765
+Retarget | Checksum: 25ba3f5f7
+INFO: [Opt 31-389] Phase Retarget created 32 cells and removed 48 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 1ecc6f796
+
+Time (s): cpu = 00:01:36 ; elapsed = 00:01:30 . Memory (MB): peak = 6344.582 ; gain = 1212.363 ; free physical = 38961 ; free virtual = 54765
+Constant propagation | Checksum: 1ecc6f796
+INFO: [Opt 31-389] Phase Constant propagation created 2 cells and removed 8 cells
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6344.582 ; gain = 0.000 ; free physical = 38960 ; free virtual = 54764
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6344.582 ; gain = 0.000 ; free physical = 38951 ; free virtual = 54776
+Phase 5 Sweep | Checksum: 23caa182b
+
+Time (s): cpu = 00:01:40 ; elapsed = 00:01:34 . Memory (MB): peak = 6344.582 ; gain = 1212.363 ; free physical = 38951 ; free virtual = 54776
+Sweep | Checksum: 23caa182b
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 734 cells
+INFO: [Opt 31-1021] In phase Sweep, 723 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+Phase 6 BUFG optimization | Checksum: 23caa182b
+
+Time (s): cpu = 00:01:43 ; elapsed = 00:01:37 . Memory (MB): peak = 6376.598 ; gain = 1244.379 ; free physical = 38948 ; free virtual = 54772
+BUFG optimization | Checksum: 23caa182b
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 23caa182b
+
+Time (s): cpu = 00:01:43 ; elapsed = 00:01:37 . Memory (MB): peak = 6376.598 ; gain = 1244.379 ; free physical = 38948 ; free virtual = 54768
+Shift Register Optimization | Checksum: 23caa182b
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Memory Optimization
+Phase 8 Memory Optimization | Checksum: 23caa182b
+
+Time (s): cpu = 00:01:43 ; elapsed = 00:01:37 . Memory (MB): peak = 6376.598 ; gain = 1244.379 ; free physical = 38947 ; free virtual = 54768
+Memory Optimization | Checksum: 23caa182b
+INFO: [Opt 31-389] Phase Memory Optimization created 0 cells and removed 0 cells
+
+Phase 9 Post Processing Netlist
+Phase 9 Post Processing Netlist | Checksum: 23caa182b
+
+Time (s): cpu = 00:01:43 ; elapsed = 00:01:37 . Memory (MB): peak = 6376.598 ; gain = 1244.379 ; free physical = 38947 ; free virtual = 54768
+Post Processing Netlist | Checksum: 23caa182b
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 48 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 10 Finalization
+
+Phase 10.1 Finalizing Design Cores and Updating Shapes
+Phase 10.1 Finalizing Design Cores and Updating Shapes | Checksum: 1f09de501
+
+Time (s): cpu = 00:01:46 ; elapsed = 00:01:39 . Memory (MB): peak = 6376.598 ; gain = 1244.379 ; free physical = 38917 ; free virtual = 54738
+
+Phase 10.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6376.598 ; gain = 0.000 ; free physical = 38917 ; free virtual = 54738
+Phase 10.2 Verifying Netlist Connectivity | Checksum: 1f09de501
+
+Time (s): cpu = 00:01:46 ; elapsed = 00:01:39 . Memory (MB): peak = 6376.598 ; gain = 1244.379 ; free physical = 38917 ; free virtual = 54738
+Phase 10 Finalization | Checksum: 1f09de501
+
+Time (s): cpu = 00:01:46 ; elapsed = 00:01:39 . Memory (MB): peak = 6376.598 ; gain = 1244.379 ; free physical = 38917 ; free virtual = 54738
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              32  |              48  |                                              0  |
+|  Constant propagation         |               2  |               8  |                                              0  |
+|  Sweep                        |               0  |             734  |                                            723  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Memory Optimization          |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             48  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1f09de501
+
+Time (s): cpu = 00:01:46 ; elapsed = 00:01:39 . Memory (MB): peak = 6376.598 ; gain = 1244.379 ; free physical = 38917 ; free virtual = 54738
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6376.598 ; gain = 0.000 ; free physical = 38917 ; free virtual = 54738
+INFO: [Common 17-83] Releasing license: Implementation
+62 Infos, 114 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:01:53 ; elapsed = 00:01:43 . Memory (MB): peak = 6376.598 ; gain = 1541.078 ; free physical = 38917 ; free virtual = 54737
+INFO: [Vivado 12-24828] Executing command : report_drc -file opt_report_drc_0.rpt -pb opt_report_drc_0.pb -rpx opt_report_drc_0.rpx
+Command: report_drc -file opt_report_drc_0.rpt -pb opt_report_drc_0.pb -rpx opt_report_drc_0.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/opt_report_drc_0.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:21 ; elapsed = 00:00:08 . Memory (MB): peak = 6496.656 ; gain = 120.059 ; free physical = 38867 ; free virtual = 54688
+generate_parallel_reports: Time (s): cpu = 00:00:21 ; elapsed = 00:00:08 . Memory (MB): peak = 6496.656 ; gain = 120.059 ; free physical = 38867 ; free virtual = 54688
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6528.672 ; gain = 0.000 ; free physical = 38872 ; free virtual = 54708
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6528.672 ; gain = 0.000 ; free physical = 38872 ; free virtual = 54708
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.03 . Memory (MB): peak = 6528.672 ; gain = 0.000 ; free physical = 38871 ; free virtual = 54708
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.51 . Memory (MB): peak = 6528.672 ; gain = 0.000 ; free physical = 38810 ; free virtual = 54653
+Wrote PlaceStorage: Time (s): cpu = 00:00:00.41 ; elapsed = 00:00:00.11 . Memory (MB): peak = 6528.672 ; gain = 0.000 ; free physical = 38809 ; free virtual = 54654
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6528.672 ; gain = 0.000 ; free physical = 38801 ; free virtual = 54647
+Wrote Device Cache: Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.11 . Memory (MB): peak = 6528.672 ; gain = 0.000 ; free physical = 38777 ; free virtual = 54646
+Write Physdb Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.9 . Memory (MB): peak = 6528.672 ; gain = 0.000 ; free physical = 38775 ; free virtual = 54645
+INFO: [Common 17-1381] The checkpoint '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1202'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1202'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+INFO: [Place 46-575] Running place_design with the Advanced Flow feature set.
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Mandatory Logic Optimization
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6560.688 ; gain = 0.000 ; free physical = 38740 ; free virtual = 54569
+Phase 1.1 Mandatory Logic Optimization | Checksum: 2a9e1d717
+----- Checksum: PlaceDB: 974e11f2 ShapeSum: 8bf7efba Design: 99e08a16 Context: ecbb4b55 
+
+Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.11 . Memory (MB): peak = 6560.688 ; gain = 32.016 ; free physical = 38740 ; free virtual = 54569
+
+Phase 1.2 Add Constraints
+
+Phase 1.2.1 Add User PBlocks
+Phase 1.2.1 Add User PBlocks | Checksum: 2a9e1d717
+----- Checksum: PlaceDB: 974e11f2 ShapeSum: 8bf7efba Design: 99e08a16 Context: ecbb4b55 
+
+Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.11 . Memory (MB): peak = 6560.688 ; gain = 32.016 ; free physical = 38745 ; free virtual = 54573
+Phase 1.2 Add Constraints | Checksum: 2a9e1d717
+----- Checksum: PlaceDB: 974e11f2 ShapeSum: 8bf7efba Design: 99e08a16 Context: ecbb4b55 
+
+Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.12 . Memory (MB): peak = 6560.688 ; gain = 32.016 ; free physical = 38745 ; free virtual = 54573
+Generating placement and routing for NoC components
+NoC TrafficSpec | Checksum: 17daa116
+NoC Constraints | Checksum: 1e601d26
+NoC Incremental Solution | Checksum: 205d62cb
+INFO: [Ipconfig 75-133] Running NoC Routing
+NoC Compiler Finished Successfully
+NoC Solution | Checksum: c927196e
+
+Phase 1.3 Build Placer Infrastructure/IO Clock Placement
+
+Phase 1.3.1 Build Netlist
+Phase 1.3.1 Build Netlist | Checksum: 2e73fb25a
+----- Checksum: PlaceDB: 7fdd2ac3 ShapeSum: 8bf7efba Design: ed95236b Context: edd57472 
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:27 . Memory (MB): peak = 6568.691 ; gain = 40.020 ; free physical = 38746 ; free virtual = 54573
+
+Phase 1.3.2 Build PBlock Handler
+Phase 1.3.2 Build PBlock Handler | Checksum: 2cac8453d
+----- Checksum: PlaceDB: 7fdd2ac3 ShapeSum: 8bf7efba Design: d11db64e Context: edd57472 
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:27 . Memory (MB): peak = 6568.691 ; gain = 40.020 ; free physical = 38746 ; free virtual = 54573
+
+Phase 1.3.3 Commit IO Placement
+Phase 1.3.3 Commit IO Placement | Checksum: 1a3e6a7be
+----- Checksum: PlaceDB: 731e450d ShapeSum: 8bf7efba Design: 0eb6bff8 Context: 9619b2ff 
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:27 . Memory (MB): peak = 6568.691 ; gain = 40.020 ; free physical = 38745 ; free virtual = 54573
+Phase 1.3 Build Placer Infrastructure/IO Clock Placement | Checksum: 10a41f78a
+----- Checksum: PlaceDB: 731e450d ShapeSum: 37fa0dee Design: 0eb6bff8 Context: 5072e497 
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:29 . Memory (MB): peak = 6568.691 ; gain = 40.020 ; free physical = 38769 ; free virtual = 54587
+INFO: [Place 30-8403] TOOL_CLOCK_DELAY_GROUP property on net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive is set to mmcm[1]_tgCDG.
+INFO: [Place 30-8403] TOOL_CLOCK_DELAY_GROUP property on net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 is set to mmcm[1]_tgCDG.
+Phase 1 Placer Initialization | Checksum: 131417a0b
+----- Checksum: PlaceDB: 731e450d ShapeSum: 37fa0dee Design: 3e5b1ac4 Context: 47ce0c4c 
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:35 . Memory (MB): peak = 6568.691 ; gain = 40.020 ; free physical = 38784 ; free virtual = 54617
+
+Phase 2 Floorplanning
+
+Phase 2.1 Build Partitions
+Phase 2.1 Build Partitions | Checksum: b5c2a7c1
+----- Checksum: Design: 3e5b1ac4 Context: 77678cfd 
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:35 . Memory (MB): peak = 6568.691 ; gain = 40.020 ; free physical = 38784 ; free virtual = 54616
+
+Phase 2.2 Coarse Floorplanning
+Phase 2.2 Coarse Floorplanning | Checksum: 6dfb6f51
+----- Checksum: Design: 3e5b1ac4 Context: 2fa0548d 
+
+Time (s): cpu = 00:00:59 ; elapsed = 00:00:36 . Memory (MB): peak = 6568.691 ; gain = 40.020 ; free physical = 38792 ; free virtual = 54616
+
+Phase 2.3 Core Floorplanning
+Phase 2.3 Core Floorplanning | Checksum: 8001b305
+----- Checksum: Design: 3e5b1ac4 Context: 41a69841 
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:40 . Memory (MB): peak = 6581.934 ; gain = 53.262 ; free physical = 38726 ; free virtual = 54555
+
+Phase 2.4 BUFG_FABRIC replication
+Phase 2.4 BUFG_FABRIC replication | Checksum: 8001b305
+----- Checksum: Design: 3e5b1ac4 Context: 41a69841 
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:40 . Memory (MB): peak = 6581.934 ; gain = 53.262 ; free physical = 38726 ; free virtual = 54555
+
+Phase 2.5 NOC Placement
+Phase 2.5 NOC Placement | Checksum: 8001b305
+----- Checksum: Design: 3e5b1ac4 Context: 41a69841 
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:40 . Memory (MB): peak = 6581.934 ; gain = 53.262 ; free physical = 38726 ; free virtual = 54554
+
+Phase 2.6 Physical Synthesis After Elfplace
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 6581.934 ; gain = 0.000 ; free physical = 38726 ; free virtual = 54554
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+---------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                 |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+---------------------------------------------------------------------------------------------------------------------------------------
+|  Shift Register to Pipeline   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                        |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+---------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.6 Physical Synthesis After Elfplace | Checksum: 8001b305
+----- Checksum: Design: 3e5b1ac4 Context: 41a69841 
+
+Time (s): cpu = 00:01:26 ; elapsed = 00:00:41 . Memory (MB): peak = 6581.934 ; gain = 53.262 ; free physical = 38726 ; free virtual = 54554
+
+Phase 2.7 Clock Region Placement
+
+Phase 2.7.1 Macro Placer
+Phase 2.7.1 Macro Placer | Checksum: 8001b305
+----- Checksum: Design: 3e5b1ac4 Context: 41a69841 
+
+Time (s): cpu = 00:01:26 ; elapsed = 00:00:41 . Memory (MB): peak = 6581.934 ; gain = 53.262 ; free physical = 38726 ; free virtual = 54554
+Phase 2.7 Clock Region Placement | Checksum: 121389075
+----- Checksum: Design: fcb2a278 Context: 2485edfd 
+
+Time (s): cpu = 00:01:28 ; elapsed = 00:00:41 . Memory (MB): peak = 6586.934 ; gain = 58.262 ; free physical = 38727 ; free virtual = 54556
+
+Phase 2.8 Commit Global Clocks
+Phase 2.8 Commit Global Clocks | Checksum: 121389075
+----- Checksum: Design: fcb2a278 Context: 2485edfd 
+
+Time (s): cpu = 00:01:28 ; elapsed = 00:00:41 . Memory (MB): peak = 6586.934 ; gain = 58.262 ; free physical = 38727 ; free virtual = 54556
+
+Phase 2.9 Deposit Clock Trees to Estimator
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y0.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-9882] Loading clock Vtree routing template for device xcvp1202.
+INFO: [Constraints 18-11903] Loading Contained Vtree config file : ClockVTree_smaxContained.cfg with revision : 2025.10.08
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y0.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y0.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes1/bank106_rx_bufg_gt/inst/usrclk at Clock Region : X0Y4 with EXTENT_Y4_Y4.LOAD_Y4.TRACK_6 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes1/bank106_tx_bufg_gt/inst/usrclk at Clock Region : X0Y4 with EXTENT_Y4_Y4.LOAD_Y4.TRACK_17 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes2/bank106_rx_bufg_gt/inst/usrclk at Clock Region : X9Y1 with EXTENT_Y1_Y1.LOAD_Y1.TRACK_23 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes2/bank106_tx_bufg_gt/inst/usrclk at Clock Region : X9Y1 with EXTENT_Y1_Y1.LOAD_Y1.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes3/bank206_rx_bufg_gt/inst/usrclk at Clock Region : X9Y4 with EXTENT_Y4_Y4.LOAD_Y4.TRACK_4 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes3/bank206_tx_bufg_gt/inst/usrclk at Clock Region : X9Y4 with EXTENT_Y4_Y4.LOAD_Y4.TRACK_5 is loading from the config file ClockVTree_smaxContained.cfg
+Phase 2.9 Deposit Clock Trees to Estimator | Checksum: 121389075
+----- Checksum: Design: fcb2a278 Context: 2485edfd 
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:44 . Memory (MB): peak = 6810.684 ; gain = 282.012 ; free physical = 38500 ; free virtual = 54318
+
+Phase 2.10 Physical Synthesis After Floorplan
+
+Starting Post FP PSIP Lite Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6810.684 ; gain = 0.000 ; free physical = 38501 ; free virtual = 54319
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6810.684 ; gain = 0.000 ; free physical = 38501 ; free virtual = 54319
+INFO: [Physopt 32-943] No candidate net found for forward retiming.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-943] No candidate net found for backward retiming.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 6810.684 ; gain = 0.000 ; free physical = 38505 ; free virtual = 54329
+INFO: [Physopt 32-670] No setup violation found.  Equivalent Driver Rewiring was not performed.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6810.684 ; gain = 0.000 ; free physical = 38505 ; free virtual = 54329
+INFO: [Physopt 32-1359] No control set reduced for control set optimization
+INFO: [Physopt 32-1360] Optimized 0 flops during control set optimization
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 6810.684 ; gain = 0.000 ; free physical = 38491 ; free virtual = 54319
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 6810.684 ; gain = 0.000 ; free physical = 38497 ; free virtual = 54325
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Equivalent Driver Rewiring                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Post Floorplan Control Set                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |              0  |                     0  |           0  |           4  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.66 . Memory (MB): peak = 6810.684 ; gain = 0.000 ; free physical = 38497 ; free virtual = 54325
+Phase 2.10 Physical Synthesis After Floorplan | Checksum: 13fdc3c0b
+----- Checksum: Design: cc467b4e Context: 7395c0bd 
+
+Time (s): cpu = 00:01:32 ; elapsed = 00:00:45 . Memory (MB): peak = 6810.684 ; gain = 282.012 ; free physical = 38497 ; free virtual = 54325
+
+Phase 2.11 BI Inserter
+
+Phase 2.11.1 Macro Placer
+Phase 2.11.1 Macro Placer | Checksum: 13fdc3c0b
+----- Checksum: Design: cc467b4e Context: 7395c0bd 
+
+Time (s): cpu = 00:01:32 ; elapsed = 00:00:45 . Memory (MB): peak = 6810.684 ; gain = 282.012 ; free physical = 38497 ; free virtual = 54325
+Phase 2.11 BI Inserter | Checksum: 1b6d6d132
+----- Checksum: Design: cc467b4e Context: ea9055e4 
+
+Time (s): cpu = 00:01:33 ; elapsed = 00:00:45 . Memory (MB): peak = 6810.684 ; gain = 282.012 ; free physical = 38503 ; free virtual = 54331
+Phase 2 Floorplanning | Checksum: 1b6d6d132
+----- Checksum: Design: cc467b4e Context: ea9055e4 
+
+Time (s): cpu = 00:01:33 ; elapsed = 00:00:45 . Memory (MB): peak = 6810.684 ; gain = 282.012 ; free physical = 38503 ; free virtual = 54331
+
+Phase 3 Global Placement
+
+Phase 3.1 Core Global Placement
+Phase 3.1 Core Global Placement | Checksum: 1af3b01a4
+----- Checksum: Design: cc467b4e Context: e2f48656 
+
+Time (s): cpu = 00:05:30 ; elapsed = 00:01:21 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37500 ; free virtual = 53332
+Phase 3 Global Placement | Checksum: 1af3b01a4
+----- Checksum: Design: cc467b4e Context: e2f48656 
+
+Time (s): cpu = 00:05:30 ; elapsed = 00:01:22 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37500 ; free virtual = 53332
+
+***   Global Placement Summary   ***
+
+SLR0:
+
+Post_GP Estimated Congestion
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     1.12|      1x1|     1.00|      4x4|     1.04|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     1.00|      1x1|     1.00|      4x4|     1.03|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.25|      8x8|     1.81|      4x4|     1.66|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.89|      8x8|     1.22|      4x4|     1.41|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   31352000 =   18755500 +   12596500, avg : 1612.42543 = 964.590619 + 647.834808  num:   19444
+
+
+Phase 4 Detailed Placement
+
+Phase 4.1 Multi-Slice Object Legalization
+Phase 4.1 Multi-Slice Object Legalization | Checksum: 1a332c5ba
+----- Checksum: Design: cc467b4e Context: d6ec4a6c 
+
+Time (s): cpu = 00:05:31 ; elapsed = 00:01:22 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37499 ; free virtual = 53332
+
+Phase 4.2 Macro Placer
+Phase 4.2 Macro Placer | Checksum: 1a332c5ba
+----- Checksum: Design: cc467b4e Context: d6ec4a6c 
+
+Time (s): cpu = 00:05:31 ; elapsed = 00:01:22 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37499 ; free virtual = 53332
+
+Phase 4.3 Slice Legalization
+Phase 4.3 Slice Legalization | Checksum: 10ff8ee88
+----- Checksum: Design: cc467b4e Context: 43b2733a 
+
+Time (s): cpu = 00:05:31 ; elapsed = 00:01:22 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37501 ; free virtual = 53334
+
+Phase 4.4 Slice Swap
+Phase 4.4 Slice Swap | Checksum: 148c6cda5
+----- Checksum: Design: cc467b4e Context: 7c805257 
+
+Time (s): cpu = 00:05:33 ; elapsed = 00:01:23 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37501 ; free virtual = 53334
+Phase 4 Detailed Placement | Checksum: d2c02a02
+----- Checksum: Design: cc467b4e Context: 0679aeb4 
+
+Time (s): cpu = 00:05:33 ; elapsed = 00:01:23 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37501 ; free virtual = 53333
+
+***   Detailed Placement Summary   ***
+
+SLR0:
+
+Post_DP Estimated Congestion
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     1.12|      1x1|     1.00|      4x4|     1.04|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     1.00|      1x1|     1.00|      4x4|     1.03|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.25|      8x8|     1.81|      4x4|     1.66|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.89|      8x8|     1.22|      4x4|     1.41|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   31387500 =   18773100 +   12614400, avg : 1614.25118 = 965.495783 +   648.7554  num:   19444
+
+
+Phase 5 Post Place Optimization
+
+Phase 5.1 Core Post Place Optimization
+Phase 5.1 Core Post Place Optimization | Checksum: 13349f845
+----- Checksum: Design: cc467b4e Context: 67037cf7 
+
+Time (s): cpu = 00:05:34 ; elapsed = 00:01:23 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37503 ; free virtual = 53336
+
+Phase 5.2 LUT FF Alignment
+Phase 5.2 LUT FF Alignment | Checksum: 193d45c8b
+----- Checksum: Design: cc467b4e Context: c78de13d 
+
+Time (s): cpu = 00:05:34 ; elapsed = 00:01:23 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37503 ; free virtual = 53336
+
+Phase 5.3 Leaf Clock and CLE Clock Legalization
+Phase 5.3 Leaf Clock and CLE Clock Legalization | Checksum: 193d45c8b
+----- Checksum: Design: cc467b4e Context: c78de13d 
+
+Time (s): cpu = 00:05:34 ; elapsed = 00:01:23 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37498 ; free virtual = 53330
+Phase 5 Post Place Optimization | Checksum: 193d45c8b
+----- Checksum: Design: cc467b4e Context: c78de13d 
+
+Time (s): cpu = 00:05:34 ; elapsed = 00:01:23 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37498 ; free virtual = 53330
+
+Phase 6 Commit Placement
+Phase 6 Commit Placement | Checksum: 215558637
+----- Checksum: PlaceDB: 49871bbe ShapeSum: 37fa0dee Design: cc467b4e Context: c78de13d 
+
+Time (s): cpu = 00:05:35 ; elapsed = 00:01:24 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37497 ; free virtual = 53329
+
+Phase 7 Place Remaining
+Phase 7 Place Remaining | Checksum: 00000000
+
+Time (s): cpu = 00:05:35 ; elapsed = 00:01:24 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37497 ; free virtual = 53329
+
+Phase 8 BUFG_FABRIC Optimization
+INFO: [Implflow 47-2863] found 0 net candidate(s) for BUFG_FABRIC optimization as follows:
+INFO: [Implflow 47-2862] Number of candidate nets identified for BUFG_FABRIC optimization: 0, inserted nets: 0, replicated nets: 0, skipped nets due to netlist constraints: 0, deleted nets due to timing degradation: 0
+Phase 8 BUFG_FABRIC Optimization | Checksum: 15e492e61
+----- Checksum: Design: cc467b4e Context: 9202b313 
+
+Time (s): cpu = 00:05:36 ; elapsed = 00:01:24 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37496 ; free virtual = 53329
+
+Phase 9 Deposit Clock Trees to RouteDB
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y0.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_1 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y0.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive at Clock Region : X5Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes1/bank106_rx_bufg_gt/inst/usrclk at Clock Region : X0Y4 with EXTENT_Y4_Y4.LOAD_Y4.TRACK_6 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes1/bank106_tx_bufg_gt/inst/usrclk at Clock Region : X0Y4 with EXTENT_Y4_Y4.LOAD_Y4.TRACK_17 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes2/bank106_rx_bufg_gt/inst/usrclk at Clock Region : X9Y1 with EXTENT_Y1_Y1.LOAD_Y1.TRACK_23 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes2/bank106_tx_bufg_gt/inst/usrclk at Clock Region : X9Y1 with EXTENT_Y1_Y1.LOAD_Y1.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes3/bank206_rx_bufg_gt/inst/usrclk at Clock Region : X9Y4 with EXTENT_Y4_Y4.LOAD_Y4.TRACK_4 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net bd_system_i/Serdes3/bank206_tx_bufg_gt/inst/usrclk at Clock Region : X9Y4 with EXTENT_Y4_Y4.LOAD_Y4.TRACK_5 is loading from the config file ClockVTree_smaxContained.cfg
+Phase 9 Deposit Clock Trees to RouteDB | Checksum: 15e492e61
+----- Checksum: Design: cc467b4e Context: 9202b313 
+
+Time (s): cpu = 00:05:36 ; elapsed = 00:01:25 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37530 ; free virtual = 53352
+
+Phase 10 Update Clock Tree Type and Deposit
+Phase 10 Update Clock Tree Type and Deposit | Checksum: 15e492e61
+----- Checksum: Design: cc467b4e Context: 9202b313 
+
+Time (s): cpu = 00:05:36 ; elapsed = 00:01:25 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37530 ; free virtual = 53351
+
+Phase 11 Placer Reporting
+INFO: [Implflow 47-2776] Post-Placement Estimated Congestion
+SLR0:
+
+Post_Placement Estimated Congestion
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     1.12|      1x1|     1.00|      4x4|     1.04|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     1.00|      1x1|     1.00|      4x4|     1.03|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.25|      8x8|     1.81|      4x4|     1.66|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.89|      8x8|     1.22|      4x4|     1.41|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   31387500 =   18773100 +   12614400, avg : 1599.52607 =  956.68858 + 642.837487  num:   19623
+
+Phase 11 Placer Reporting | Checksum: dddfde0c
+----- Checksum: Design: cc467b4e Context: 119962be 
+
+Time (s): cpu = 00:05:37 ; elapsed = 00:01:25 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37533 ; free virtual = 53354
+Ending Placer Task | Checksum: 1203cf84a
+
+Time (s): cpu = 00:05:37 ; elapsed = 00:01:25 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37532 ; free virtual = 53354
+141 Infos, 114 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:05:57 ; elapsed = 00:01:36 . Memory (MB): peak = 7989.598 ; gain = 1460.926 ; free physical = 37532 ; free virtual = 53353
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file place_report_control_sets_0.rpt
+report_control_sets: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.26 . Memory (MB): peak = 8005.605 ; gain = 0.000 ; free physical = 37534 ; free virtual = 53347
+INFO: [Vivado 12-24828] Executing command : report_utilization -file place_report_utilization_0.rpt -pb place_report_utilization_0.pb
+INFO: [Vivado 12-24828] Executing command : report_io -file place_report_io_0.rpt
+report_io: Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 8005.605 ; gain = 0.000 ; free physical = 37504 ; free virtual = 53317
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37444 ; free virtual = 53284
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37436 ; free virtual = 53279
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.02 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37428 ; free virtual = 53273
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.51 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37406 ; free virtual = 53253
+Wrote PlaceStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.31 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37395 ; free virtual = 53254
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.01 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37395 ; free virtual = 53255
+Wrote Device Cache: Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.11 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37363 ; free virtual = 53246
+Write Physdb Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37363 ; free virtual = 53246
+INFO: [Common 17-1381] The checkpoint '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top_placed.dcp' has been generated.
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1202'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1202'
+
+Starting Initial Update Timing Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:03 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37448 ; free virtual = 53294
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 3.446 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+153 Infos, 114 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37456 ; free virtual = 53309
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37456 ; free virtual = 53309
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.03 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37455 ; free virtual = 53310
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.44 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37449 ; free virtual = 53311
+Wrote PlaceStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.3 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37447 ; free virtual = 53316
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37444 ; free virtual = 53314
+Wrote Device Cache: Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.1 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37412 ; free virtual = 53305
+Write Physdb Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.96 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37404 ; free virtual = 53297
+INFO: [Common 17-1381] The checkpoint '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top_physopt.dcp' has been generated.
+Command: route_design
+INFO: [Vivado_Tcl 4-2300] Running route_design with the Advanced Flow feature set.
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1202'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1202'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+DB_checksum | Checksum: 1203cf84a
+----- Checksum: PlaceDB: 49871bbe ConstDB: 00000000 ShapeSum: 37fa0dee RouteDB: 9ebbce9e 
+Nodegraph reading from file.  Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37497 ; free virtual = 53349
+blockXpioLogicUnsafePins summary: blockedNodes=0 blockedDueToOnlyG1=0 blockedDueToOnlyG2=0 mixedGroupSites=0
+Post Restoration Checksum: NetGraph: db5abdd1 | NumContArr: 18786d7e | Constraints: 3974abb1 | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 1eff0d19d
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:06 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37455 ; free virtual = 53311
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 1eff0d19d
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:06 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37454 ; free virtual = 53311
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 1eff0d19d
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:06 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37454 ; free virtual = 53311
+
+Phase 2.3 Global Clock Net Routing
+ Number of Nodes with overlaps = 0
+Phase 2.3 Global Clock Net Routing | Checksum: 190216682
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:11 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37399 ; free virtual = 53260
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 183fd59ee
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:13 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37428 ; free virtual = 53289
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.629  | TNS=0.000  | WHS=0.011  | THS=0.000  |
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 15236
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 11354
+  Number of Partially Routed Nets     = 3882
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 1ddeca9f3
+
+Time (s): cpu = 00:01:03 ; elapsed = 00:00:19 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37274 ; free virtual = 53149
+
+Phase 3 Global Routing
+
+Phase 3.1 SLL Assignment
+Phase 3.1 SLL Assignment | Checksum: 1ddeca9f3
+
+Time (s): cpu = 00:01:03 ; elapsed = 00:00:19 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37274 ; free virtual = 53149
+Phase 3 Global Routing | Checksum: 1ddeca9f3
+
+Time (s): cpu = 00:01:03 ; elapsed = 00:00:19 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37279 ; free virtual = 53154
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 181e40d73
+
+Time (s): cpu = 00:01:12 ; elapsed = 00:00:21 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37320 ; free virtual = 53174
+Phase 4 Initial Routing | Checksum: 1457ccc13
+
+Time (s): cpu = 00:01:12 ; elapsed = 00:00:21 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37320 ; free virtual = 53174
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 315
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.363  | TNS=0.000  | WHS=0.037  | THS=0.000  |
+
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.363  | TNS=0.000  | WHS=0.037  | THS=0.000  |
+
+Phase 5.1 Global Iteration 0 | Checksum: 19806a984
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:26 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37385 ; free virtual = 53249
+
+Phase 5.2 Additional Iteration for Hold
+Phase 5.2 Additional Iteration for Hold | Checksum: 1281223f1
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:26 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37385 ; free virtual = 53248
+Phase 5 Rip-up And Reroute | Checksum: 1281223f1
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:26 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37385 ; free virtual = 53248
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+Phase 6.1 Delay CleanUp | Checksum: 1281223f1
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:26 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37385 ; free virtual = 53248
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 1281223f1
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:26 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37385 ; free virtual = 53248
+Phase 6 Delay and Skew Optimization | Checksum: 1281223f1
+
+Time (s): cpu = 00:01:30 ; elapsed = 00:00:26 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37385 ; free virtual = 53248
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.363  | TNS=0.000  | WHS=0.037  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 17baa5a9d
+
+Time (s): cpu = 00:01:31 ; elapsed = 00:00:26 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37380 ; free virtual = 53254
+Phase 7 Post Hold Fix | Checksum: 17baa5a9d
+
+Time (s): cpu = 00:01:31 ; elapsed = 00:00:26 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37380 ; free virtual = 53254
+
+Phase 8 Leaf Clock Prog Delay Opt
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=3.363  | TNS=0.000  | WHS=0.037  | THS=0.000  |
+
+Phase 8 Leaf Clock Prog Delay Opt | Checksum: 17baa5a9d
+
+Time (s): cpu = 00:01:31 ; elapsed = 00:00:27 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37380 ; free virtual = 53254
+
+Phase 9 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.161891 %
+  Global Horizontal Routing Utilization  = 0.197665 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 9 Route finalize | Checksum: 17baa5a9d
+
+Time (s): cpu = 00:01:33 ; elapsed = 00:00:27 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37376 ; free virtual = 53254
+
+Phase 10 Verifying routed nets
+
+ Verification completed successfully
+Phase 10 Verifying routed nets | Checksum: 17baa5a9d
+
+Time (s): cpu = 00:01:33 ; elapsed = 00:00:27 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37376 ; free virtual = 53254
+
+Phase 11 Depositing Routes
+Phase 11 Depositing Routes | Checksum: 143ca2aa1
+
+Time (s): cpu = 00:01:37 ; elapsed = 00:00:28 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37361 ; free virtual = 53242
+
+Phase 12 Post Process Routing
+Phase 12 Post Process Routing | Checksum: 143ca2aa1
+
+Time (s): cpu = 00:01:37 ; elapsed = 00:00:28 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37360 ; free virtual = 53241
+
+Phase 13 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=3.363  | TNS=0.000  | WHS=0.037  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 13 Post Router Timing | Checksum: 143ca2aa1
+
+Time (s): cpu = 00:01:37 ; elapsed = 00:00:28 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37360 ; free virtual = 53241
+Total Elapsed time in route_design: 28.26 secs
+
+Phase 14 Post-Route Event Processing
+Phase 14 Post-Route Event Processing | Checksum: 13f5dadad
+
+Time (s): cpu = 00:01:37 ; elapsed = 00:00:28 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37360 ; free virtual = 53241
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 13f5dadad
+
+Time (s): cpu = 00:01:38 ; elapsed = 00:00:28 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37360 ; free virtual = 53241
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+167 Infos, 114 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:01:38 ; elapsed = 00:00:29 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37148 ; free virtual = 53029
+INFO: [Vivado 12-24828] Executing command : report_drc -file route_report_drc_0.rpt -pb route_report_drc_0.pb -rpx route_report_drc_0.rpx
+Command: report_drc -file route_report_drc_0.rpt -pb route_report_drc_0.pb -rpx route_report_drc_0.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/route_report_drc_0.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:24 ; elapsed = 00:00:09 . Memory (MB): peak = 8013.609 ; gain = 0.000 ; free physical = 37199 ; free virtual = 53094
+INFO: [Vivado 12-24828] Executing command : report_methodology -file route_report_methodology_0.rpt -pb route_report_methodology_0.pb -rpx route_report_methodology_0.rpx
+Command: report_methodology -file route_report_methodology_0.rpt -pb route_report_methodology_0.pb -rpx route_report_methodology_0.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/route_report_methodology_0.rpt.
+report_methodology completed successfully
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -report_unconstrained -file route_report_timing_summary_0.rpt -pb route_report_timing_summary_0.pb -rpx route_report_timing_summary_0.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1MP, Temperature grade: I, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24838] Running report commands "report_bus_skew, report_route_status" in parallel.
+Running report generation with 2 threads.
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file route_report_bus_skew_0.rpt -pb route_report_bus_skew_0.pb -rpx route_report_bus_skew_0.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1MP, Temperature grade: I, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24828] Executing command : report_route_status -file route_report_route_status_0.rpt -pb route_report_route_status_0.pb
+INFO: [Vivado 12-24828] Executing command : report_power -file route_report_power_0.rpt -pb route_report_power_summary_0.pb -rpx route_report_power_0.rpx
+Command: report_power -file route_report_power_0.rpt -pb route_report_power_summary_0.pb -rpx route_report_power_0.rpx
+INFO: [Power 33-23] Power model is not available for IO_VREF[0].I_VREF
+INFO: [Power 33-23] Power model is not available for u_ddrmc_riu
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Designutils 20-5774] No environmental constraints detected, worst case junction temperature (Tj) will be used, this will not impact the dynamic power estimate but will impact the static power shown.
+To more accurately reflect the environmental and thermal operating condition of the application the following constraints should be applied, to reflect the applications specifications:
+   set_operating_conditions -ambient_temp 25
+   set_operating_conditions -thetaja 1.0
+
+Where Ambient Temperature is defined as degrees Celsius and Theta Ja is the effectiveness of the thermal solution described as C/W to represent the rise in junction temperature for every watt dissipated
+To set the junction temperature to a specific value the following constraint should be used:
+   set_operating_conditions -junction_temp 25
+
+For the Versal architecture, a default junction temperature of 100C is assumed when no environmental conditions are set (Ta/Tj/TJA).
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+187 Infos, 116 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:30 ; elapsed = 00:00:14 . Memory (MB): peak = 8064.699 ; gain = 51.090 ; free physical = 37616 ; free virtual = 53468
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file route_report_clock_utilization_0.rpt
+report_clock_utilization: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37574 ; free virtual = 53436
+generate_parallel_reports: Time (s): cpu = 00:01:23 ; elapsed = 00:00:38 . Memory (MB): peak = 8064.699 ; gain = 51.090 ; free physical = 37574 ; free virtual = 53436
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37575 ; free virtual = 53447
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37575 ; free virtual = 53447
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.02 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37574 ; free virtual = 53447
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.54 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37569 ; free virtual = 53452
+Wrote PlaceStorage: Time (s): cpu = 00:00:00.9 ; elapsed = 00:00:00.32 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37560 ; free virtual = 53450
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.01 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37552 ; free virtual = 53443
+Wrote Device Cache: Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.12 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37528 ; free virtual = 53442
+Write Physdb Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37528 ; free virtual = 53443
+INFO: [Common 17-1381] The checkpoint '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top_routed.dcp' has been generated.
+Command: write_device_image -force ANZVP1202SOM_top.pdi
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1202'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1202'
+Running DRC as a precondition to command write_device_image
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+Pre-Bitgen DRC checks complete. Time (s): cpu = 00:00:22 ; elapsed = 00:00:28 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37700 ; free virtual = 53548
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+Integrating Hard IP ELF/MEM with the PDI.
+INFO: [Constraints 18-5160] Reading Static MEM File '_mem_tmp.mem' for cell 'bd_system_i/noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_ddrmc_main'
+INFO: [Constraints 18-5160] Reading Static MEM File '_mem_tmp.mem' for cell 'bd_system_i/noc_lpddr4/inst/MC1_ddrc/inst/noc_ddr4_phy/inst/u_ddrmc_main'
+INFO: [Constraints 18-5160] Reading Static MEM File '_mem_tmp.mem' for cell 'bd_system_i/sys_noc_lpddr4/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_ddrmc_main'
+Generating PS PMC files.
+INFO: [Designutils 20-5748] Running write_device_image with 8 threads.
+Initializing bitstream generation complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 8064.699 ; gain = 0.000 ; free physical = 37614 ; free virtual = 53473
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+INFO: [Bitstream 40-812] Reading NPI Startup sequence definitions
+INFO: [Bitstream 40-811] Reading NPI Shutdown sequence definitions
+INFO: [Bitstream 40-810] Reading NPI Preconfig sequence definitions
+Creating bitstream...
+Creating bitstream...
+INFO: [Bitstream 40-283] Bitstream size = 7964544 bits
+Writing CDO partition ./ANZVP1202SOM_top.rcdo...
+Writing NPI partition ./ANZVP1202SOM_top.rnpi...
+Generate Bitstream complete. Time (s): cpu = 00:02:03 ; elapsed = 00:00:57 . Memory (MB): peak = 8899.895 ; gain = 835.195 ; free physical = 36981 ; free virtual = 52846
+Generating bif file ANZVP1202SOM_top.bif for base design.
+INFO: [SDTGen-1] Generating System Device Tree (SDT)...
+/opt/Xilinx/2026.1/Vivado/bin/sdtgen -eval "set_dt_param -dir ./.Xil/Vivado-212602-eelab02-cto/SDT -xsa ./.Xil/Vivado-212602-eelab02-cto/HWDEF/pspmc.hwdef -domain pmc; generate_sdt"
+INFO: [Hsi 55-2053] elapsed time for repository (/opt/Xilinx/2026.1/data/embeddedsw) loading 0 seconds
+hsi::open_hw_design: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 639.523 ; gain = 127.523 ; free physical = 36735 ; free virtual = 52599
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_1 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_2 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_3 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_4 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_5 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_6 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_7 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_8 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_9 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_10 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_11 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_12 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_13 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_14 in the soc specific dtsi file
+WARNING: Add the node for CIPS_0_pspmc_0_psv_pmc_cfi_cframe_bcast in the soc specific dtsi file
+
+INFO: [SDTGen-3] SDT generated successfully at: ./.Xil/Vivado-212602-eelab02-cto/SDT/system-top.dts
+INFO: [Hsi 55-2204] SDT generation using SDTGen took time: 12.25000012.0100000.410000
+INFO: [Lopper-1] Generating Versal PLM Application Using Lopper
+INFO: [Lopper-3] This process will create the BSP and APP and then build the APP to generate the Versal PLM application.
+bash /opt/Xilinx/2026.1/data/versal/lopper_env/gen_app.sh ./.Xil/Vivado-212602-eelab02-cto versal_plm psv_pmc_0
+[Lopper]: Setting the Repositories paths from: /opt/Xilinx/2026.1/data/embeddedsw
+[INFO]: Initializing repositories
+[INFO]: Successfully set the EmbeddedSW path, refer .repo.yaml for more details.
+[Lopper]: Creating the BSP at ./.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp
+[Lopper]: /opt/Xilinx/2026.1/Vivado/bin/empyro create_bsp -t versal_plm -w ./.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp -s ./.Xil/Vivado-212602-eelab02-cto/SDT/system-top.dts -p psv_pmc_0
+[INFO]: Validating inputs
+[INFO]: Starting domain creation
+[INFO]: Generating Domain-specific DTS for psv_pmc_0
+[INFO]: Generating required metadata from domain specific DT
+[INFO]: Found cmake at /opt/Xilinx/2026.1/Vivado/tps/lnx64/cmake-4.0.1/bin/cmake
+[INFO]: cmake version: cmake version 4.0.1
+[INFO]: Found mb-gcc at /opt/Xilinx/2026.1/Vivado/gnu/microblaze/lin/bin/mb-gcc
+[INFO]: mb-gcc version: microblaze-xilinx-elf-gcc.real (GCC) 13.4.0
+[INFO]: Successfully created Domain at /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp
+[Lopper]: Creating the APP at ./.Xil/Vivado-212602-eelab02-cto/versal_plm
+[Lopper]: /opt/Xilinx/2026.1/Vivado/bin/empyro create_app -d ./.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp -t versal_plm -w ./.Xil/Vivado-212602-eelab02-cto/versal_plm
+[INFO]: Validating inputs
+[INFO]: Successfully Created Application sources at /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/src
+[Lopper]: Building the APP
+[Lopper]: /opt/Xilinx/2026.1/Vivado/bin/empyro build_app -w ./.Xil/Vivado-212602-eelab02-cto/versal_plm
+[INFO]: Starting Application build process
+-- Configuring done (0.6s)
+-- Generating done (0.4s)
+-- Build files have been written to: /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp
+[INFO]: Building BSP
+[1/320] ========== BSP Build Information ==========
+
+Compiler PATH: /opt/Xilinx/2026.1/Vivado/gnu/microblaze/lin/bin/mb-gcc
+
+Compiler FLAGS:  -O2  -mlittle-endian -mxl-barrel-shift -mxl-pattern-compare -mxl-reorder -mno-xl-so
+ft-mul -mxl-multiply-high -mno-xl-soft-div -Os -flto -ffat-lto-objects -mcpu=v10.0 -DSDT  -MMD -MP -
+specs=/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xi
+l/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/Xilinx.spec -I/home/eelab02-cto/FPGA_Proj/ANZV
+P1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm
+/versal_plm_bsp/include  -g -ffunction-sections -fdata-sections -Wall -Wextra -fno-tree-loop-distrib
+ute-patterns -DNDEBUG
+
+===========================================
+** The above flags are BSP level flags. Increase verbosity to see component specific flags **
+===========================================
+[2/320] Building C object libsrc/cframe/src/CMakeFiles/cframe.dir/xcframe_g.c.obj
+[3/320] Generating microblaze_interrupt_handler.o
+[4/320] Building C object libsrc/cfupmc/src/CMakeFiles/cfupmc.dir/xcfupmc_g.c.obj
+[5/320] Building C object libsrc/cfupmc/src/CMakeFiles/cfupmc.dir/xcfupmc_sinit.c.obj
+[6/320] Building C object libsrc/csudma/src/CMakeFiles/csudma.dir/xcsudma_g.c.obj
+[7/320] Building C object libsrc/cframe/src/CMakeFiles/cframe.dir/xcframe_selftest.c.obj
+[8/320] Building C object libsrc/emacps/src/CMakeFiles/emacps.dir/xemacps_g.c.obj
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/emacps/src/xemacps_g.c:16:9: warning: missing initializer for field 'S1GDiv0' of 'XEmacPs_Config' [-Wmissing-field-initializers]
+   16 |         },
+      |         ^
+In file included from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/emacps/src/xemacps_g.c:1:
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/emacps/src/xemacps.h:540:13: note: 'S1GDiv0' declared here
+  540 |         u16 S1GDiv0;    /**< 1Gbps Clock Divider 0 */
+      |             ^~~~~~~
+[9/320] Building C object libsrc/csudma/src/CMakeFiles/csudma.dir/xcsudma_sinit.c.obj
+[10/320] Building C object libsrc/csudma/src/CMakeFiles/csudma.dir/xcsudma_selftest.c.obj
+[11/320] Building C object libsrc/emacps/src/CMakeFiles/emacps.dir/xemacps_hw.c.obj
+[12/320] Building C object libsrc/emacps/src/CMakeFiles/emacps.dir/xemacps_sinit.c.obj
+[13/320] Building C object libsrc/cfupmc/src/CMakeFiles/cfupmc.dir/xcfupmc_selftest.c.obj
+[14/320] Building C object libsrc/cframe/src/CMakeFiles/cframe.dir/xcframe_sinit.c.obj
+[15/320] Building C object libsrc/csudma/src/CMakeFiles/csudma.dir/xcsudma_intr.c.obj
+[16/320] Building C object libsrc/cfupmc/src/CMakeFiles/cfupmc.dir/xcfupmc.c.obj
+[17/320] Building C object libsrc/cframe/src/CMakeFiles/cframe.dir/xcframe.c.obj
+[18/320] Building C object libsrc/emacps/src/CMakeFiles/emacps.dir/xemacps_intr.c.obj
+[19/320] Building C object libsrc/emacps/src/CMakeFiles/emacps.dir/xemacps_pcs.c.obj
+[20/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_g.c.obj
+[21/320] Building C object libsrc/emacps/src/CMakeFiles/emacps.dir/xemacps.c.obj
+[22/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xil_testcache.c.obj
+[23/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/print.c.obj
+[24/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xil_assert.c.obj
+[25/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xil_mem.c.obj
+[26/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/outbyte.c.obj
+[27/320] Building C object libsrc/csudma/src/CMakeFiles/csudma.dir/xcsudma.c.obj
+[28/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xplatform_info.c.obj
+[29/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xpm_init.c.obj
+[30/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/inbyte.c.obj
+[31/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/xmicroblaze_g.c.obj
+[32/320] Building C object libsrc/emacps/src/CMakeFiles/emacps.dir/xemacps_bdring.c.obj
+[33/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/microblaze_exception_handler.c.obj
+[34/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/_exit.c.obj
+[35/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xil_testmem.c.obj
+[36/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xil_testio.c.obj
+[37/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/errno.c.obj
+[38/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/fcntl.c.obj
+[39/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xil_printf.c.obj
+[40/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/microblaze_interrupts_g.c.obj
+[41/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/pvr.c.obj
+[42/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/xio.c.obj
+[43/320] Building C object libsrc/emacps/src/CMakeFiles/emacps.dir/xemacps_control.c.obj
+[44/320] Building ASM object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/hw_exception_handler.S.obj
+[45/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xil_util.c.obj
+[46/320] Linking C static library libsrc/cframe/src/libcframe.a
+[47/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/xil_exception.c.obj
+[48/320] Building ASM object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/microblaze_scrub.S.obj
+[49/320] Linking C static library libsrc/cfupmc/src/libcfupmc.a
+[50/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/xil_misc_psreset_api.c.obj
+[51/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/microblaze/xil_cache.c.obj
+[52/320] Linking C static library libsrc/csudma/src/libcsudma.a
+[53/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_selftest.c.obj
+[54/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_intr.c.obj
+[55/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_sinit.c.obj
+[56/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_g.c.obj
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/iomodule/src/xiomodule_g.c:8:17: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '18446744073709551615' to '4294967295' [-Woverflow]
+    8 |                 0xffffffffffffffff, /* reg */
+      |                 ^~~~~~~~~~~~~~~~~~
+[57/320] Linking C static library libsrc/emacps/src/libemacps.a
+[58/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_hw.c.obj
+[59/320] Building C object libsrc/standalone/src/CMakeFiles/xilstandalone.dir/common/xil_sutil.c.obj
+[60/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_extra.c.obj
+[61/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_intr.c.obj
+[62/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps.c.obj
+[63/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_stats.c.obj
+[64/320] Building C object libsrc/ipipsu/src/CMakeFiles/ipipsu.dir/xipipsu_sinit.c.obj
+[65/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_options.c.obj
+[66/320] Building C object libsrc/ipipsu/src/CMakeFiles/ipipsu.dir/xipipsu_g.c.obj
+[67/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_l.c.obj
+[68/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_selftest.c.obj
+[69/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_uart.c.obj
+[70/320] Building C object libsrc/ipipsu/src/CMakeFiles/ipipsu.dir/xipipsu_helper.c.obj
+[71/320] Building C object libsrc/ipipsu/src/CMakeFiles/ipipsu.dir/xipipsu_buf.c.obj
+[72/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_options.c.obj
+[73/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_master.c.obj
+[74/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_xfer.c.obj
+[75/320] Linking C static library libsrc/standalone/src/libxilstandalone.a
+[76/320] Building C object libsrc/qspipsu/src/CMakeFiles/qspipsu.dir/xqspipsu_g.c.obj
+[77/320] Building C object libsrc/iicps/src/CMakeFiles/iicps.dir/xiicps_slave.c.obj
+[78/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule_uart_intr.c.obj
+[79/320] Building C object libsrc/ipipsu/src/CMakeFiles/ipipsu.dir/xipipsu.c.obj
+[80/320] Building C object libsrc/sdps/src/CMakeFiles/sdps.dir/xsdps_g.c.obj
+[81/320] Building C object libsrc/qspipsu/src/CMakeFiles/qspipsu.dir/xqspipsu_sinit.c.obj
+[82/320] Building C object libsrc/sdps/src/CMakeFiles/sdps.dir/xsdps_sinit.c.obj
+[83/320] Building C object libsrc/qspipsu/src/CMakeFiles/qspipsu.dir/xqspipsu_options.c.obj
+[84/320] Linking C static library libsrc/iicps/src/libiicps.a
+[85/320] Building C object libsrc/spips/src/CMakeFiles/spips.dir/xspips_hw.c.obj
+[86/320] Building C object libsrc/spips/src/CMakeFiles/spips.dir/xspips_sinit.c.obj
+[87/320] Building C object libsrc/qspipsu/src/CMakeFiles/qspipsu.dir/xqspipsu_xfer.c.obj
+[88/320] Building C object libsrc/spips/src/CMakeFiles/spips.dir/xspips_g.c.obj
+[89/320] Building C object libsrc/qspipsu/src/CMakeFiles/qspipsu.dir/xqspipsu_control.c.obj
+[90/320] Building C object libsrc/sysmonpsv/src/CMakeFiles/sysmonpsv.dir/xsysmonpsv_sinit.c.obj
+[91/320] Building C object libsrc/sdps/src/CMakeFiles/sdps.dir/xsdps.c.obj
+[92/320] Building C object libsrc/iomodule/src/CMakeFiles/iomodule.dir/xiomodule.c.obj
+[93/320] Building C object libsrc/sysmonpsv/src/CMakeFiles/sysmonpsv.dir/xsysmonpsv_g.c.obj
+[94/320] Building C object libsrc/spips/src/CMakeFiles/spips.dir/xspips_selftest.c.obj
+[95/320] Linking C static library libsrc/ipipsu/src/libipipsu.a
+[96/320] Building C object libsrc/sysmonpsv/src/CMakeFiles/sysmonpsv.dir/lowlevel/xsysmonpsv_secure.c.obj
+[97/320] Building C object libsrc/qspipsu/src/CMakeFiles/qspipsu.dir/xqspipsu.c.obj
+[98/320] Building C object libsrc/qspipsu/src/CMakeFiles/qspipsu.dir/xqspipsu_hw.c.obj
+[99/320] Building C object libsrc/spips/src/CMakeFiles/spips.dir/xspips_options.c.obj
+[100/320] Building C object libsrc/sysmonpsv/src/CMakeFiles/sysmonpsv.dir/lowlevel/xsysmonpsv_direct.c.obj
+[101/320] Building C object libsrc/sdps/src/CMakeFiles/sdps.dir/xsdps_options.c.obj
+[102/320] Building C object libsrc/spips/src/CMakeFiles/spips.dir/xspips.c.obj
+[103/320] Building C object libsrc/sysmonpsv/src/CMakeFiles/sysmonpsv.dir/xsysmonpsv_intr.c.obj
+[104/320] Building C object libsrc/trngpsv/src/CMakeFiles/trngpsv.dir/xtrngpsv_sinit.c.obj
+[105/320] Building C object libsrc/sysmonpsv/src/CMakeFiles/sysmonpsv.dir/services/xsysmonpsv_services.c.obj
+[106/320] Building C object libsrc/ttcps/src/CMakeFiles/ttcps.dir/xttcps_selftest.c.obj
+[107/320] Building C object libsrc/trngpsv/src/CMakeFiles/trngpsv.dir/xtrngpsv_g.c.obj
+[108/320] Building C object libsrc/sdps/src/CMakeFiles/sdps.dir/xsdps_host.c.obj
+[109/320] Linking C static library libsrc/iomodule/src/libiomodule.a
+[110/320] Building C object libsrc/ttcps/src/CMakeFiles/ttcps.dir/xttcps_g.c.obj
+[111/320] Building C object libsrc/sdps/src/CMakeFiles/sdps.dir/xsdps_card.c.obj
+[112/320] Building C object libsrc/trngpsv/src/CMakeFiles/trngpsv.dir/xtrngpsv_tests.c.obj
+[113/320] Building C object libsrc/sysmonpsv/src/CMakeFiles/sysmonpsv.dir/common/xsysmonpsv_common.c.obj
+[114/320] Building C object libsrc/trngpsv/src/CMakeFiles/trngpsv.dir/xtrngpsv_df.c.obj
+[115/320] Linking C static library libsrc/qspipsu/src/libqspipsu.a
+[116/320] Building C object libsrc/trngpsv/src/CMakeFiles/trngpsv.dir/CompactAES.c.obj
+[117/320] Building C object libsrc/ttcps/src/CMakeFiles/ttcps.dir/xttcps_options.c.obj
+[118/320] Building C object libsrc/uartlite/src/CMakeFiles/uartlite.dir/xuartlite_g.c.obj
+[119/320] Linking C static library libsrc/spips/src/libspips.a
+[120/320] Building C object libsrc/ttcps/src/CMakeFiles/ttcps.dir/xttcps_sinit.c.obj
+[121/320] Building C object libsrc/uartlite/src/CMakeFiles/uartlite.dir/xuartlite_selftest.c.obj
+[122/320] Building C object libsrc/uartlite/src/CMakeFiles/uartlite.dir/xuartlite_intr.c.obj
+[123/320] Building C object libsrc/uartlite/src/CMakeFiles/uartlite.dir/xuartlite.c.obj
+[124/320] Building C object libsrc/uartlite/src/CMakeFiles/uartlite.dir/xuartlite_stats.c.obj
+[125/320] Building C object libsrc/ttcps/src/CMakeFiles/ttcps.dir/xttcps.c.obj
+[126/320] Building C object libsrc/uartlite/src/CMakeFiles/uartlite.dir/xuartlite_l.c.obj
+[127/320] Linking C static library libsrc/sdps/src/libsdps.a
+[128/320] Building C object libsrc/uartpsv/src/CMakeFiles/uartpsv.dir/xuartpsv_g.c.obj
+[129/320] Building C object libsrc/uartpsv/src/CMakeFiles/uartpsv.dir/xuartpsv_hw.c.obj
+[130/320] Building C object libsrc/uartpsv/src/CMakeFiles/uartpsv.dir/xuartpsv_sinit.c.obj
+[131/320] Building C object libsrc/uartpsv/src/CMakeFiles/uartpsv.dir/xuartpsv_selftest.c.obj
+[132/320] Building C object libsrc/uartlite/src/CMakeFiles/uartlite.dir/xuartlite_sinit.c.obj
+[133/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_hibernation.c.obj
+[134/320] Building C object libsrc/uartpsv/src/CMakeFiles/uartpsv.dir/xuartpsv_intr.c.obj
+[135/320] Building C object libsrc/sysmonpsv/src/CMakeFiles/sysmonpsv.dir/xsysmonpsv.c.obj
+[136/320] Building C object libsrc/uartpsv/src/CMakeFiles/uartpsv.dir/xuartpsv.c.obj
+[137/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_g.c.obj
+[138/320] Building C object libsrc/trngpsv/src/CMakeFiles/trngpsv.dir/xtrngpsv.c.obj
+[139/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_controltransfers.c.obj
+[140/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_sinit.c.obj
+[141/320] Linking C static library libsrc/uartlite/src/libuartlite.a
+[142/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu.c.obj
+[143/320] Linking C static library libsrc/ttcps/src/libttcps.a
+[144/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_command.c.obj
+[145/320] Building C object libsrc/zdma/src/CMakeFiles/zdma.dir/xzdma_intr.c.obj
+[146/320] Building C object libsrc/zdma/src/CMakeFiles/zdma.dir/xzdma_selftest.c.obj
+[147/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_endpoint.c.obj
+[148/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_event.c.obj
+[149/320] Building C object libsrc/zdma/src/CMakeFiles/zdma.dir/xzdma_g.c.obj
+[150/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_ep0handler.c.obj
+[151/320] Building C object libsrc/uartpsv/src/CMakeFiles/uartpsv.dir/xuartpsv_options.c.obj
+[152/320] Linking C static library libsrc/sysmonpsv/src/libsysmonpsv.a
+[153/320] Building C object libsrc/zdma/src/CMakeFiles/zdma.dir/xzdma_sinit.c.obj
+[154/320] Building C object libsrc/xiltimer/src/CMakeFiles/xiltimer.dir/core/default_timer/microblaze_sleep.c.obj
+[155/320] Linking C static library libsrc/trngpsv/src/libtrngpsv.a
+[156/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_intr.c.obj
+[157/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_device.c.obj
+[158/320] Building C object libsrc/xiltimer/src/CMakeFiles/xiltimer.dir/xiltimer.c.obj
+[159/320] Building C object libsrc/xilffs/src/CMakeFiles/xilffs.dir/ffsystem.c.obj
+[160/320] Linking C static library libsrc/uartpsv/src/libuartpsv.a
+[161/320] Building C object libsrc/xilffs/src/CMakeFiles/xilffs.dir/ffunicode.c.obj
+[162/320] Linking C static library libsrc/xiltimer/src/libxiltimer.a
+[163/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_err_cmd.c.obj
+[164/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_modules.c.obj
+[165/320] Building C object libsrc/xilffs/src/CMakeFiles/xilffs.dir/diskio.c.obj
+[166/320] Building C object libsrc/usbpsu/src/CMakeFiles/usbpsu.dir/xusbpsu_ephandler.c.obj
+[167/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_sysmon.c.obj
+[168/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_tamper.c.obj
+[169/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_gic_interrupts.c.obj
+[170/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_proc.c.obj
+[171/320] Building C object libsrc/zdma/src/CMakeFiles/zdma.dir/xzdma.c.obj
+[172/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_debug.c.obj
+[173/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_util.c.obj
+[174/320] Building C object libsrc/xilpdi/src/CMakeFiles/xilpdi.dir/common/xilpdi.c.obj
+[175/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_cmd.c.obj
+[176/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_task.c.obj
+[177/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_cdo.c.obj
+[178/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_ipi.c.obj
+[179/320] Linking C static library libsrc/usbpsu/src/libusbpsu.a
+[180/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/versal/server/xplmi_wdt.c.obj
+[181/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_event_logging.c.obj
+[182/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi.c.obj
+[183/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_scheduler.c.obj
+[184/320] Linking C static library libsrc/zdma/src/libzdma.a
+[185/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/versal/server/xplmi_ssit.c.obj
+In file included from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/xilplmi/src/versal/server/xplmi_ssit.c:98:
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_defs.h:59: warning: "XPLMI_SSIT_SYNC_SLAVES_CMD_ID" redefined
+   59 | #define XPLMI_SSIT_SYNC_SLAVES_CMD_ID   (14U) /**< command id for SSIT slaves sync */
+      | 
+In file included from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_ipi.h:65,
+                 from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_gic_interrupts.h:46,
+                 from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_proc.h:57,
+                 from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_debug.h:54,
+                 from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_generic.h:77,
+                 from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi.h:88,
+                 from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/xilplmi/src/versal/server/xplmi_ssit.h:55,
+                 from /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/xilplmi/src/versal/server/xplmi_ssit.c:88:
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_modules.h:194: note: this is the location of the previous definition
+  194 | #define XPLMI_SSIT_SYNC_SLAVES_CMD_ID   (15U)
+      | 
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_defs.h:60: warning: "XPLMI_SSIT_SYNC_MASTER_CMD_ID" redefined
+   60 | #define XPLMI_SSIT_SYNC_MASTER_CMD_ID   (15U) /**< command id for SSIT master sync */
+      | 
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/build_configs/gen_bsp/include/xplmi_modules.h:193: note: this is the location of the previous definition
+  193 | #define XPLMI_SSIT_SYNC_MASTER_CMD_ID   (14U)
+      | 
+[186/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/versal/server/xplmi_err.c.obj
+[187/320] Linking C static library libsrc/xilpdi/src/libxilpdi.a
+[188/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_err_psm.c.obj
+[189/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_dfu_util.c.obj
+[190/320] Building C object libsrc/xilffs/src/CMakeFiles/xilffs.dir/ff.c.obj
+[191/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_cfi.c.obj
+[192/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_ddr.c.obj
+[193/320] Archiving C static library libsrc/build_configs/gen_bsp/libxil.a
+[194/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_ospi.c.obj
+[195/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/versal/server/xplmi_plat.c.obj
+[196/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_err_common.c.obj
+[197/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_intr.c.obj
+[198/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_dma.c.obj
+[199/320] Linking C static library libsrc/xilffs/src/libxilffs.a
+[200/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_ddr_init.c.obj
+[201/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_usb.c.obj
+[202/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_sbi.c.obj
+[203/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_cmd.c.obj
+[204/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_qspi.c.obj
+[205/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_auth_jtag.c.obj
+[206/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_kat.c.obj
+[207/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_sd.c.obj
+[208/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_apucore.c.obj
+[209/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/versal/server/xloader_plat_secure.c.obj
+[210/320] Building C object libsrc/xilplmi/src/CMakeFiles/xilplmi.dir/common/server/xplmi_generic.c.obj
+[211/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_prtn_load.c.obj
+[212/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_secure.c.obj
+[213/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_bisr.c.obj
+[214/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_ipi.c.obj
+[215/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_access.c.obj
+[216/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_device_idle.c.obj
+[217/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader.c.obj
+[218/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_node.c.obj
+[219/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_common.c.obj
+[220/320] Linking C static library libsrc/xilplmi/src/libxilplmi.a
+[221/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_gic_proxy.c.obj
+[222/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_core.c.obj
+[223/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_periph.c.obj
+[224/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/versal/server/xloader_plat.c.obj
+[225/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_pldomain.c.obj
+[226/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_ioctl.c.obj
+[227/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_mem.c.obj
+[228/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_pmc.c.obj
+[229/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_regulator.c.obj
+[230/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_clock.c.obj
+[231/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_psm.c.obj
+[232/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_rail.c.obj
+[233/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_requirement.c.obj
+[234/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_psm_api.c.obj
+[235/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_pll.c.obj
+[236/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_pinfunc.c.obj
+[237/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_rpucore.c.obj
+[238/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_ams_trim.c.obj
+[239/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_power.c.obj
+[240/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_apucore_plat.c.obj
+[241/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_notifier.c.obj
+[242/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_reset.c.obj
+[243/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_aiedevice.c.obj
+[244/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_pldevice.c.obj
+[245/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_common_plat.c.obj
+[246/320] Building C object libsrc/xilloader/src/CMakeFiles/xilloader.dir/common/server/xloader_auth_enc.c.obj
+[247/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_clock_plat.c.obj
+[248/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_pin.c.obj
+[249/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_device_plat.c.obj
+[250/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_core_plat.c.obj
+[251/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_device.c.obj
+[252/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_subsystem.c.obj
+[253/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_notifier_plat.c.obj
+[254/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_ioctl_plat.c.obj
+[255/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_pldevice_plat.c.obj
+[256/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_pll_plat.c.obj
+[257/320] Linking C static library libsrc/xilloader/src/libxilloader.a
+[258/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_noc_config.c.obj
+[259/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_cpmdomain.c.obj
+[260/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_domain_iso.c.obj
+[261/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_mem_plat.c.obj
+[262/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_psm_plat.c.obj
+[263/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_power_plat.c.obj
+[264/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_api_plat.c.obj
+[265/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_pmcdomain.c.obj
+[266/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_noc_config_vp1902.c.obj
+[267/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_psm_api_plat.c.obj
+[268/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_subsystem_plat.c.obj
+[269/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_repair.c.obj
+[270/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_pin_plat.c.obj
+[271/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal_common/server/xpm_api.c.obj
+[272/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_pinfunc_plat.c.obj
+[273/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_psfpdomain.c.obj
+[274/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_rpucore_plat.c.obj
+[275/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_bisr_plat.c.obj
+[276/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_aie.c.obj
+[277/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_npdomain.c.obj
+[278/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/ecdsa/xsecure_ellipticcrvs.c.obj
+[279/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_pslpdomain.c.obj
+[280/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/sha/sha_pmx/xsecure_sha_ipihandler.c.obj
+[281/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/aes/xsecure_aes_ipihandler.c.obj
+[282/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/rsa/xsecure_rsa_ipihandler.c.obj
+[283/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/generic/xsecure_cryptochk.c.obj
+[284/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/rsa/xsecure_rsa.c.obj
+[285/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_reset_plat.c.obj
+[286/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/rsa/xsecure_rsa_core.c.obj
+[287/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/generic/xsecure_resourcehandling.c.obj
+[288/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/ecdsa/xsecure_elliptic_ipihandler.c.obj
+[289/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_powerdomain.c.obj
+[290/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/generic/xsecure_init.c.obj
+[291/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/util/xsecure_utils.c.obj[INFO]: Copying headers and built archives
+[INFO]: Successfully built BSP. Generated libxilsecure.a, libtrngpsv.a, libxilpuf.a, libcframe.a, libxilstandalone.a, libxilplmi.a, libxilpdi.a, libcfupmc.a, libxilffs.a, libxilloader.a, libxilsem.a, libxiltimer.a, libxilpm.a, libxilnvm.a, libxil.a
+[INFO]: Building Application
+
+[292/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/crypto_kat/xsecure_kat_ipihandler.c.obj
+[293/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/util/xsecure_sss.c.obj
+[294/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/sha/sha_pmx/xsecure_sha.c.obj
+[295/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/ecdsa/xsecure_elliptic.c.obj
+[296/320] Building C object libsrc/xilpuf/src/CMakeFiles/xilpuf.dir/common/server/xpuf_cmd.c.obj
+[297/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/versal/xsecure_plat_kat.c.obj
+[298/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/versal/xsecure_plat_ipihandler.c.obj
+[299/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/common/core/xsecure_core.c.obj
+[300/320] Building C object libsrc/xilpuf/src/CMakeFiles/xilpuf.dir/common/server/xpuf_init.c.obj
+[301/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/versal/xsecure_plat.c.obj
+[302/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/versal/xsecure_cmd.c.obj
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/xilsecure/src/server/versal/xsecure_cmd.c: In function 'XSecure_ProcessCmd':
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/libsrc/xilsecure/src/server/versal/xsecure_cmd.c:279:14: warning: variable 'Pload' set but not used [-Wunused-but-set-variable]
+  279 |         u32 *Pload = NULL;
+      |              ^~~~~
+[303/320] Building C object libsrc/xilpuf/src/CMakeFiles/xilpuf.dir/versal_gen/server/xpuf_ipihandler.c.obj
+[304/320] Building C object libsrc/xilnvm/src/CMakeFiles/xilnvm.dir/versal_gen/common/server/xnvm_init.c.obj
+[305/320] Building C object libsrc/xilpm/src/CMakeFiles/xilpm.dir/versal/server/xpm_pldomain_plat.c.obj
+[306/320] Building C object libsrc/xilpuf/src/CMakeFiles/xilpuf.dir/versal_gen/server/xpuf_plat.c.obj
+[307/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/crypto_kat/xsecure_kat.c.obj
+[308/320] Building C object libsrc/xilnvm/src/CMakeFiles/xilnvm.dir/versal_gen/versal/server/xnvm_cmd.c.obj
+[309/320] Building C object libsrc/xilnvm/src/CMakeFiles/xilnvm.dir/versal_gen/common/server/xnvm_bbram_common_cdohandler.c.obj
+[310/320] Building C object libsrc/xilsecure/src/CMakeFiles/xilsecure.dir/server/core/aes/xsecure_aes.c.obj
+[311/320] Building C object libsrc/xilnvm/src/CMakeFiles/xilnvm.dir/versal_gen/common/server/xnvm_bbram.c.obj
+[312/320] Building C object libsrc/xilnvm/src/CMakeFiles/xilnvm.dir/versal_gen/versal/server/xnvm_efuse_ipihandler.c.obj
+[313/320] Linking C static library libsrc/xilsecure/src/libxilsecure.a
+[314/320] Building C object libsrc/xilnvm/src/CMakeFiles/xilnvm.dir/versal_gen/common/xnvm_utils.c.obj
+[315/320] Linking C static library libsrc/xilpm/src/libxilpm.a
+[316/320] Building C object libsrc/xilnvm/src/CMakeFiles/xilnvm.dir/versal_gen/common/server/xnvm_efuse_common.c.obj
+[317/320] Building C object libsrc/xilpuf/src/CMakeFiles/xilpuf.dir/versal_gen/server/xpuf.c.obj
+[318/320] Linking C static library libsrc/xilpuf/src/libxilpuf.a
+[319/320] Building C object libsrc/xilnvm/src/CMakeFiles/xilnvm.dir/versal_gen/versal/server/xnvm_efuse.c.obj
+[320/320] Linking C static library libsrc/xilnvm/src/libxilnvm.a
+[1/13] ==========Application Build Information ==========
+
+Compiler Flags:  -O2  -mlittle-endian -mxl-barrel-shift -mxl-pattern-compare -mxl-reorder -mno-xl-so
+ft-mul -mxl-multiply-high -mno-xl-soft-div -Os -flto -ffat-lto-objects -mcpu=v10.0 -DSDT  -MMD -MP -
+specs=/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xi
+l/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/Xilinx.spec -I/home/eelab02-cto/FPGA_Proj/ANZV
+P1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm
+/versal_plm_bsp/include  
+
+Linker Flags:       -Wl,-Map=versal_plm.map -Wl,--build-id=none -Wl,--gc-sections -T"/home/eelab02-c
+to/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab
+02-cto/versal_plm/src/versal/lscript.ld" -L"/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202
+SOM_01/ANZVP1202SOM_01.runs/impl_1/.Xil/Vivado-212602-eelab02-cto/versal_plm/versal_plm_bsp/lib/" -L
+"/" -Wl,--start-group,-lxilstandalone,-lxiltimer,-lxilffs,-lxilpdi,-lxilplmi,-lxilloader,-lxilpm,-lx
+ilsecure,-lxilsem,-lxilpuf,-lxilnvm,-lgloss,-lxil,-lxiltimer,-lxilsecure,-lxilffs,-lxilpuf,-lxilpdi,
+-lxilplmi,-lxilloader,-lxilnvm,-lxilsem,-lxilpm,-lgcc,-lc -Wl,--end-group
+
+===========================================
+[2/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_stl.c.obj
+[3/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_sem_init.c.obj
+[4/13] Building C object CMakeFiles/versal_plm.elf.dir/versal/xplm_plat.c.obj
+[5/13] Building C object CMakeFiles/versal_plm.elf.dir/versal/xplm_ssitcomm.c.obj
+[6/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_startup.c.obj
+[7/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_proc.c.obj
+[8/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_module.c.obj
+[9/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_loader.c.obj
+[10/13] Building C object CMakeFiles/versal_plm.elf.dir/versal/xplm_hooks.c.obj
+[11/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_main.c.obj
+[12/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_pm.c.obj
+[13/13] Linking C executable versal_plm.elf
+lto-wrapper.real: warning: using serial compilation of 6 LTRANS jobs
+lto-wrapper.real: note: see the '-flto' option documentation for more information
+   text	   data	    bss	    dec	    hex	filename
+ 306046	  14328	  60232	 380606	  5cebe	versal_plm.elf
+[Lopper]: Successfully generated Versal PLM application 'versal_plm' at ./.Xil/Vivado-212602-eelab02-cto/versal_plm
+
+INFO: [Hsi 55-2125] App generation using lopper took time: Wall-45.340000 s, User-81.000000 s, System-31.540000 s
+INFO: [Project 1-5217] Successfully generated the Versal_PLM application.
+INFO: [Project 1-1179] Generating ANZVP1202SOM_top.bif file ...
+[WARNING]: The marker PMC_DATA is found more than once.
+INFO: [Project 1-5212] File ./gen_files/pmc_data.cdo generated successfully.
+[WARNING]: The marker LPD_DATA is found more than once.
+INFO: [Project 1-5212] File ./gen_files/lpd_data.cdo generated successfully.
+[WARNING]: The marker FPD_DATA is found more than once.
+INFO: [Project 1-5212] File ./gen_files/fpd_data.cdo generated successfully.
+INFO: [Project 1-5212] File ANZVP1202SOM_top_markers.rcdo generated successfully.
+INFO: [Project 1-5212] File ANZVP1202SOM_top_markers.rnpi generated successfully.
+INFO: [Project 1-5210] BIF generation completed successfully.
+Generate BIFGen complete. Time (s): cpu = 00:01:33 ; elapsed = 00:00:58 . Memory (MB): peak = 8899.930 ; gain = 0.035 ; free physical = 36656 ; free virtual = 52532
+INFO: [Bootgen-1] Starting bootgen to generate PDI.
+Running bootgen.
+Found bootgen at /opt/Xilinx/2026.1/Vivado/bin/bootgen
+Running '/opt/Xilinx/2026.1/Vivado/bin/bootgen -arch versal -image ANZVP1202SOM_top.bif -w -o ANZVP1202SOM_top.pdi'
+
+
+****** Bootgen v2026.1
+  **** Build date : Jun  5 2026-04:58:28
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+[INFO]   : Bootimage generated successfully
+
+Bootgen Completed Successfully.
+INFO: [Bootgen-2] Bootgen finished and PDI generated successfully.
+Generate BootGen complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 8899.930 ; gain = 0.000 ; free physical = 36758 ; free virtual = 52636
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+221 Infos, 116 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_device_image completed successfully
+write_device_image: Time (s): cpu = 00:04:02 ; elapsed = 00:02:42 . Memory (MB): peak = 8899.984 ; gain = 835.285 ; free physical = 37401 ; free virtual = 52775
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 18:27:01 2026...

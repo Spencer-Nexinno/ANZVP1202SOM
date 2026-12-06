@@ -1,0 +1,73 @@
+{
+	"version": "1.0",
+	"modules": {
+		"bd_d758": {
+			"proto_instances": {
+				"/S00_AXI_nmu/SAXI4": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"AXIMM_READ_SOCKET": { "actual": "SAXI4_rd_socket"},
+						"AXIMM_WRITE_SOCKET": { "actual": "SAXI4_wr_socket"}
+					}
+				},
+				"/S01_AXI_nmu/SAXI4": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"AXIMM_READ_SOCKET": { "actual": "SAXI4_rd_socket"},
+						"AXIMM_WRITE_SOCKET": { "actual": "SAXI4_wr_socket"}
+					}
+				},
+				"/S02_AXI_nmu/SAXI4": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"AXIMM_READ_SOCKET": { "actual": "SAXI4_rd_socket"},
+						"AXIMM_WRITE_SOCKET": { "actual": "SAXI4_wr_socket"}
+					}
+				},
+				"/S03_AXI_nmu/SAXI4": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"AXIMM_READ_SOCKET": { "actual": "SAXI4_rd_socket"},
+						"AXIMM_WRITE_SOCKET": { "actual": "SAXI4_wr_socket"}
+					}
+				},
+				"/S04_AXI_nmu/SAXI4": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"AXIMM_READ_SOCKET": { "actual": "SAXI4_rd_socket"},
+						"AXIMM_WRITE_SOCKET": { "actual": "SAXI4_wr_socket"}
+					}
+				},
+				"/S05_AXI_nmu/SAXI4": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"AXIMM_READ_SOCKET": { "actual": "SAXI4_rd_socket"},
+						"AXIMM_WRITE_SOCKET": { "actual": "SAXI4_wr_socket"}
+					}
+				},
+				"/S06_AXI_rpu/SAXI4": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"AXIMM_READ_SOCKET": { "actual": "SAXI4_rd_socket"},
+						"AXIMM_WRITE_SOCKET": { "actual": "SAXI4_wr_socket"}
+					}
+				},
+				"/S07_AXI_nmu/SAXI4": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"AXIMM_READ_SOCKET": { "actual": "SAXI4_rd_socket"},
+						"AXIMM_WRITE_SOCKET": { "actual": "SAXI4_wr_socket"}
+					}
+				}
+			}
+		}
+	}
+}

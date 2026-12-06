@@ -1,0 +1,807 @@
+[0.012]****************************************
+[0.049]Xilinx Versal Platform Loader and Manager 
+[0.087]Release 2026.1   Dec  6 2026  -  11:32:35
+[0.126]Platform Version: v2.0 PMC: v2.0, PS: v2.0
+[0.171]BOOTMODE: 0x2, MULTIBOOT: 0x0
+[0.204]****************************************
+[0.409]Non Secure Boot
+[3.393]PLM Initialization Time 
+[3.423]***********Boot PDI Load: Started***********
+[3.485]Loading PDI from QSPI32
+[3.515]Monolithic/Master Device
+[3.570]FlashID=0x20 0xBB 0x21
+[3.909]0.440 ms: PDI initialization time
+[3.950]+++Loading Image#: 0x1, Name: lpd, Id: 0x04210002
+[4.000]---Loading Partition#: 0x1, Id: 0xC
+[57.795] 53.748 ms for Partition#: 0x1, Size: 9696 Bytes
+[62.748]---Loading Partition#: 0x2, Id: 0xB
+[67.890] 1.245 ms for Partition#: 0x2, Size: 36528 Bytes
+[71.839]+++Loading Image#: 0x2, Name: fpd, Id: 0x0420C003
+[76.756]---Loading Partition#: 0x3, Id: 0x8
+[81.241] 0.589 ms for Partition#: 0x3, Size: 4320 Bytes
+[85.592]+++Loading Image#: 0x3, Name: pl_cfi, Id: 0x18700000
+[90.940]---Loading Partition#: 0x4, Id: 0x3
+[175.677] 80.834 ms for Partition#: 0x4, Size: 2138368 Bytes
+[178.187]---Loading Partition#: 0x5, Id: 0x5
+[268.555] 86.384 ms for Partition#: 0x5, Size: 1475136 Bytes
+[271.341]+++Loading Image#: 0x4, Name: apu_subsystem, Id: 0x1C000000
+[277.117]---Loading Partition#: 0x6, Id: 0x0
+[292.266] 11.166 ms for Partition#: 0x6, Size: 419840 Bytes
+[295.087]***********Boot PDI Load: Done***********
+[299.193]27.847 ms: ROM Tie
+[N01.179]SoMaloPrM Teot Tbmel
+ Dec  6 2026 13:31:22)
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 1
+Die temp: 73.4 C (max 73.4 C)
+
+--- IIC test: PS I2C0 map walk (read-only) ---
+  SOM mux 0x70 ch0 oscillator 0x60: PASS
+  SOM mux 0x70 ch1 oscillator 0x60: PASS
+  SOM mux 0x70 ch2 oscillator 0x60: PASS
+  TPM 0x2e: PASS
+  LTM4673 0x5c: PASS
+  0x5C reg 0xE7 = 0x0236
+  0x5C reg 0x79 = 0x0002
+  LTM4681 0x41: PASS
+  0x41 reg 0xE7 = 0x4151
+  0x41 reg 0x79 = 0x0000
+  LTM4681 0x4f: PASS
+  0x4F reg 0xE7 = 0x4151
+  0x4F reg 0x79 = 0x0840
+  Si5344 0x68: PASS/responds (read-only)
+  carrier EEPROM 0x54: PASS first=0xFF
+  QSFP1 EEPROM 0x50: INFO identifier 0x11
+  QSFP2 EEPROM 0x50: INFO identifier 0x11
+  QSFP3 EEPROM 0x50: INFO identifier 0x11
+
+==== IIC : PASS (0.056 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 2
+Die temp: 74.3 C (max 74.3 C)
+
+--- QSPI test: scratch at top of last 1 MB ---
+
+--- SPI test: QSPI SPI command interface ---
+(PS QSPI dual-parallel die identification)
+Flash lower U12: JEDEC ID 20 BB 21 (128 MB, Micron)  SR 0x00 FSR 0x80
+Flash upper U11: JEDEC ID 20 BB 21 (128 MB, Micron)  SR 0x00 FSR 0x80
+Final 64 KB sector of the last 1 MB is overwritten and then restored. Continue? (y/n): y
+Flash lower U12: 128 MB, test sector 0x07FF0000
+  erase    verify: OK (0 errors)
+  program  verify: OK (0 errors)
+  restore  verify: OK (0 errors)
+Flash upper U11: 128 MB, test sector 0x07FF0000
+  erase    verify: OK (0 errors)
+  program  verify: OK (0 errors)
+  restore  verify: OK (0 errors)
+
+==== QSPI : PASS (4.512 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 3
+Die temp: 74.9 C (max 74.9 C)
+DDR test size: q) quick (64 MB/region)  f) full : q
+
+--- DDR test (quick) ---
+DDR_LOW1 (triplet 1)   0x0000000800000000  64 MB  OK
+DDR_CH1  (triplet 2+3) 0x0000050000C00000  64 MB  OK
+DDR_CH2  (triplet 2+3) 0x0000060100000000  64 MB  OK
+
+==== DDR : PASS (1.299 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 3
+Die temp: 75.0 C (max 75.0 C)
+DDR test size: q) quick (64 MB/region)  f) full : f
+
+--- DDR test (full) ---
+DDR_LOW1 (triplet 1)   0x0000000800000000  4096 MB ............................ OK
+DDR_CH1  (triplet 2+3) 0x0000050000C00000  4084 MB ............................ OK
+DDR_CH2  (triplet 2+3) 0x0000060100000000  4096 MB ............................ OK
+
+==== DDR : PASS (82.901 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 4
+Die temp: 76.0 C (max 76.0 C)
+
+--- SGMII/ETH test: GEM0 @ 0xFF0C0000 ---
+-----lwIP RAW Mode TCP Server Application-----
+Start TI PHY autonegotiation in RGMII mode 
+Waiting for PHY to complete autonegotiation.
+autonegotiation complete
+Using default Speed from design
+link speed for phy address 1: 1000
+Configuring default IP 169.254.96.201 
+Board IP:       169.254.96.201
+Netmask :       255.255.0.0
+Gateway :       0.0.0.0
+
+TCP echo server on port 7
+TCP server listening on port 5001
+On Host: Run $iperf -c 169.254.96.201 -i 5 -t 300 -w 2M
+Press any key to return to the menu
+
+
+==== Ethernet link : PASS (106.758 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 5
+Die temp: 76.0 C (max 76.0 C)
+
+--- USB3320 ULPI PHY test ---
+  GUSB2PHYCFG 0x40102410
+  ULPI 00..03: 24 04 07 00
+  USB3320 vendor 0x0424 product 0x0007: PASS
+
+--- USB host port: VBUS + device attach ---
+  Device connected (PORTSC 0x000206E1)
+  After port reset: PORTSC 0x00220E03, port enabled, high-speed (480 Mb/s)
+
+==== USB : PASS (0.385 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 6
+Die temp: 76.5 C (max 76.5 C)
+
+--- SD card test: SD1 @ 0xF1050000 ---
+Card: SDHC/SDXC, bus width 3, 122142720 sectors (59640 MB)
+Test area: final 1 MB, sectors 122140672..122142719
+Test blocks are overwritten and then restored. Continue? (y/n): y
+  pattern  verify: OK (0 errors)
+  restore  verify: OK (0 errors)
+
+==== eMMC : PASS (4.847 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 7
+Die temp: 76.3 C (max 76.5 C)
+
+--- SPI0 test: CS0..CS2, SCLK <=25 MHz ---
+  CS0 JEDEC EF 80 18: PASS
+  CS0 SR1 0x00
+  CS0 sector 0xFFF000: 4096/4096 bytes 0xFF, first bytes FF FF FF FF
+  CS1 JEDEC EF 80 18: PASS
+  CS1 SR1 0x00
+  CS1 sector 0xFFF000: 4096/4096 bytes 0xFF, first bytes FF FF FF FF
+  CS2 JEDEC EF 80 18: PASS
+  CS2 SR1 0x00
+  CS2 sector 0xFFF000: 4096/4096 bytes 0xFF, first bytes FF FF FF FF
+Erase/program/verify the last 4 KB sector on all SPI flashes? (y/n): y
+  CS0 scratch range 0xFFF000-0xFFFFFF
+  CS0 save: OK (sector was blank)
+  CS0 erase-check: OK
+  CS0 pattern-verify: OK
+  CS0 restore-verify: OK
+  CS1 scratch range 0xFFF000-0xFFFFFF
+  CS1 save: OK (sector was blank)
+  CS1 erase-check: OK
+  CS1 pattern-verify: OK
+  CS1 restore-verify: OK
+  CS2 scratch range 0xFFF000-0xFFFFFF
+  CS2 save: OK (sector was blank)
+  CS2 erase-check: OK
+  CS2 pattern-verify: OK
+  CS2 restore-verify: OK
+
+==== SPI : PASS (3.445 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 8
+Die temp: 76.5 C (max 76.5 C)
+
+--- PL_UART test ---
+Banner sent on PL_UART; type on the PL_UART terminal, ESC ends
+Was the ANZVP1202SOM PL_UART banner and echo seen? (y/n): n (timeout)
+
+==== PL_UART : FAIL (20.000 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 8
+Die temp: 76.4 C (max 76.5 C)
+
+--- PL_UART test ---
+Banner sent on PL_UART; type on the PL_UART terminal, ESC ends
+  received 0x65 and echoed it
+  received 0x72 and echoed it
+Was the ANZVP1202SOM PL_UART banner and echo seen? (y/n): n (timeout)
+
+==== PL_UART : FAIL (20.000 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: y
+Die temp: 76.2 C (max 76.5 C)
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 9
+Die temp: 76.1 C (max 76.5 C)
+
+--- GT pre-check 9 ---
+  Si5344 0x68: responds
+  carrier mux 0x76 ch2 selected, control readback 0x04
+  scan: 0x50
+  QSFP identifier: 0x11
+
+--- GT B106 GTYP (QSFP3) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> b
+  seconds [10]: 120
+  mode FAB
+  powergood 1  LCPLL lock 1  tx_done 1  rx_done 1  TXUSRCLK 402838 kHz  RXUSRCLK 402838 kHz  (64-bit)
+  ln TX/RX pat  lpbk pol  drv(diff/main/pre/post)  TXRD RXRD CDR LOCK        errors(bit)       bits        BER
+  0     off/off    0   00   25/ 77/ 0/ 0            1    1   0    0               0    3098666749376  <3.22e-13
+  1     off/off    0   00   25/ 77/ 0/ 0            1    1   0    0               0    3098666749376  <3.22e-13
+  2     off/off    0   00   25/ 77/ 0/ 0            1    1   0    0               0    3098666749376  <3.22e-13
+  3     off/off    0   00   25/ 77/ 0/ 0            1    1   0    0               0    3098666749376  <3.22e-13
+
+--- GT B106 GTYP (QSFP3) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> A
+  seconds [10]: 600
+  PRBS31 external loopback, 600 s ...
+  stopped by key
+  mode FAB
+  powergood 1  LCPLL lock 1  tx_done 1  rx_done 1  TXUSRCLK 402838 kHz  RXUSRCLK 402838 kHz  (64-bit)
+  ln TX/RX pat  lpbk pol  drv(diff/main/pre/post)  TXRD RXRD CDR LOCK        errors(bit)       bits        BER
+  0  PRBS31/PRBS31 0   00   25/ 77/ 0/ 0            1    1   0    1               0    6957961236800  <1.43e-13
+  1  PRBS31/PRBS31 0   00   25/ 77/ 0/ 0            1    1   0    1               0    6957961236800  <1.43e-13
+  2  PRBS31/PRBS31 0   00   25/ 77/ 0/ 0            1    1   0    1               0    6957961236800  <1.43e-13
+  3  PRBS31/PRBS31 0   00   25/ 77/ 0/ 0            1    1   0    1               0    6957961236800  <1.43e-13
+  inject lane 0: delta 1 0 0 0 OK
+  inject lane 1: delta 0 1 0 0 OK
+  inject lane 2: delta 0 0 1 0 OK
+  inject lane 3: delta 0 0 0 1 OK
+  AUTO TEST PASS
+
+--- GT B106 GTYP (QSFP3) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> Q
+
+==== GT : PASS (592.405 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: a
+Die temp: 77.7 C (max 78.4 C)
+
+--- GT pre-check a ---
+  Si5344 0x68: responds
+  carrier mux 0x76 ch0 selected, control readback 0x01
+  scan: 0x50
+  QSFP identifier: 0x11
+
+--- GT B200 GTYP (QSFP1) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> A
+  seconds [10]: 600
+  PRBS31 external loopback, 600 s ...
+  stopped by key
+  mode FAB
+  powergood 1  LCPLL lock 1  tx_done 1  rx_done 1  TXUSRCLK 402837 kHz  RXUSRCLK 402837 kHz  (64-bit)
+  ln TX/RX pat  lpbk pol  drv(diff/main/pre/post)  TXRD RXRD CDR LOCK        errors(bit)       bits        BER
+  0  PRBS31/PRBS31 0   00   25/ 77/ 1/10            1    1   0    1               0      71469712960  <1.39e-11
+  1  PRBS31/PRBS31 0   00   25/ 77/ 1/10            1    1   0    1               0      71469712960  <1.39e-11
+  2  PRBS31/PRBS31 0   00   25/ 77/ 1/10            1    1   0    1               0      71469712960  <1.39e-11
+  3  PRBS31/PRBS31 0   00   25/ 77/ 1/10            1    1   0    1               0      71469712960  <1.39e-11
+  inject lane 0: delta 1 0 0 0 OK
+  inject lane 1: delta 0 1 0 0 OK
+  inject lane 2: delta 0 0 1 0 OK
+  inject lane 3: delta 0 0 0 1 OK
+  AUTO TEST PASS
+
+--- GT B200 GTYP (QSFP1) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> A
+  seconds [10]: 600
+  PRBS31 external loopback, 600 s ...
+  stopped by key
+  mode FAB
+  powergood 1  LCPLL lock 1  tx_done 1  rx_done 1  TXUSRCLK 402837 kHz  RXUSRCLK 402837 kHz  (64-bit)
+  ln TX/RX pat  lpbk pol  drv(diff/main/pre/post)  TXRD RXRD CDR LOCK        errors(bit)       bits        BER
+  0  PRBS31/PRBS31 0   00   25/ 77/ 1/10            1    1   0    1               0    4344258437120  <2.30e-13
+  1  PRBS31/PRBS31 0   00   25/ 77/ 1/10            1    1   0    1               0    4344258437120  <2.30e-13
+  2  PRBS31/PRBS31 0   00   25/ 77/ 1/10            1    1   0    1               0    4344258437120  <2.30e-13
+  3  PRBS31/PRBS31 0   00   25/ 77/ 1/10            1    1   0    1               0    4344258437120  <2.30e-13
+  inject lane 0: delta 1 0 0 0 OK
+  inject lane 1: delta 0 1 0 0 OK
+  inject lane 2: delta 0 0 1 0 OK
+  inject lane 3: delta 0 0 0 1 OK
+  AUTO TEST PASS
+
+--- GT B200 GTYP (QSFP1) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> q
+
+==== GT : PASS (205.688 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: b
+Die temp: 80.2 C (max 80.4 C)
+
+--- GT pre-check b ---
+  Si5344 0x68: responds
+  carrier mux 0x76 ch1 selected, control readback 0x02
+  scan: 0x50
+  QSFP identifier: 0x11
+
+--- GT B206 GTM (QSFP2) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> a
+
+--- GT B206 GTM (QSFP2) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> A
+  seconds [10]: 600
+  PRBS31 external loopback, 600 s ...
+  stopped by key
+  mode FAB
+  powergood 1  LCPLL lock 1  tx_done 1  rx_done 1  TXUSRCLK 161135 kHz  RXUSRCLK 161134 kHz  (160-bit)
+  ln TX/RX pat  lpbk pol  drv(diff/main/pre/post)  TXRD RXRD CDR LOCK        errors(bit)       bits        BER
+  0  PRBS31/PRBS31 0   00    0/ 77/ 0/ 0            1    1   1    1               0    3389644452800  <2.95e-13
+  1  PRBS31/PRBS31 0   00    0/ 77/ 0/ 0            1    1   1    1               0    3389644452800  <2.95e-13
+  2  PRBS31/PRBS31 0   00    0/ 77/ 0/ 0            1    1   1    1               0    3389644452800  <2.95e-13
+  3  PRBS31/PRBS31 0   00    0/ 77/ 0/ 0            1    1   1    1               0    3389644452800  <2.95e-13
+  inject lane 0: delta 1 0 0 0 OK
+  inject lane 1: delta 0 1 0 0 OK
+  inject lane 2: delta 0 0 1 0 OK
+  inject lane 3: delta 0 0 0 1 OK
+  AUTO TEST PASS
+
+--- GT B206 GTM (QSFP2) ---
+ s status       A auto test (fabric PRBS, BER, inject check)
+ p pattern      l loopback     d TX driver    o polarity
+ e RX LPM/DFE   f fabric mode  b BER run      c clear cnt
+ i inject error
+ t TX reset     x RX reset     R quad reset   g GTM RX calibration
+ q quit
+GT> q
+
+==== GT : PASS (148.426 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: c
+Die temp: 84.2 C (max 84.8 C)
+
+--- Si5344 test ---
+  462 registers written (CBPro design VP1202)
+  part number: 0x4453
+  0x000C status: 0xC0 (SYSINCAL=0 LOSXAXB=0 XAXB_ERR=0)
+  0x000E status: 0x2F - free-run on 48 MHz XTAL (no inputs enabled, LOL/HOLD expected)
+  0x0002 PN_BASE lo                 0x44
+  0x0003 PN_BASE hi                 0x53
+  0x0004 GRADE                      0x01
+  0x0005 DEVICE_REV                 0x03
+  0x000B I2C_ADDR                   0x68
+  0x000C SYSINCAL/LOSXAXB/XAXB_ERR  0xC0
+  0x000D LOS[3:0] OOF[7:4]          0x00
+  0x000E LOL/HOLD                   0x2F
+  0x000F CAL_PLL                    0xDD
+  0x0011 sticky 0x0C                0xC0
+  0x0012 sticky 0x0D                0x00
+  0x0013 sticky 0x0E                0x2F
+  0x00E2 ACTIVE_NVM_BANK            0x03
+  0x00FE DEVICE_READY               0x0F
+  0x0102 OUTALL_DISABLE_LOW         0x01
+  0x0112 OUT0 cfg                   0x06
+  0x0117 OUT1 cfg                   0x06
+  0x0126 OUT2 cfg                   0x06
+  0x012B OUT3 cfg                   0x06
+  DESIGN_ID (0x026B): 56 50 31 32 30 32 00 00
+  OPN_ID (0x0278): 00 00 00 00 00
+
+==== Si5344 : PASS (1.304 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: p
+Die temp: 84.5 C (max 84.8 C)
+
+--- Power telemetry (read-only PMBus) ---
+  0x41 PAGE 0: VOUT_MODE=0x14 V=0.799 A=4.671 C=48.5 STATUS=0x0000
+  0x41 PAGE 1: VOUT_MODE=0x14 V=0.799 A=3.625 C=47.2 STATUS=0x0000
+  0x4F PAGE 0: VOUT_MODE=0x14 V=0.798 A=0.009 C=45.8 STATUS=0x0840
+  0x4F PAGE 1: VOUT_MODE=0x14 V=0.798 A=0.011 C=44.0 STATUS=0x0840
+  0x5C PAGE 0: VOUT_MODE=0x13 V=1.099 A=1.603 C=51.6 STATUS=0x0002
+  0x5C PAGE 1: VOUT_MODE=0x13 V=1.799 A=0.289 C=52.6 STATUS=0x0002
+  0x5C PAGE 2: VOUT_MODE=0x13 V=1.500 A=1.291 C=53.5 STATUS=0x0002
+  0x5C PAGE 3: VOUT_MODE=0x13 V=0.799 A=5.406 C=53.2 STATUS=0x0002
+
+==== Power telemetry : PASS (0.055 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: t
+Die temp: 84.5 C (max 84.8 C)
+Die temp: 84.5 C (max 84.8 C)
+
+==== Temperature : PASS (0.002 s) ====
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: r
+Die temp: 85.4 C (max 85.4 C)
+Temperature  C >= 85 C; skipping test
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 

@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sun Dec  6 11:48:51 2026
+# Process ID         : 155525
+# Current directory  : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_util_ds_buf_0_2_synth_1
+# Command line       : vivado -log bd_system_util_ds_buf_0_2.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source bd_system_util_ds_buf_0_2.tcl
+# Log file           : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_util_ds_buf_0_2_synth_1/bd_system_util_ds_buf_0_2.vds
+# Journal file       : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_util_ds_buf_0_2_synth_1/vivado.jou
+# Running On         : eelab02-cto
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 26.04.1 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13800H
+# CPU Frequency      : 3697.598 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 65633 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 74222 MB
+# Available Virtual  : 64883 MB
+#-----------------------------------------------------------
+source bd_system_util_ds_buf_0_2.tcl -notrace

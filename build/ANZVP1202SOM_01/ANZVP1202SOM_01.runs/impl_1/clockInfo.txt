@@ -1,0 +1,320 @@
+-------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Dec  6 18:06:52 2026
+| Host         : eelab02-cto
+| Device       : xcvp1202-vsva2785-1MP-I-S
+-------------------------------------
+
+For more information on clockInfo.txt clock routing debug file see https://adaptivesupport.amd.com/s/article/000035660?language=en_US
+
+
+
+==================== CLOCKINFO PLACE_DESIGN START ====================
+
+********************************
+All Clocks With User Constraints
+********************************
+No user input conflicts found
+
+***********************
+Number Of Global Clocks
+***********************
+Number of global clocks: 9
+	Number of BUFGCE: 2
+	Number of BUFGCE_HDIO: 0
+	Number of BUFGCTRL: 0
+	Number of BUFGCE_DIV: 0
+	Number of BUFG_GT: 6
+	Number of BUFG_PS: 1
+	Number of BUFG_FABRIC: 0
+
+
+**************************************
+Clock Nets/Source Overview (CRP Input)
+**************************************
+Clock 2: bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk
+	Clock source type: BUFG_PS existing assigned track 6
+	Clock source region: X1Y1
+	Clock regions with fixed/placed loads: X10Y0 
+	Initial load regions: X10Y0 
+	Number of loads: 1
+Clock 4: bd_system_i/Serdes1/bank106_rx_bufg_gt/inst/usrclk
+	Clock source type: BUFG_GT
+	Clock source region: X0Y4
+	Clock regions with fixed/placed loads: X0Y4 
+	Initial load regions: X0Y4 
+	Number of loads: 1
+Clock 5: bd_system_i/Serdes1/bank106_tx_bufg_gt/inst/usrclk
+	Clock source type: BUFG_GT
+	Clock source region: X0Y4
+	Clock regions with fixed/placed loads: X0Y4 
+	Initial load regions: X0Y4 
+	Number of loads: 1
+Clock 6: bd_system_i/Serdes2/bank106_rx_bufg_gt/inst/usrclk
+	Clock source type: BUFG_GT
+	Clock source region: X9Y1
+	Clock regions with fixed/placed loads: X9Y1 
+	Initial load regions: X9Y1 
+	Number of loads: 1
+Clock 7: bd_system_i/Serdes2/bank106_tx_bufg_gt/inst/usrclk
+	Clock source type: BUFG_GT
+	Clock source region: X9Y1
+	Clock regions with fixed/placed loads: X9Y1 
+	Initial load regions: X9Y1 
+	Number of loads: 1
+Clock 8: bd_system_i/Serdes3/bank206_rx_bufg_gt/inst/usrclk
+	Clock source type: BUFG_GT
+	Clock source region: X9Y4
+	Clock regions with fixed/placed loads: X9Y4 
+	Initial load regions: X9Y4 
+	Number of loads: 1
+Clock 9: bd_system_i/Serdes3/bank206_tx_bufg_gt/inst/usrclk
+	Clock source type: BUFG_GT
+	Clock source region: X9Y4
+	Clock regions with fixed/placed loads: X9Y4 
+	Initial load regions: X9Y4 
+	Number of loads: 1
+Clock 1: bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1
+	Clock source type: BUFGCE
+	Clock source region: X10Y0
+	Clock regions with fixed/placed loads: X0Y1 X0Y2 X0Y3 X0Y4 X1Y1 X1Y2 X1Y3 X1Y4 X2Y1 X2Y2 X2Y3 X2Y4 X3Y1 X3Y2 X3Y3 X3Y4 X4Y1 X4Y2 X4Y3 X4Y4 X5Y1 X5Y2 X5Y3 X5Y4 X6Y1 X6Y2 X6Y3 X6Y4 X7Y1 X7Y2 X7Y3 X7Y4 X8Y1 X8Y2 X8Y3 X8Y4 X9Y1 X9Y2 X9Y3 X9Y4 
+	Initial load regions: X0Y1 X0Y4 X1Y1 X1Y3 X2Y1 X2Y2 X3Y1 X4Y1 X5Y1 X6Y1 X7Y1 X8Y4 X9Y1 X9Y4 
+	Number of loads: 3000
+Clock 3: bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive
+	Clock source type: BUFGCE
+	Clock source region: X10Y0
+	Clock regions with fixed/placed loads: X10Y0 
+	Initial load regions: X10Y0 
+	Number of loads: 1
+
+
+***************************************
+Validating Clocks With User Constraints:
+***************************************
+No clocks with user constraints found
+
+*****************
+Tool Constraints:
+*****************
+The following 2 clock nets belong to TOOL_CLOCK_DELAY_GROUP mmcm[1]_tgCDG:
+	bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive
+	bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1
+Constraining loads of Specific Clocks:
+	Considering BUFG_GT clock nets with fanout less than 10000
+	Clock Net of type BUFG_GT: bd_system_i/Serdes1/bank106_rx_bufg_gt/inst/usrclk
+	=====> Constrained 1 loads in clock region(s) rectangle X0Y4:X4Y4
+
+	Clock Net of type BUFG_GT: bd_system_i/Serdes1/bank106_tx_bufg_gt/inst/usrclk
+	=====> Constrained 1 loads in clock region(s) rectangle X0Y4:X4Y4
+
+	Clock Net of type BUFG_GT: bd_system_i/Serdes2/bank106_rx_bufg_gt/inst/usrclk
+	=====> Constrained 1 loads in clock region(s) rectangle X5Y1:X9Y1
+
+	Clock Net of type BUFG_GT: bd_system_i/Serdes2/bank106_tx_bufg_gt/inst/usrclk
+	=====> Constrained 1 loads in clock region(s) rectangle X5Y1:X9Y1
+
+	Clock Net of type BUFG_GT: bd_system_i/Serdes3/bank206_rx_bufg_gt/inst/usrclk
+	=====> Constrained 1 loads in clock region(s) rectangle X5Y4:X9Y4
+
+	Clock Net of type BUFG_GT: bd_system_i/Serdes3/bank206_tx_bufg_gt/inst/usrclk
+	=====> Constrained 1 loads in clock region(s) rectangle X5Y4:X9Y4
+
+
+
+
+*********************************
+Clock Routing & Distribution Info
+*********************************
+Clock 2: bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk
+  Source: X1Y1
+  VR/Distribution Track: 1
+  HR regions: X1Y1
+  VR regions: X1Y1
+  Root: X1Y1
+  VD regions: X1Y0, X1Y1, X1Y2, X1Y3, X1Y4
+  HD regions: X0Y0, X0Y1, X0Y2, X0Y3, X0Y4, X1Y0, X1Y1, X1Y2, X1Y3, X1Y4, X2Y0, X2Y1, X2Y2, X2Y3, X2Y4, X3Y0, X3Y1, X3Y2, X3Y3, X3Y4, X4Y0, X4Y1, X4Y2, X4Y3, X4Y4, X5Y0, X6Y0, X7Y0, X8Y0, X9Y0, X10Y0
+
+Clock 4: bd_system_i/Serdes1/bank106_rx_bufg_gt/inst/usrclk
+  Source: X0Y4
+  VR/Distribution Track: 6
+  HR regions: X0Y4
+  VR regions: X0Y4
+  Root: X0Y4
+  VD regions: X0Y4
+  HD regions: X0Y4, X1Y4, X2Y4, X3Y4, X4Y4
+
+Clock 5: bd_system_i/Serdes1/bank106_tx_bufg_gt/inst/usrclk
+  Source: X0Y4
+  VR/Distribution Track: 17
+  HR regions: X0Y4
+  VR regions: X0Y4
+  Root: X0Y4
+  VD regions: X0Y4
+  HD regions: X0Y4, X1Y4, X2Y4, X3Y4, X4Y4
+
+Clock 6: bd_system_i/Serdes2/bank106_rx_bufg_gt/inst/usrclk
+  Source: X9Y1
+  VR/Distribution Track: 23
+  HR regions: X9Y1
+  VR regions: X9Y1
+  Root: X9Y1
+  VD regions: X9Y1
+  HD regions: X5Y1, X6Y1, X7Y1, X8Y1, X9Y1
+
+Clock 7: bd_system_i/Serdes2/bank106_tx_bufg_gt/inst/usrclk
+  Source: X9Y1
+  VR/Distribution Track: 22
+  HR regions: X9Y1
+  VR regions: X9Y1
+  Root: X9Y1
+  VD regions: X9Y1
+  HD regions: X5Y1, X6Y1, X7Y1, X8Y1, X9Y1
+
+Clock 8: bd_system_i/Serdes3/bank206_rx_bufg_gt/inst/usrclk
+  Source: X9Y4
+  VR/Distribution Track: 4
+  HR regions: X9Y4
+  VR regions: X9Y4
+  Root: X9Y4
+  VD regions: X9Y4
+  HD regions: X5Y4, X6Y4, X7Y4, X8Y4, X9Y4
+
+Clock 9: bd_system_i/Serdes3/bank206_tx_bufg_gt/inst/usrclk
+  Source: X9Y4
+  VR/Distribution Track: 5
+  HR regions: X9Y4
+  VR regions: X9Y4
+  Root: X9Y4
+  VD regions: X9Y4
+  HD regions: X5Y4, X6Y4, X7Y4, X8Y4, X9Y4
+
+Clock 1: bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1
+  Source: X10Y0
+  VR/Distribution Track: 2
+  HR Track: 2
+  HR regions: X8Y0, X9Y0, X10Y0
+  VR regions: X8Y0, X5Y1, X5Y2
+  Root: X5Y2
+  VD regions: X5Y0, X5Y1, X5Y2, X5Y3, X5Y4
+  HD regions: X0Y1, X0Y2, X0Y3, X0Y4, X1Y1, X1Y2, X1Y3, X1Y4, X2Y1, X2Y2, X2Y3, X2Y4, X3Y1, X3Y2, X3Y3, X3Y4, X4Y1, X4Y2, X4Y3, X4Y4, X5Y1, X5Y2, X5Y3, X5Y4, X6Y1, X6Y2, X6Y3, X6Y4, X7Y1, X7Y2, X7Y3, X7Y4, X8Y0, X8Y1, X8Y2, X8Y3, X8Y4, X9Y1, X9Y2, X9Y3, X9Y4
+
+Clock 3: bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive
+  Source: X10Y0
+  VR/Distribution Track: 0
+  HR Track: 0
+  HR regions: X8Y0, X9Y0, X10Y0
+  VR regions: X8Y0, X5Y1, X5Y2
+  Root: X5Y2
+  VD regions: X5Y0, X5Y1, X5Y2, X5Y3, X5Y4
+  HD regions: X0Y1, X0Y2, X0Y3, X0Y4, X1Y1, X1Y2, X1Y3, X1Y4, X2Y1, X2Y2, X2Y3, X2Y4, X3Y1, X3Y2, X3Y3, X3Y4, X4Y1, X4Y2, X4Y3, X4Y4, X5Y1, X5Y2, X5Y3, X5Y4, X6Y1, X6Y2, X6Y3, X6Y4, X7Y1, X7Y2, X7Y3, X7Y4, X8Y0, X8Y1, X8Y2, X8Y3, X8Y4, X9Y0, X9Y1, X9Y2, X9Y3, X9Y4, X10Y0
+
+
+**************************************
+Number of clock sources in each region
+**************************************
+#BUFGCE, #BUFGCE_DIV, #BUFGCTRL, #BUFG_GT, #BUFG_PS, #BUFG_FABRIC, #BUFGCE_HDIO
+   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Y4| 0, 0, 0, 2, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 2, 0, 0, 0|                   X|                   X|                   X|
+   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Y3| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0|                   X|                   X|                   X|
+   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Y2| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0|                   X|                   X|                   X|
+   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Y1| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 1, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 2, 0, 0, 0|                   X|                   X|                   X|
+   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Y0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 2, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0| 0, 0, 0, 0, 0, 0, 0|
+   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+              X0                   X1                   X2                   X3                   X4                   X5                   X6                   X7                   X8                   X9                  X10                  X11                  X12       
+
+
+**************************************************************
+Clock Routing & Distribution Info After Depositing Clock Trees
+**************************************************************
+Clock 2: bd_system_i/CIPS_0/inst/pspmc_0/inst/pl0_ref_clk
+Clock source: X1Y1
+VR/Distribution Track: 1
+Clock root: X1Y2
+Clock expansion window: CLOCKREGION_X0Y1:CLOCKREGION_X4Y4
+Clock region(s) of placed loads: X10Y0 
+Number of loads: 1
+
+
+Clock 4: bd_system_i/Serdes1/bank106_rx_bufg_gt/inst/usrclk
+Clock source: X0Y4
+VR/Distribution Track: 6
+Clock root: X0Y4
+Clock expansion window: CLOCKREGION_X0Y4:CLOCKREGION_X0Y4
+Clock region(s) of placed loads: X0Y4 
+Number of loads: 4
+
+
+Clock 5: bd_system_i/Serdes1/bank106_tx_bufg_gt/inst/usrclk
+Clock source: X0Y4
+VR/Distribution Track: 17
+Clock root: X0Y4
+Clock expansion window: CLOCKREGION_X0Y4:CLOCKREGION_X0Y4
+Clock region(s) of placed loads: X0Y4 
+Number of loads: 4
+
+
+Clock 6: bd_system_i/Serdes2/bank106_rx_bufg_gt/inst/usrclk
+Clock source: X9Y1
+VR/Distribution Track: 23
+Clock root: X9Y1
+Clock expansion window: CLOCKREGION_X9Y1:CLOCKREGION_X9Y1
+Clock region(s) of placed loads: X9Y1 
+Number of loads: 4
+
+
+Clock 7: bd_system_i/Serdes2/bank106_tx_bufg_gt/inst/usrclk
+Clock source: X9Y1
+VR/Distribution Track: 22
+Clock root: X9Y1
+Clock expansion window: CLOCKREGION_X9Y1:CLOCKREGION_X9Y1
+Clock region(s) of placed loads: X9Y1 
+Number of loads: 4
+
+
+Clock 8: bd_system_i/Serdes3/bank206_rx_bufg_gt/inst/usrclk
+Clock source: X9Y4
+VR/Distribution Track: 4
+Clock root: X9Y4
+Clock expansion window: CLOCKREGION_X9Y4:CLOCKREGION_X9Y4
+Clock region(s) of placed loads: X9Y4 
+Number of loads: 4
+
+
+Clock 9: bd_system_i/Serdes3/bank206_tx_bufg_gt/inst/usrclk
+Clock source: X9Y4
+VR/Distribution Track: 5
+Clock root: X9Y4
+Clock expansion window: CLOCKREGION_X9Y4:CLOCKREGION_X9Y4
+Clock region(s) of placed loads: X9Y4 
+Number of loads: 4
+
+
+Clock 1: bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clk_out1
+Clock source: X10Y0
+VR/Distribution Track: 2
+HR Track: 2
+Clock root: X5Y2
+Clock expansion window: CLOCKREGION_X0Y1:CLOCKREGION_X9Y4
+Clock region(s) of placed loads: X0Y1 X0Y4 X1Y1 X1Y2 X1Y3 X3Y1 X4Y1 X5Y1 X6Y1 X7Y1 X7Y3 X9Y1 X9Y4 
+Number of loads: 4010
+
+
+Clock 3: bd_system_i/clk_wizard_0/inst/clock_primitive_inst/clkfbin_primitive
+Clock source: X10Y0
+VR/Distribution Track: 0
+HR Track: 0
+Clock root: X5Y2
+Clock expansion window: CLOCKREGION_X5Y2:CLOCKREGION_X5Y2
+Clock region(s) of placed loads: X10Y0 
+Number of loads: 1
+
+
+*************************************
+Clocks with Tool Applied Constraints:
+*************************************
+No clock nets with non-default tool applied GCLK_DESKEW constraints found.
+

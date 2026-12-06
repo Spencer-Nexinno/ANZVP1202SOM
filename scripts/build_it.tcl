@@ -1,6 +1,6 @@
 ###############################################################################
 # ANZVP1202 SOM Project Build Script
-# Vivado 2025.2
+# Vivado 2026.1
 ###############################################################################
 
 ###############################################################################
@@ -72,6 +72,7 @@ puts "Device           : $FPGA_PART"
 puts "================================================="
 
 file mkdir $PROJECT_DIR
+file mkdir $RELEASE_DIR
 
 create_project \
     $PROJECT_NAME \
@@ -152,8 +153,19 @@ puts "================================================="
 puts "Starting Synthesis"
 puts "================================================="
 
-launch_runs synth_1 -jobs 6
+launch_runs synth_1 -jobs 16
 wait_on_run synth_1
+
+set synth_status [get_property STATUS [get_runs synth_1]]
+if {[string first "synth_design Complete!" $synth_status] == -1} {
+    error "Synthesis did not complete successfully: $synth_status"
+}
+
+open_run synth_1
+set serdes2_quads [get_cells -hierarchical -quiet -filter {NAME =~ *Serdes2*gt_quad_base_0*inst*quad_inst}]
+if {[llength $serdes2_quads] > 0} {
+    set_property LOC GTYP_QUAD_X1Y0 [lindex $serdes2_quads 0]
+}
 
 ###############################################################################
 # Run Implementation
@@ -162,8 +174,14 @@ puts "================================================="
 puts "Starting Implementation"
 puts "================================================="
 
-launch_runs impl_1 -to_step write_bitstream -jobs 6
+launch_runs impl_1 -to_step write_bitstream -jobs 16
 wait_on_run impl_1
+
+set impl_status [get_property STATUS [get_runs impl_1]]
+if {[string first "write_device_image Complete!" $impl_status] == -1 &&
+    [string first "write_bitstream Complete!" $impl_status] == -1} {
+    error "Implementation or bitstream generation failed: $impl_status"
+}
 
 ###############################################################################
 # Report Status
@@ -178,10 +196,14 @@ puts "================================================="
 
 if {[llength $pdifile] > 0} {
     puts "Bitstream Generated:"
-    puts [lindex $pdifile 0]
-	file copy -force $pdifile $RELEASE_DIR
+    set generated_pdi [lindex $pdifile 0]
+    puts $generated_pdi
+    set release_pdi "$RELEASE_DIR/${PROJECT_NAME}.pdi"
+    file copy -force $generated_pdi $release_pdi
+    puts "PDI Copied:"
+    puts $release_pdi
 } else {
-    puts "ERROR: Bitstream not generated!"
+    error "Bitstream/PDI was not generated!"
 }
 
 ###############################################################################

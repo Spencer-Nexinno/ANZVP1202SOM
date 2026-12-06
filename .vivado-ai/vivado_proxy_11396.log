@@ -1,0 +1,725 @@
+2026/11/20 08:32:31.883033 vivado-proxy: starting PID=11396 host=eelab02-cto go=go1.25.11 GOARCH=amd64 GOOS=linux
+2026/11/20 08:32:31.883279 vivado-proxy: listening on 127.0.0.1:33239
+2026/11/20 08:32:31.883555 vivado-proxy: MCP_PROXY_PORT_DIR unset — running without connection authentication (loopback only)
+2026/11/20 08:32:31.884644 vivado-proxy: spawning: [/opt/Xilinx/2026.1/Vivado/bin/vivado -mode tcl -log .vivado-ai/vivado_34751861_e6f35b51.log -journal .vivado-ai/vivado_34751861_e6f35b51.jou -notrace -source .vivado-ai/init_34751861_e6f35b51.tcl]
+2026/11/20 08:32:31.885295 vivado-proxy: child PID 11405
+2026/11/20 08:32:31.885805 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:32:31.886002 vivado-proxy: output stream client connected from 127.0.0.1:38162
+2026/11/20 08:32:31.886155 vivado-proxy: output stream resuming from stdout=0 stderr=0
+2026/11/20 08:32:38.938996 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:32:38.939077 vivado-proxy: config webserver_url = http://localhost:8088
+2026/11/20 08:32:38.939113 vivado-proxy: config log_file_path = /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/.vivado-ai/vivado_34751861_e6f35b51.log
+2026/11/20 08:32:41.892172 vivado-proxy: message limit verified (10000000)
+2026/11/20 08:32:48.619965 vivado-proxy: exec [5wpns2i3ee2y] req=vivado-20261120-083231-ccb87576-b6829f-cmd-1 source ./scripts/build_it.tcl
+2026/11/20 08:32:53.261173 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:32:53.261765 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:32:53.860133 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:03.260659 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:03.261036 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:13.261756 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:13.262273 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:23.262055 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:23.262408 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:23.860211 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:33.263458 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:33.264819 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:43.260801 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:43.261240 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:53.261053 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:53.261389 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:33:53.860308 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:03.261296 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:03.261821 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:13.261097 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:13.261594 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:23.260866 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:23.261258 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:23.861056 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:33.260422 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:33.260849 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:43.260547 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:43.261370 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:53.260718 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:53.261118 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:34:53.861176 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:03.260984 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:03.261839 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:13.260952 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:13.261330 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:23.260715 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:23.261960 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:23.861675 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:33.260592 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:33.261084 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:43.260611 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:43.261394 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:53.260193 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:53.260620 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:35:53.861659 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:03.260595 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:03.260973 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:13.260751 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:13.261661 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:23.261292 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:23.261792 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:23.862037 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:33.260807 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:33.261307 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:43.261126 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:43.261984 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:53.260793 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:53.261166 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:36:53.862153 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:03.260809 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:03.261966 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:13.261114 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:13.261523 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:23.261122 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:23.261765 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:23.862691 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:33.260659 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:33.261117 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:43.260936 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:43.261448 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:45.323295 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:45.333368 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:45.333842 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:53.261405 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:37:53.262067 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:03.260731 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:03.261258 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:06.176238 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:06.180033 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:06.180731 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:13.260389 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:13.260924 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:23.261316 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:23.261850 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:33.261019 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:33.261536 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:36.181101 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:43.260837 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:43.261266 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:53.261444 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:38:53.261870 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:03.260714 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:03.261119 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:06.181589 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:13.260922 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:13.261385 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:23.260564 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:23.260986 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:33.260560 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:33.261023 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:36.181664 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:43.260783 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:43.261194 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:53.260784 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:39:53.261131 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:03.260993 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:03.261363 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:06.181147 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:13.260673 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:13.261154 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:23.260592 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:23.261027 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:33.260574 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:33.260944 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:36.182160 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:43.260503 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:43.261050 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:53.260132 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:40:53.260490 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:03.260955 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:03.261304 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:06.182636 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:13.260438 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:13.260797 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:23.260477 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:23.260866 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:33.260550 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:33.260939 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:36.182332 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:43.260635 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:43.261327 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:53.261105 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:41:53.261500 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:03.261010 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:03.261417 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:06.182987 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:13.260976 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:13.261300 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:23.260215 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:23.260620 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:33.260265 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:33.260746 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:36.182756 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:43.260923 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:43.261602 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:53.260924 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:42:53.261307 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:43:03.261307 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:43:03.261793 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:43:06.183007 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:43:13.260522 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:43:13.260916 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:43:23.260155 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:43:23.260523 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:52:54.082713 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:52:54.082789 vivado-proxy: exec [pmhpwkfin7ak] req=vivado-20261120-083231-ccb87576-b6829f-cmd-2 source ./scripts/build_it.tcl
+2026/11/20 08:53:04.338146 vivado-proxy: exec [otx374cpazq8] req=vivado-20261120-083231-ccb87576-b6829f-cmd-3 close_project
+2026/11/20 08:53:12.091357 vivado-proxy: exec [ddbskzze53ew] req=vivado-20261120-083231-ccb87576-b6829f-cmd-4 source ./scripts/build_it.tcl
+2026/11/20 08:53:13.260776 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:13.261608 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:23.261133 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:23.261765 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:33.260794 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:33.261360 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:36.196534 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:43.261298 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:43.261819 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:53.261332 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:53:53.262177 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:03.260888 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:03.261519 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:06.197046 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:13.261597 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:13.262476 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:23.261034 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:23.261408 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:33.260969 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:33.261327 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:36.202462 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:43.260888 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:43.261296 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:53.261498 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:54:53.261878 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:03.260978 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:03.261503 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:06.199856 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:13.261674 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:13.262107 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:23.260657 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:23.261153 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:33.261150 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:33.261672 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:36.199774 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:43.261197 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:43.261684 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:53.260890 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:55:53.261344 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:03.261290 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:03.261724 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:06.199996 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:13.260618 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:13.261093 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:21.557779 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:23.260928 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:23.261328 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:29.158734 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:33.261142 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:33.261594 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:36.200872 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:42.437979 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:43.260896 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:43.261304 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:53.261516 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:53.261935 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:56:54.503869 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:03.261412 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:03.261756 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:06.202096 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:13.261881 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:13.262271 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:23.261245 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:23.261763 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:33.260406 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:33.261067 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:36.202627 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:43.262044 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:43.262588 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:52.569116 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:52.576022 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:52.576345 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:53.260984 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:57:53.261579 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:03.261620 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:03.262175 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:12.786318 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:12.790134 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:12.790637 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:13.261542 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:13.262019 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:23.261652 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:23.262227 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:33.261288 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:33.261812 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:42.790450 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:43.261025 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:43.261702 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:53.261411 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:58:53.262024 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:03.261424 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:03.262155 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:12.791428 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:13.260948 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:13.261546 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:23.261296 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:23.261864 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:33.261719 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:33.262231 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:42.791205 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:43.260506 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:43.260971 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:53.261112 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 08:59:53.261740 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:03.261116 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:03.261512 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:12.791777 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:13.260935 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:13.261192 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:23.261138 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:23.261576 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:33.261513 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:33.262006 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:42.791410 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:43.260665 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:43.261146 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:53.260976 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:00:53.261332 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:03.260788 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:03.261142 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:12.791901 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:13.261182 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:13.261583 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:23.261318 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:23.261783 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:33.260920 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:33.261327 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:42.791940 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:43.261721 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:43.262079 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:53.261543 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:01:53.262146 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:03.261417 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:03.262141 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:12.793146 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:13.261881 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:13.262470 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:23.261015 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:23.261472 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:33.261517 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:33.268093 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:42.793551 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:43.261220 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:43.261645 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:53.261334 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:02:53.261957 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:03.261588 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:03.262066 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:12.794514 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:13.262794 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:13.263420 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:23.263030 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:23.264021 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:33.261262 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:33.261769 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:42.794643 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:43.261511 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:43.261961 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:53.261170 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:03:53.261801 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:03.261634 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:03.262173 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:12.794618 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:13.261642 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:13.261976 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:23.260976 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:23.261499 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:33.262252 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:33.262643 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:42.794994 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:43.260929 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:43.261290 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:53.262855 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:04:53.263636 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:05:03.261316 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:05:03.261807 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:05:12.795814 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:05:13.260773 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:05:13.261300 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:05:23.262855 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:05:23.263484 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:05.754446 vivado-proxy: exec [ahyog3t3node] req=vivado-20261120-083231-ccb87576-b6829f-cmd-5 close_project
+2026/11/20 09:09:14.262029 vivado-proxy: exec [z1sa7c4gpihm] req=vivado-20261120-083231-ccb87576-b6829f-cmd-6 source ./scripts/build_it.tcl
+2026/11/20 09:09:23.260993 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:23.261612 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:33.261290 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:33.261628 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:42.803016 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:43.260754 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:43.261561 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:53.260953 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:09:53.261280 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:03.261339 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:03.262193 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:12.803926 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:13.260934 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:13.261556 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:23.261312 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:23.262083 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:33.260496 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:33.261070 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:42.810495 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:43.260880 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:43.261709 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:53.260903 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:10:53.261318 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:03.260851 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:03.261281 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:12.807314 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:13.260545 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:13.261167 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:23.261197 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:23.261657 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:33.261651 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:33.262105 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:42.807161 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:43.260820 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:43.261133 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:53.261142 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:11:53.261609 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:03.260817 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:03.261255 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:12.807307 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:13.260720 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:13.261188 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:22.997565 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:23.260554 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:23.260999 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:33.260739 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:33.261259 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:42.809496 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:43.260454 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:43.260929 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:53.260753 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:12:53.261176 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:03.260474 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:03.260880 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:12.807660 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:13.261596 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:13.261962 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:23.260813 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:23.261220 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:33.260827 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:33.261251 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:42.808113 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:43.260985 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:43.261394 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:53.260641 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:13:53.261001 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:03.261240 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:03.261619 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:12.808679 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:13.261519 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:13.262046 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:19.345939 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:19.350044 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:19.350483 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:23.261601 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:23.261981 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:33.261309 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:33.261705 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:43.260930 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:43.261327 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:44.240885 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:44.244877 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:44.245211 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:53.260960 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:14:53.261324 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:03.261825 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:03.262221 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:13.261598 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:13.261967 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:14.245581 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:23.260593 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:23.261217 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:33.260715 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:33.261087 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:43.261338 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:43.261796 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:44.245948 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:53.260927 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:15:53.261281 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:03.260751 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:03.261216 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:13.260832 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:13.261200 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:14.245943 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:23.260370 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:23.260966 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:33.260692 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:33.261065 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:43.261756 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:43.262474 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:44.245590 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:53.261334 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:16:53.261770 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:03.260932 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:03.261388 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:13.261741 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:13.263787 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:14.245544 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:23.260501 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:23.260886 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:33.261033 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:33.261562 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:43.260866 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:43.261291 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:44.246517 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:53.260558 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:17:53.261060 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:03.261710 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:03.262566 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:13.260760 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:13.261171 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:14.246673 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:23.261044 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:23.261435 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:33.260898 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:33.261516 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:43.261297 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:43.261690 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:44.246740 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:53.261099 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:18:53.261638 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:03.260505 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:03.260927 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:13.260674 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:13.261024 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:14.246517 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:23.261543 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:23.261928 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:33.260721 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:33.261249 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:43.262092 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:43.263121 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:44.247030 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:53.262390 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:19:53.263399 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:03.261119 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:03.261523 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:13.261495 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:13.262003 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:14.246616 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:23.260692 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:23.261075 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:33.260657 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:33.261128 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:43.261275 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:43.261803 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:44.246715 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:53.261708 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:20:53.262178 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:03.260635 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:03.261186 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:13.260381 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:13.260712 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:14.247148 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:23.261610 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:23.262471 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:33.261175 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:33.261588 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:43.261256 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:43.261564 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:21:44.248249 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:27:26.702474 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:27:26.702551 vivado-proxy: exec [wb5c4r81s7oz] req=vivado-20261120-083231-ccb87576-b6829f-cmd-7 open_hw_manager; open_hw_target -quiet
+2026/11/20 09:27:34.441893 vivado-proxy: exec [aoyyxv5btgqw] req=vivado-20261120-083231-ccb87576-b6829f-cmd-8 puts [get_hw_servers]; puts [get_hw_targets -of_objects [get_hw_servers]]
+2026/11/20 09:27:57.592068 vivado-proxy: exec [cnjhh6xpof5y] req=vivado-20261120-083231-ccb87576-b6829f-cmd-9 connect_hw_server -url localhost:3121 -allow_non_jtag
+2026/11/20 09:28:09.878387 vivado-proxy: exec [j871btbbw9z4] req=vivado-20261120-083231-ccb87576-b6829f-cmd-10 puts [get_hw_targets -of_objects [get_hw_servers]]
+2026/11/20 09:45:43.786315 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:45:43.786398 vivado-proxy: exec [t34p4tcq07su] req=vivado-20261120-083231-ccb87576-b6829f-cmd-11 refresh_hw_server -quiet; puts [get_hw_targets -of_objects [get_hw_servers]]
+2026/11/20 09:51:33.523506 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:51:33.523578 vivado-proxy: exec [ccpycuus1z43] req=vivado-20261120-083231-ccb87576-b6829f-cmd-12 refresh_hw_server -quiet; puts [get_hw_targets -of_objects [get_hw_servers]]
+2026/11/20 09:53:23.768098 vivado-proxy: exec [siutxaxg823n] req=vivado-20261120-083231-ccb87576-b6829f-cmd-13 open_project ./build/ANZVP1202SOM_01/ANZVP1202SOM_01.xpr; puts [list_property [get_ports PL_UART*]]; puts [get_cells -hier -filter {NAME =~ *axi_uartlite*}]
+2026/11/20 09:53:33.243540 vivado-proxy: exec [a0n4ml8w6hyq] req=vivado-20261120-083231-ccb87576-b6829f-cmd-14 puts [get_ports -quiet PL_UART*]; puts [get_cells -hier -quiet -filter {NAME =~ *axi_uartlite*}]
+2026/11/20 09:53:33.261072 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:53:33.261280 vivado-proxy: HELLO handshake complete, protocol v3
+2026/11/20 09:53:41.837250 vivado-proxy: exec [do9aaw3qis7k] req=vivado-20261120-083231-ccb87576-b6829f-cmd-15 open_project ./build/ANZVP1202SOM_01/ANZVP1202SOM_01.xpr; puts [get_ports -quiet PL_UART*]; puts [get_cells -hier -quiet -filter {NAME =~ *axi_uartlite*}]
+2026/11/20 09:53:50.341631 vivado-proxy: exec [p3ow2jheosr1] req=vivado-20261120-083231-ccb87576-b6829f-cmd-16 puts [get_ports -quiet *UART*]; puts [get_cells -hier -quiet *uartlite*]
+2026/11/20 10:56:51.640215 vivado-proxy: received signal terminated, forwarding to child
+2026/11/20 10:56:51.640384 vivado-proxy: stdout read error: read |0: file already closed
+2026/11/20 10:56:51.640424 vivado-proxy: stderr read error: read |0: file already closed
+2026/11/20 10:56:51.640430 vivado-proxy: child exited: signal: terminated
+2026/11/20 10:56:51.640446 vivado-proxy: last output from Vivado before it exited:
+C object CMakeFiles/versal_plm.elf.dir/common/xplm_proc.c.obj
+[8/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_main.c.obj
+[9/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_startup.c.obj
+[10/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_loader.c.obj
+[11/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_module.c.obj
+[12/13] Building C object CMakeFiles/versal_plm.elf.dir/common/xplm_pm.c.obj
+[13/13] Linking C executable versal_plm.elf
+lto-wrapper.real: warning: using serial compilation of 6 LTRANS jobs
+lto-wrapper.real: note: see the '-flto' option documentation for more information
+   text	   data	    bss	    dec	    hex	filename
+ 306046	  14328	  60232	 380606	  5cebe	versal_plm.elf
+[Lopper]: Successfully generated Versal PLM application 'versal_plm' at ./.Xil/Vivado-53849-eelab02-cto/versal_plm
+
+INFO: [Hsi 55-2125] App generation using lopper took time: Wall-30.510000 s, User-49.950000 s, System-20.140000 s
+INFO: [Project 1-5217] Successfully generated the Versal_PLM application.
+INFO: [Project 1-1179] Generating ANZVP1202SOM_top.bif file ...
+[WARNING]: The marker PMC_DATA is found more than once.
+INFO: [Project 1-5212] File ./gen_files/pmc_data.cdo generated successfully.
+[WARNING]: The marker LPD_DATA is found more than once.
+INFO: [Project 1-5212] File ./gen_files/lpd_data.cdo generated successfully.
+[WARNING]: The marker FPD_DATA is found more than once.
+INFO: [Project 1-5212] File ./gen_files/fpd_data.cdo generated successfully.
+INFO: [Project 1-5212] File ANZVP1202SOM_top_markers.rcdo generated successfully.
+INFO: [Project 1-5212] File ANZVP1202SOM_top_markers.rnpi generated successfully.
+INFO: [Project 1-5210] BIF generation completed successfully.
+Generate BIFGen complete. Time (s): cpu = 00:00:57 ; elapsed = 00:00:38 . Memory (MB): peak = 8958.426 ; gain = 0.035 ; free physical = 42283 ; free virtual = 55529
+INFO: [Bootgen-1] Starting bootgen to generate PDI.
+Running bootgen.
+Found bootgen at /opt/Xilinx/2026.1/Vivado/bin/bootgen
+Running '/opt/Xilinx/2026.1/Vivado/bin/bootgen -arch versal -image ANZVP1202SOM_top.bif -w -o ANZVP1202SOM_top.pdi'
+
+
+****** Bootgen v2026.1
+  **** Build date : Jun  5 2026-04:58:28
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+[INFO]   : Bootimage generated successfully
+
+Bootgen Completed Successfully.
+INFO: [Bootgen-2] Bootgen finished and PDI generated successfully.
+Generate BootGen complete. Time (s): cpu = 00:00:00.91 ; elapsed = 00:00:01 . Memory (MB): peak = 8958.426 ; gain = 0.000 ; free physical = 42290 ; free virtual = 55534
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+301 Infos, 120 Warnings, 4 Critical Warnings and 0 Errors encountered.
+write_device_image completed successfully
+write_device_image: Time (s): cpu = 00:02:26 ; elapsed = 00:01:50 . Memory (MB): peak = 8958.480 ; gain = 623.621 ; free physical = 42403 ; free virtual = 55647
+INFO: [Common 17-206] Exiting Vivado at Fri Nov 20 09:21:36 2026...
+[Fri Nov 20 09:21:42 2026] impl_1 finished
+wait_on_runs: Time (s): cpu = 00:00:01 ; elapsed = 00:06:37 . Memory (MB): peak = 5950.930 ; gain = 0.000 ; free physical = 49541 ; free virtual = 62702
+# set pdifile [glob -nocomplain \
+#     "$PROJECT_DIR/$PROJECT_NAME.runs/impl_1/*.pdi"]
+# puts ""
+
+# puts "================================================="
+=================================================
+# puts "Build Complete"
+Build Complete
+# puts "================================================="
+=================================================
+# if {[llength $pdifile] > 0} {
+#     puts "Bitstream Generated:"
+#     puts [lindex $pdifile 0]
+# 	file copy -force $pdifile $RELEASE_DIR
+# } else {
+#     puts "ERROR: Bitstream not generated!"
+# }
+Bitstream Generated:
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/ANZVP1202SOM_top.pdi
+# write_hw_platform \
+#     -fixed \
+#     -include_bit \
+#     -force \
+#     "$RELEASE_DIR/${PROJECT_NAME}.xsa"
+WARNING: [Project 1-5564] For a Versal design the -include_bit option is not required. The generated platform will always contain a PDI. If the Device Image is generated then it will be the post-implementation PDI(s), otherwise it will be a pre-synthesis PDI.
+INFO: [Project 1-1918] Creating Hardware Platform: /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_01.xsa ...
+INFO: [Project 1-1943] The Hardware Platform can be used for Hardware
+INFO: [Project 1-1941] Successfully created Hardware Platform: /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_01.xsa
+write_hw_platform: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 5950.930 ; gain = 0.000 ; free physical = 49315 ; free virtual = 62481
+# puts "XSA Exported:"
+XSA Exported:
+# puts "$RELEASE_DIR/${PROJECT_NAME}.xsa"
+/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_01.xsa
+
+VSCEND:0
+INFO: [MCP 00-101] ===MCP_CMD_END:z1sa7c4gpihm:0===
+INFO: [MCP 00-100] ===MCP_CMD_START:wb5c4r81s7oz===
+VSCSTART
+
+VSCEND:0
+INFO: [MCP 00-101] ===MCP_CMD_END:wb5c4r81s7oz:0===
+INFO: [MCP 00-100] ===MCP_CMD_START:aoyyxv5btgqw===
+VSCSTART
+WARNING: [Labtoolstcl 44-132] No matching hw_servers were found.
+
+WARNING: [Labtoolstcl 44-132] No matching hw_servers were found.
+WARNING: [Labtoolstcl 44-133] No matching hw_targets were found.
+Resolution: Use the connect_hw_server command to open a connection to a server and then rerun the get_hw_targets command.
+
+
+VSCEND:0
+INFO: [MCP 00-101] ===MCP_CMD_END:aoyyxv5btgqw:0===
+INFO: [MCP 00-100] ===MCP_CMD_START:cnjhh6xpof5y===
+VSCSTART
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx cs_server v2026.1
+  **** Build Info : #60 | 2026-06-15 19:15 UTC | a9691a9
+    ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+localhost:3121
+VSCEND:0
+INFO: [MCP 00-101] ===MCP_CMD_END:cnjhh6xpof5y:0===
+INFO: [MCP 00-100] ===MCP_CMD_START:j871btbbw9z4===
+VSCSTART
+ERROR: [Labtoolstcl 44-199] No matching targets found on connected servers: localhost
+Resolution: If needed connect the desired target to a server and use command refresh_hw_server. Then rerun the get_hw_targets command.
+ERROR: [Common 17-39] 'get_hw_targets' failed due to earlier errors.
+
+VSCEND:1
+INFO: [MCP 00-101] ===MCP_CMD_END:j871btbbw9z4:1===
+INFO: [MCP 00-100] ===MCP_CMD_START:t34p4tcq07su===
+VSCSTART
+ERROR: [Labtoolstcl 44-199] No matching targets found on connected servers: localhost
+Resolution: If needed connect the desired target to a server and use command refresh_hw_server. Then rerun the get_hw_targets command.
+ERROR: [Common 17-39] 'get_hw_targets' failed due to earlier errors.
+
+VSCEND:1
+INFO: [MCP 00-101] ===MCP_CMD_END:t34p4tcq07su:1===
+INFO: [MCP 00-100] ===MCP_CMD_START:ccpycuus1z43===
+VSCSTART
+ERROR: [Labtoolstcl 44-199] No matching targets found on connected servers: localhost
+Resolution: If needed connect the desired target to a server and use command refresh_hw_server. Then rerun the get_hw_targets command.
+ERROR: [Common 17-39] 'get_hw_targets' failed due to earlier errors.
+
+VSCEND:1
+INFO: [MCP 00-101] ===MCP_CMD_END:ccpycuus1z43:1===
+INFO: [MCP 00-100] ===MCP_CMD_START:siutxaxg823n===
+VSCSTART
+ERROR: [Coretcl 2-101] Project './build/ANZVP1202SOM_01/ANZVP1202SOM_01.xpr' is already open.
+
+VSCEND:1
+INFO: [MCP 00-101] ===MCP_CMD_END:siutxaxg823n:1===
+INFO: [MCP 00-100] ===MCP_CMD_START:a0n4ml8w6hyq===
+VSCSTART
+
+
+
+VSCEND:0
+INFO: [MCP 00-101] ===MCP_CMD_END:a0n4ml8w6hyq:0===
+INFO: [MCP 00-100] ===MCP_CMD_START:do9aaw3qis7k===
+VSCSTART
+ERROR: [Coretcl 2-101] Project './build/ANZVP1202SOM_01/ANZVP1202SOM_01.xpr' is already open.
+
+VSCEND:1
+INFO: [MCP 00-101] ===MCP_CMD_END:do9aaw3qis7k:1===
+INFO: [MCP 00-100] ===MCP_CMD_START:p3ow2jheosr1===
+VSCSTART
+
+
+
+VSCEND:0
+INFO: [MCP 00-101] ===MCP_CMD_END:p3ow2jheosr1:0===

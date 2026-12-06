@@ -9,6 +9,28 @@ project(${APP_NAME})
 find_package(common)
 include(${CMAKE_SOURCE_DIR}/Board_Test.cmake NO_POLICY_SCOPE)
 include(${CMAKE_CURRENT_SOURCE_DIR}/UserConfig.cmake)
+
+get_filename_component(REPOSITORY_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
+set(SI5344_REGISTER_IMAGE "${REPOSITORY_ROOT}/Docs/Si5344-RevD-VP1202-Registers.txt")
+set(SI5344_GENERATOR "${REPOSITORY_ROOT}/scripts/generate_si5344_header.py")
+set(SI5344_REGISTER_HEADER "${CMAKE_BINARY_DIR}/include/si5344_registers.h")
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/include")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${SI5344_REGISTER_IMAGE}"
+    "${SI5344_GENERATOR}"
+)
+execute_process(
+    COMMAND "${Python3_EXECUTABLE}" "${SI5344_GENERATOR}"
+            "${SI5344_REGISTER_IMAGE}" "${SI5344_REGISTER_HEADER}"
+    RESULT_VARIABLE SI5344_GENERATOR_RESULT
+    ERROR_VARIABLE SI5344_GENERATOR_ERROR
+)
+if(NOT "${SI5344_GENERATOR_RESULT}" STREQUAL "0")
+    message(FATAL_ERROR "Failed to generate Si5344 register header: ${SI5344_GENERATOR_ERROR}")
+endif()
+
 enable_language(C ASM)
 collect(PROJECT_LIB_DEPS xilstandalone;xiltimer;lwip220)
 

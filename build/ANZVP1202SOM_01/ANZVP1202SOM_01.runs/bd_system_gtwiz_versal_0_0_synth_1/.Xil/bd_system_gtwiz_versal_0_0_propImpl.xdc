@@ -1,0 +1,10 @@
+set_property SRC_FILE_INFO {cfile:/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gtwiz_versal_0_0/ip_0/bd_system_gtwiz_versal_0_0_gt_quad_base_0.xdc rfile:../../../ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gtwiz_versal_0_0/ip_0/bd_system_gtwiz_versal_0_0_gt_quad_base_0.xdc id:1 order:EARLY scoped_inst:inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst} [current_design]
+current_instance inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst
+set_property src_info {type:SCOPED_XDC file:1 line:43 export:INPUT save:INPUT read:READ} [current_design]
+create_waiver -internal -scope -type CDC -id {CDC-11} -user "gt_quad_base" -desc "CDC-11 waived as it is safe" -to [get_pins -hier -filter {SCOPED_NAME =~ *ch*_*x_dprst/u_rst_sync/syncstages_ff_reg[0]/D}]
+set_property src_info {type:SCOPED_XDC file:1 line:44 export:INPUT save:INPUT read:READ} [current_design]
+create_waiver -internal -scope -type CDC -id {CDC-11} -user "gt_quad_base" -desc "CDC-11 waived as it is safe" -to [get_pins -hier -filter {SCOPED_NAME =~ *ch*_*x_mstrst/u_rst_sync/syncstages_ff_reg[0]/D}]
+set_property src_info {type:SCOPED_XDC file:1 line:45 export:INPUT save:INPUT read:READ} [current_design]
+create_waiver -internal -scope -type CDC -id {CDC-11} -user "gt_quad_base" -desc "CDC-11 waived as it is safe" -to [get_pins -hier -filter {SCOPED_NAME =~ *ch*_*x_mstresetdone/mstdatapathreset_xpm_sync/syncstages_ff_reg[0]/D}]
+set_property src_info {type:SCOPED_XDC file:1 line:46 export:INPUT save:INPUT read:READ} [current_design]
+create_waiver -internal -scope -type CDC -id {CDC-11} -user "gt_quad_base" -desc "CDC-11 waived as it is safe" -to [get_pins -hier -filter {SCOPED_NAME =~ *ch*_*x_mstresetdone/mstreset_xpm_sync/syncstages_ff_reg[0]/D}]

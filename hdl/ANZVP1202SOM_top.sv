@@ -15,6 +15,8 @@ module ANZVP1202SOM_top
     Bank106_GT_REFCLK_clk_p,
     Bank200_GT_REFCLK_clk_n,
     Bank200_GT_REFCLK_clk_p,
+    Bank206_GT_REFCLK_clk_n,
+    Bank206_GT_REFCLK_clk_p,
     LPDDR4_CLK1_clk_n,
     LPDDR4_CLK1_clk_p,
     LPDDR4_CLK2_clk_n,
@@ -145,11 +147,17 @@ module ANZVP1202SOM_top
     bank200_GT_Serial_grx_n,
     bank200_GT_Serial_grx_p,
     bank200_GT_Serial_gtx_n,
-    bank200_GT_Serial_gtx_p);
+    bank200_GT_Serial_gtx_p,
+    bank206_GT_Serial_grx_n,
+    bank206_GT_Serial_grx_p,
+    bank206_GT_Serial_gtx_n,
+    bank206_GT_Serial_gtx_p);
   input [0:0]Bank106_GT_REFCLK_clk_n;
   input [0:0]Bank106_GT_REFCLK_clk_p;
   input [0:0]Bank200_GT_REFCLK_clk_n;
   input [0:0]Bank200_GT_REFCLK_clk_p;
+  input [0:0]Bank206_GT_REFCLK_clk_n;
+  input [0:0]Bank206_GT_REFCLK_clk_p;
   input [0:0]LPDDR4_CLK1_clk_n;
   input [0:0]LPDDR4_CLK1_clk_p;
   input [0:0]LPDDR4_CLK2_clk_n;
@@ -165,10 +173,10 @@ module ANZVP1202SOM_top
   output [0:0]TRIP1_CH0_LPDDR4_ck_c_b;
   output [0:0]TRIP1_CH0_LPDDR4_ck_t_a;
   output [0:0]TRIP1_CH0_LPDDR4_ck_t_b;
-  output [1:0]TRIP1_CH0_LPDDR4_cke_a;
-  output [1:0]TRIP1_CH0_LPDDR4_cke_b;
-  output [1:0]TRIP1_CH0_LPDDR4_cs_a;
-  output [1:0]TRIP1_CH0_LPDDR4_cs_b;
+  output [0:0]TRIP1_CH0_LPDDR4_cke_a;
+  output [0:0]TRIP1_CH0_LPDDR4_cke_b;
+  output [0:0]TRIP1_CH0_LPDDR4_cs_a;
+  output [0:0]TRIP1_CH0_LPDDR4_cs_b;
   inout [1:0]TRIP1_CH0_LPDDR4_dmi_a;
   inout [1:0]TRIP1_CH0_LPDDR4_dmi_b;
   inout [15:0]TRIP1_CH0_LPDDR4_dq_a;
@@ -184,10 +192,10 @@ module ANZVP1202SOM_top
   output [0:0]TRIP1_CH1_LPDDR4_ck_c_b;
   output [0:0]TRIP1_CH1_LPDDR4_ck_t_a;
   output [0:0]TRIP1_CH1_LPDDR4_ck_t_b;
-  output [1:0]TRIP1_CH1_LPDDR4_cke_a;
-  output [1:0]TRIP1_CH1_LPDDR4_cke_b;
-  output [1:0]TRIP1_CH1_LPDDR4_cs_a;
-  output [1:0]TRIP1_CH1_LPDDR4_cs_b;
+  output [0:0]TRIP1_CH1_LPDDR4_cke_a;
+  output [0:0]TRIP1_CH1_LPDDR4_cke_b;
+  output [0:0]TRIP1_CH1_LPDDR4_cs_a;
+  output [0:0]TRIP1_CH1_LPDDR4_cs_b;
   inout [1:0]TRIP1_CH1_LPDDR4_dmi_a;
   inout [1:0]TRIP1_CH1_LPDDR4_dmi_b;
   inout [15:0]TRIP1_CH1_LPDDR4_dq_a;
@@ -203,10 +211,10 @@ module ANZVP1202SOM_top
   output [0:0]TRIP2_CH0_LPDDR4_ck_c_b;
   output [0:0]TRIP2_CH0_LPDDR4_ck_t_a;
   output [0:0]TRIP2_CH0_LPDDR4_ck_t_b;
-  output [1:0]TRIP2_CH0_LPDDR4_cke_a;
-  output [1:0]TRIP2_CH0_LPDDR4_cke_b;
-  output [1:0]TRIP2_CH0_LPDDR4_cs_a;
-  output [1:0]TRIP2_CH0_LPDDR4_cs_b;
+  output [0:0]TRIP2_CH0_LPDDR4_cke_a;
+  output [0:0]TRIP2_CH0_LPDDR4_cke_b;
+  output [0:0]TRIP2_CH0_LPDDR4_cs_a;
+  output [0:0]TRIP2_CH0_LPDDR4_cs_b;
   inout [1:0]TRIP2_CH0_LPDDR4_dmi_a;
   inout [1:0]TRIP2_CH0_LPDDR4_dmi_b;
   inout [15:0]TRIP2_CH0_LPDDR4_dq_a;
@@ -222,10 +230,10 @@ module ANZVP1202SOM_top
   output [0:0]TRIP2_CH1_LPDDR4_ck_c_b;
   output [0:0]TRIP2_CH1_LPDDR4_ck_t_a;
   output [0:0]TRIP2_CH1_LPDDR4_ck_t_b;
-  output [1:0]TRIP2_CH1_LPDDR4_cke_a;
-  output [1:0]TRIP2_CH1_LPDDR4_cke_b;
-  output [1:0]TRIP2_CH1_LPDDR4_cs_a;
-  output [1:0]TRIP2_CH1_LPDDR4_cs_b;
+  output [0:0]TRIP2_CH1_LPDDR4_cke_a;
+  output [0:0]TRIP2_CH1_LPDDR4_cke_b;
+  output [0:0]TRIP2_CH1_LPDDR4_cs_a;
+  output [0:0]TRIP2_CH1_LPDDR4_cs_b;
   inout [1:0]TRIP2_CH1_LPDDR4_dmi_a;
   inout [1:0]TRIP2_CH1_LPDDR4_dmi_b;
   inout [15:0]TRIP2_CH1_LPDDR4_dq_a;
@@ -241,10 +249,10 @@ module ANZVP1202SOM_top
   output [0:0]TRIP3_CH0_LPDDR4_ck_c_b;
   output [0:0]TRIP3_CH0_LPDDR4_ck_t_a;
   output [0:0]TRIP3_CH0_LPDDR4_ck_t_b;
-  output [1:0]TRIP3_CH0_LPDDR4_cke_a;
-  output [1:0]TRIP3_CH0_LPDDR4_cke_b;
-  output [1:0]TRIP3_CH0_LPDDR4_cs_a;
-  output [1:0]TRIP3_CH0_LPDDR4_cs_b;
+  output [0:0]TRIP3_CH0_LPDDR4_cke_a;
+  output [0:0]TRIP3_CH0_LPDDR4_cke_b;
+  output [0:0]TRIP3_CH0_LPDDR4_cs_a;
+  output [0:0]TRIP3_CH0_LPDDR4_cs_b;
   inout [1:0]TRIP3_CH0_LPDDR4_dmi_a;
   inout [1:0]TRIP3_CH0_LPDDR4_dmi_b;
   inout [15:0]TRIP3_CH0_LPDDR4_dq_a;
@@ -260,10 +268,10 @@ module ANZVP1202SOM_top
   output [0:0]TRIP3_CH1_LPDDR4_ck_c_b;
   output [0:0]TRIP3_CH1_LPDDR4_ck_t_a;
   output [0:0]TRIP3_CH1_LPDDR4_ck_t_b;
-  output [1:0]TRIP3_CH1_LPDDR4_cke_a;
-  output [1:0]TRIP3_CH1_LPDDR4_cke_b;
-  output [1:0]TRIP3_CH1_LPDDR4_cs_a;
-  output [1:0]TRIP3_CH1_LPDDR4_cs_b;
+  output [0:0]TRIP3_CH1_LPDDR4_cke_a;
+  output [0:0]TRIP3_CH1_LPDDR4_cke_b;
+  output [0:0]TRIP3_CH1_LPDDR4_cs_a;
+  output [0:0]TRIP3_CH1_LPDDR4_cs_b;
   inout [1:0]TRIP3_CH1_LPDDR4_dmi_a;
   inout [1:0]TRIP3_CH1_LPDDR4_dmi_b;
   inout [15:0]TRIP3_CH1_LPDDR4_dq_a;
@@ -281,11 +289,17 @@ module ANZVP1202SOM_top
   input [3:0]bank200_GT_Serial_grx_p;
   output [3:0]bank200_GT_Serial_gtx_n;
   output [3:0]bank200_GT_Serial_gtx_p;
+  input [3:0]bank206_GT_Serial_grx_n;
+  input [3:0]bank206_GT_Serial_grx_p;
+  output [3:0]bank206_GT_Serial_gtx_n;
+  output [3:0]bank206_GT_Serial_gtx_p;
 
   wire [0:0]Bank106_GT_REFCLK_clk_n;
   wire [0:0]Bank106_GT_REFCLK_clk_p;
   wire [0:0]Bank200_GT_REFCLK_clk_n;
   wire [0:0]Bank200_GT_REFCLK_clk_p;
+  wire [0:0]Bank206_GT_REFCLK_clk_n;
+  wire [0:0]Bank206_GT_REFCLK_clk_p;
   wire [0:0]LPDDR4_CLK1_clk_n;
   wire [0:0]LPDDR4_CLK1_clk_p;
   wire [0:0]LPDDR4_CLK2_clk_n;
@@ -316,10 +330,10 @@ module ANZVP1202SOM_top
   wire [0:0]TRIP1_CH0_LPDDR4_ck_c_b;
   wire [0:0]TRIP1_CH0_LPDDR4_ck_t_a;
   wire [0:0]TRIP1_CH0_LPDDR4_ck_t_b;
-  wire [1:0]TRIP1_CH0_LPDDR4_cke_a;
-  wire [1:0]TRIP1_CH0_LPDDR4_cke_b;
-  wire [1:0]TRIP1_CH0_LPDDR4_cs_a;
-  wire [1:0]TRIP1_CH0_LPDDR4_cs_b;
+  wire [0:0]TRIP1_CH0_LPDDR4_cke_a;
+  wire [0:0]TRIP1_CH0_LPDDR4_cke_b;
+  wire [0:0]TRIP1_CH0_LPDDR4_cs_a;
+  wire [0:0]TRIP1_CH0_LPDDR4_cs_b;
   wire [1:0]TRIP1_CH0_LPDDR4_dmi_a;
   wire [1:0]TRIP1_CH0_LPDDR4_dmi_b;
   wire [15:0]TRIP1_CH0_LPDDR4_dq_a;
@@ -335,10 +349,10 @@ module ANZVP1202SOM_top
   wire [0:0]TRIP1_CH1_LPDDR4_ck_c_b;
   wire [0:0]TRIP1_CH1_LPDDR4_ck_t_a;
   wire [0:0]TRIP1_CH1_LPDDR4_ck_t_b;
-  wire [1:0]TRIP1_CH1_LPDDR4_cke_a;
-  wire [1:0]TRIP1_CH1_LPDDR4_cke_b;
-  wire [1:0]TRIP1_CH1_LPDDR4_cs_a;
-  wire [1:0]TRIP1_CH1_LPDDR4_cs_b;
+  wire [0:0]TRIP1_CH1_LPDDR4_cke_a;
+  wire [0:0]TRIP1_CH1_LPDDR4_cke_b;
+  wire [0:0]TRIP1_CH1_LPDDR4_cs_a;
+  wire [0:0]TRIP1_CH1_LPDDR4_cs_b;
   wire [1:0]TRIP1_CH1_LPDDR4_dmi_a;
   wire [1:0]TRIP1_CH1_LPDDR4_dmi_b;
   wire [15:0]TRIP1_CH1_LPDDR4_dq_a;
@@ -354,10 +368,10 @@ module ANZVP1202SOM_top
   wire [0:0]TRIP2_CH0_LPDDR4_ck_c_b;
   wire [0:0]TRIP2_CH0_LPDDR4_ck_t_a;
   wire [0:0]TRIP2_CH0_LPDDR4_ck_t_b;
-  wire [1:0]TRIP2_CH0_LPDDR4_cke_a;
-  wire [1:0]TRIP2_CH0_LPDDR4_cke_b;
-  wire [1:0]TRIP2_CH0_LPDDR4_cs_a;
-  wire [1:0]TRIP2_CH0_LPDDR4_cs_b;
+  wire [0:0]TRIP2_CH0_LPDDR4_cke_a;
+  wire [0:0]TRIP2_CH0_LPDDR4_cke_b;
+  wire [0:0]TRIP2_CH0_LPDDR4_cs_a;
+  wire [0:0]TRIP2_CH0_LPDDR4_cs_b;
   wire [1:0]TRIP2_CH0_LPDDR4_dmi_a;
   wire [1:0]TRIP2_CH0_LPDDR4_dmi_b;
   wire [15:0]TRIP2_CH0_LPDDR4_dq_a;
@@ -373,10 +387,10 @@ module ANZVP1202SOM_top
   wire [0:0]TRIP2_CH1_LPDDR4_ck_c_b;
   wire [0:0]TRIP2_CH1_LPDDR4_ck_t_a;
   wire [0:0]TRIP2_CH1_LPDDR4_ck_t_b;
-  wire [1:0]TRIP2_CH1_LPDDR4_cke_a;
-  wire [1:0]TRIP2_CH1_LPDDR4_cke_b;
-  wire [1:0]TRIP2_CH1_LPDDR4_cs_a;
-  wire [1:0]TRIP2_CH1_LPDDR4_cs_b;
+  wire [0:0]TRIP2_CH1_LPDDR4_cke_a;
+  wire [0:0]TRIP2_CH1_LPDDR4_cke_b;
+  wire [0:0]TRIP2_CH1_LPDDR4_cs_a;
+  wire [0:0]TRIP2_CH1_LPDDR4_cs_b;
   wire [1:0]TRIP2_CH1_LPDDR4_dmi_a;
   wire [1:0]TRIP2_CH1_LPDDR4_dmi_b;
   wire [15:0]TRIP2_CH1_LPDDR4_dq_a;
@@ -392,10 +406,10 @@ module ANZVP1202SOM_top
   wire [0:0]TRIP3_CH0_LPDDR4_ck_c_b;
   wire [0:0]TRIP3_CH0_LPDDR4_ck_t_a;
   wire [0:0]TRIP3_CH0_LPDDR4_ck_t_b;
-  wire [1:0]TRIP3_CH0_LPDDR4_cke_a;
-  wire [1:0]TRIP3_CH0_LPDDR4_cke_b;
-  wire [1:0]TRIP3_CH0_LPDDR4_cs_a;
-  wire [1:0]TRIP3_CH0_LPDDR4_cs_b;
+  wire [0:0]TRIP3_CH0_LPDDR4_cke_a;
+  wire [0:0]TRIP3_CH0_LPDDR4_cke_b;
+  wire [0:0]TRIP3_CH0_LPDDR4_cs_a;
+  wire [0:0]TRIP3_CH0_LPDDR4_cs_b;
   wire [1:0]TRIP3_CH0_LPDDR4_dmi_a;
   wire [1:0]TRIP3_CH0_LPDDR4_dmi_b;
   wire [15:0]TRIP3_CH0_LPDDR4_dq_a;
@@ -411,10 +425,10 @@ module ANZVP1202SOM_top
   wire [0:0]TRIP3_CH1_LPDDR4_ck_c_b;
   wire [0:0]TRIP3_CH1_LPDDR4_ck_t_a;
   wire [0:0]TRIP3_CH1_LPDDR4_ck_t_b;
-  wire [1:0]TRIP3_CH1_LPDDR4_cke_a;
-  wire [1:0]TRIP3_CH1_LPDDR4_cke_b;
-  wire [1:0]TRIP3_CH1_LPDDR4_cs_a;
-  wire [1:0]TRIP3_CH1_LPDDR4_cs_b;
+  wire [0:0]TRIP3_CH1_LPDDR4_cke_a;
+  wire [0:0]TRIP3_CH1_LPDDR4_cke_b;
+  wire [0:0]TRIP3_CH1_LPDDR4_cs_a;
+  wire [0:0]TRIP3_CH1_LPDDR4_cs_b;
   wire [1:0]TRIP3_CH1_LPDDR4_dmi_a;
   wire [1:0]TRIP3_CH1_LPDDR4_dmi_b;
   wire [15:0]TRIP3_CH1_LPDDR4_dq_a;
@@ -432,6 +446,10 @@ module ANZVP1202SOM_top
   wire [3:0]bank200_GT_Serial_grx_p;
   wire [3:0]bank200_GT_Serial_gtx_n;
   wire [3:0]bank200_GT_Serial_gtx_p;
+  wire [3:0]bank206_GT_Serial_grx_n;
+  wire [3:0]bank206_GT_Serial_grx_p;
+  wire [3:0]bank206_GT_Serial_gtx_n;
+  wire [3:0]bank206_GT_Serial_gtx_p;
 
   IOBUF PL_GPIO_tri_iobuf_0
        (.I(PL_GPIO_tri_o_0),
@@ -458,6 +476,8 @@ module ANZVP1202SOM_top
         .Bank106_GT_REFCLK_clk_p(Bank106_GT_REFCLK_clk_p),
         .Bank200_GT_REFCLK_clk_n(Bank200_GT_REFCLK_clk_n),
         .Bank200_GT_REFCLK_clk_p(Bank200_GT_REFCLK_clk_p),
+        .Bank206_GT_REFCLK_clk_n(Bank206_GT_REFCLK_clk_n),
+        .Bank206_GT_REFCLK_clk_p(Bank206_GT_REFCLK_clk_p),
         .LPDDR4_CLK1_clk_n(LPDDR4_CLK1_clk_n),
         .LPDDR4_CLK1_clk_p(LPDDR4_CLK1_clk_p),
         .LPDDR4_CLK2_clk_n(LPDDR4_CLK2_clk_n),
@@ -590,6 +610,10 @@ module ANZVP1202SOM_top
         .bank200_GT_Serial_grx_n(bank200_GT_Serial_grx_n),
         .bank200_GT_Serial_grx_p(bank200_GT_Serial_grx_p),
         .bank200_GT_Serial_gtx_n(bank200_GT_Serial_gtx_n),
-        .bank200_GT_Serial_gtx_p(bank200_GT_Serial_gtx_p));
+        .bank200_GT_Serial_gtx_p(bank200_GT_Serial_gtx_p),
+        .bank206_GT_Serial_grx_n(bank206_GT_Serial_grx_n),
+        .bank206_GT_Serial_grx_p(bank206_GT_Serial_grx_p),
+        .bank206_GT_Serial_gtx_n(bank206_GT_Serial_gtx_n),
+        .bank206_GT_Serial_gtx_p(bank206_GT_Serial_gtx_p));
 endmodule
 

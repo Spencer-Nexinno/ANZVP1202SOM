@@ -1,0 +1,51 @@
+{
+  "name": "anzvp1202_platform",
+  "type": "PLATFORM",
+  "configuration": {
+    "description": "",
+    "xsa": "/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_01.xsa",
+    "xsaPathInPlatform": "anzvp1202_platform/hw/ANZVP1202SOM_01.xsa",
+    "emulationXsa": "",
+    "emulationXsaPathInPlatform": "",
+    "isCustomFSBL": false,
+    "fsblPath": "",
+    "pmufwElf": "",
+    "flow": "EMBEDDED",
+    "processorsMap": {
+      "psv_cortexa72_0": "psv_cortexa72",
+      "psv_cortexa72_1": "psv_cortexa72",
+      "psv_cortexr5_0": "psv_cortexr5",
+      "psv_cortexr5_1": "psv_cortexr5",
+      "psv_pmc_0": "psv_pmc",
+      "psv_psm_0": "psv_psm"
+    },
+    "supportedOS": [
+      "standalone",
+      "freertos",
+      "linux"
+    ],
+    "supportedFamily": "versal",
+    "stdGenHookList": [],
+    "componentType": "PLATFORM",
+    "domains": [
+      {
+        "name": "standalone_domain",
+        "displayName": "standalone_domain",
+        "processor": "psv_cortexa72_0",
+        "cpuType": "cortex-a72",
+        "cpuInstance": "psv_cortexa72_0",
+        "os": "standalone",
+        "architecture": "UNKNOWN_ARCH",
+        "appTemplate": "empty_application",
+        "isBootDomain": false,
+        "qemuData": "resources/standalone_domain/qemu",
+        "qemuArgsFile": "resources/standalone_domain/qemu/qemu_args.txt",
+        "pmcQemuArgsFile": "resources/standalone_domain/qemu/pmc_args.txt",
+        "isBSPGenReq": false
+      }
+    ],
+    "emptyToolchainConfiguration": []
+  },
+  "useSysrootToolchain": false,
+  "templateFlow": "VITIS"
+}

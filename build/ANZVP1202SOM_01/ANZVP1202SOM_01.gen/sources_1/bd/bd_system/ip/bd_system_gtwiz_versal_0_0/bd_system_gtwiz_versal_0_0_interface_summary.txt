@@ -1,0 +1,15 @@
+===================================  Interface Summary Table ===================================
+  
++----------------+------------------------------+----------+--------------------------+
+| Interface Info | Parameters                   | CONFIG 0 | Interface-QUAD Mapping   |
++----------------+------------------------------+----------+--------------------------+
+| Interface 0    | TX LINE RATE (Gb/s)          | 25.78125 | INTF0_RX0 <==> QUAD0_RX0 |
+| DUPLEX         | TX PLL TYPE                  | LCPLL    | INTF0_TX0 <==> QUAD0_TX0 |
+| 4 lanes        | TX REF CLK FREQ (MHz)        | 156.25   | INTF0_RX1 <==> QUAD0_RX1 |
+|                | Actual TX REF CLK FREQ (MHz) | 156.25   | INTF0_TX1 <==> QUAD0_TX1 |
+|                | RX LINE RATE (Gb/s)          | 25.78125 | INTF0_RX2 <==> QUAD0_RX2 |
+|                | RX PLL TYPE                  | LCPLL    | INTF0_TX2 <==> QUAD0_TX2 |
+|                | RX REF CLK FREQ (MHz)        | 156.25   | INTF0_RX3 <==> QUAD0_RX3 |
+|                | Actual RX REF CLK FREQ (MHz) | 156.25   | INTF0_TX3 <==> QUAD0_TX3 |
+|                |                              |          |                          |
++----------------+------------------------------+----------+--------------------------+

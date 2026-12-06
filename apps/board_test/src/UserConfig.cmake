@@ -10,7 +10,8 @@ cmake_minimum_required(VERSION 3.16)
 # Add any compiler definitions, they will be added as extra definitions
 # Example : Adding VERBOSE=1 will pass -DVERBOSE=1 to the compiler.
 set(USER_COMPILE_DEFINITIONS
-""
+"BOARD_TEST_DIRECT_ETHERNET"
+"BOARD_TEST_SI5344"
 )
 
 # Undefine any previously specified compiler definitions, either built in or provided with a -D option
@@ -36,6 +37,7 @@ set(USER_COMPILE_SOURCES
 "platform_zynq.c"
 "platform_zynqmp.c"
 "sfp.c"
+"si5344.c"
 "si5324.c"
 "tcp_perf_server.c"
 )

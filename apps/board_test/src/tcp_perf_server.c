@@ -46,6 +46,10 @@ void print_app_header(void)
 	xil_printf("On Host: Run $iperf -c %s -i %d -t 300 -w 2M\r\n",
 			inet_ntoa(server_netif.ip_addr),
 			INTERIM_REPORT_INTERVAL);
+#if defined(BOARD_TEST_DIRECT_ETHERNET)
+	xil_printf("Direct cable: set host IPv4 to 192.168.1.100/24, no gateway\r\n");
+	xil_printf("Verify with: ping 192.168.1.10; iperf -c 192.168.1.10 -t 10\r\n");
+#endif
 #endif /* LWIP_IPV6 */
 }
 

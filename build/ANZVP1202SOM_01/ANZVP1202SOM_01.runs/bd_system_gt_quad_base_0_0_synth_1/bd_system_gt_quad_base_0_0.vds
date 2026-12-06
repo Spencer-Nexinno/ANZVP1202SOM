@@ -1,0 +1,1039 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite GOLD license has been detected. Your current license is active and will expire on Permanent.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sun Dec  6 11:48:51 2026
+# Process ID         : 155532
+# Current directory  : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_gt_quad_base_0_0_synth_1
+# Command line       : vivado -log bd_system_gt_quad_base_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source bd_system_gt_quad_base_0_0.tcl
+# Log file           : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_gt_quad_base_0_0_synth_1/bd_system_gt_quad_base_0_0.vds
+# Journal file       : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_gt_quad_base_0_0_synth_1/vivado.jou
+# Running On         : eelab02-cto
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 26.04.1 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13800H
+# CPU Frequency      : 3697.598 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 65633 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 74222 MB
+# Available Virtual  : 64883 MB
+#-----------------------------------------------------------
+source bd_system_gt_quad_base_0_0.tcl -notrace
+Command: synth_design -top bd_system_gt_quad_base_0_0 -part xcvp1202-vsva2785-1MP-i-S -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvp1202'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvp1202'
+INFO: [Device 21-403] Loading part xcvp1202-vsva2785-1MP-i-S
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 156376
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3387.988 ; gain = 258.852 ; free physical = 15627 ; free virtual = 27566
+---------------------------------------------------------------------------------
+INFO: [Synth 8-11241] undeclared symbol 'apb3_pen_int', assumed default net type 'wire' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:1381]
+INFO: [Synth 8-6157] synthesizing module 'bd_system_gt_quad_base_0_0' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'bd_system_gt_quad_base_0_0_inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:52]
+INFO: [Synth 8-6157] synthesizing module 'bd_system_gt_quad_base_0_0_axi_lite_apb3_bridge' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_axi_lite_to_apb3_inst.v:50]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_gt_quad_base_0_0_axi_lite_apb3_bridge' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_axi_lite_to_apb3_inst.v:50]
+INFO: [Synth 8-6157] synthesizing module 'bd_system_gt_quad_base_0_0_tx_function' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_tx_function.v:51]
+INFO: [Synth 8-6157] synthesizing module 'xpm_cdc_sync_rst' [/opt/Xilinx/2026.1/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:1059]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_cdc_sync_rst' (0#1) [/opt/Xilinx/2026.1/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:1059]
+INFO: [Synth 8-6157] synthesizing module 'xpm_cdc_sync_rst__parameterized0' [/opt/Xilinx/2026.1/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:1059]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_cdc_sync_rst__parameterized0' (0#1) [/opt/Xilinx/2026.1/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:1059]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_gt_quad_base_0_0_tx_function' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_tx_function.v:51]
+INFO: [Synth 8-6157] synthesizing module 'bd_system_gt_quad_base_0_0_rx_function' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_rx_function.v:51]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_gt_quad_base_0_0_rx_function' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_rx_function.v:51]
+INFO: [Synth 8-6157] synthesizing module 'GTYP_QUAD' [/opt/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:67141]
+INFO: [Synth 8-6155] done synthesizing module 'GTYP_QUAD' (0#1) [/opt/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:67141]
+INFO: [Synth 8-6157] synthesizing module 'bd_system_gt_quad_base_0_0_gtyp_rstdone' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:3534]
+INFO: [Synth 8-6157] synthesizing module 'xpm_cdc_single' [/opt/Xilinx/2026.1/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_cdc_single' (0#1) [/opt/Xilinx/2026.1/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_gt_quad_base_0_0_gtyp_rstdone' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:3534]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_gt_quad_base_0_0_inst' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:52]
+INFO: [Synth 8-7071] port 'hsclk0_lcpllrsvdout' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_rpllrsvdout' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_lcpllrsvdout' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_rpllrsvdout' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'altclk' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_lcpllclkrsvd0' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_lcpllclkrsvd1' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_lcpllgtgrefclk' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_lcpllrsvd0' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_lcpllrsvd1' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_rpllclkrsvd0' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_rpllclkrsvd1' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_rpllgtgrefclk' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_rpllrsvd0' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk0_rpllrsvd1' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_lcpllclkrsvd0' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_lcpllclkrsvd1' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_lcpllgtgrefclk' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_lcpllrsvd0' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_lcpllrsvd1' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_rpllclkrsvd0' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_rpllclkrsvd1' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_rpllgtgrefclk' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_rpllrsvd0' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7071] port 'hsclk1_rpllrsvd1' of module 'bd_system_gt_quad_base_0_0_inst' is unconnected for instance 'inst' [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-7023] instance 'inst' of module 'bd_system_gt_quad_base_0_0_inst' has 1024 connections declared, but only 999 given [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:3284]
+INFO: [Synth 8-6155] done synthesizing module 'bd_system_gt_quad_base_0_0' (0#1) [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0.v:53]
+WARNING: [Synth 8-6014] Unused sequential element counter_reg was removed.  [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_axi_lite_to_apb3_inst.v:124]
+WARNING: [Synth 8-3848] Net hsclk0_lcpllrsvdout in module/entity bd_system_gt_quad_base_0_0_inst does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:485]
+WARNING: [Synth 8-3848] Net hsclk0_rpllrsvdout in module/entity bd_system_gt_quad_base_0_0_inst does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:490]
+WARNING: [Synth 8-3848] Net hsclk1_lcpllrsvdout in module/entity bd_system_gt_quad_base_0_0_inst does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:498]
+WARNING: [Synth 8-3848] Net hsclk1_rpllrsvdout in module/entity bd_system_gt_quad_base_0_0_inst does not have driver. [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0_inst.v:503]
+INFO: [Synth 8-7129] Port src_clk in module xpm_cdc_single is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvdout[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvdout[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvdout[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvdout[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvdout[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvdout[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvdout[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvdout[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvdout[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvdout[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvdout[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvdout[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvdout[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvdout[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvdout[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvdout[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvdout[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvdout[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvdout[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvdout[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvdout[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvdout[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvdout[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvdout[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvdout[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvdout[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvdout[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvdout[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvdout[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvdout[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvdout[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvdout[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port altclk in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_lite_araddr[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_lite_araddr[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_lite_awaddr[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port s_axi_lite_awaddr[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllclkrsvd0 in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllclkrsvd1 in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd0[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd0[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd0[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd0[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd0[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd0[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd0[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd0[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd1[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd1[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd1[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd1[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd1[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd1[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd1[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_lcpllrsvd1[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllclkrsvd0 in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllclkrsvd1 in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd0[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd0[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd0[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd0[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd0[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd0[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd0[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd0[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd1[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd1[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd1[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd1[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd1[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd1[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd1[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk0_rpllrsvd1[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllclkrsvd0 in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllclkrsvd1 in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd0[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd0[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd0[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd0[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd0[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd0[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd0[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd0[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd1[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd1[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd1[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd1[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd1[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd1[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd1[1] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_lcpllrsvd1[0] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllclkrsvd0 in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllclkrsvd1 in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvd0[7] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvd0[6] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvd0[5] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvd0[4] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvd0[3] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Synth 8-7129] Port hsclk1_rpllrsvd0[2] in module bd_system_gt_quad_base_0_0_inst is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3496.926 ; gain = 367.789 ; free physical = 12546 ; free virtual = 24479
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3496.926 ; gain = 367.789 ; free physical = 12507 ; free virtual = 24440
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3496.926 ; gain = 367.789 ; free physical = 12507 ; free virtual = 24440
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3507.895 ; gain = 0.000 ; free physical = 11995 ; free virtual = 23930
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0_ooc.xdc] for cell 'inst'
+create_clock: Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 3826.273 ; gain = 134.000 ; free physical = 9154 ; free virtual = 21105
+Finished Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/synth/bd_system_gt_quad_base_0_0_ooc.xdc] for cell 'inst'
+Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0.xdc] for cell 'inst'
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.gen/sources_1/bd/bd_system/ip/bd_system_gt_quad_base_0_0/bd_system_gt_quad_base_0_0.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/bd_system_gt_quad_base_0_0_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/bd_system_gt_quad_base_0_0_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Timing 38-2] Deriving generated clocks
+Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_gt_quad_base_0_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_gt_quad_base_0_0_synth_1/dont_touch.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/opt/Xilinx/2026.1/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/bd_system_gt_quad_base_0_0_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/bd_system_gt_quad_base_0_0_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Project 1-1714] 140 XPM XDC files have been applied to the design.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3839.148 ; gain = 0.000 ; free physical = 9188 ; free virtual = 21139
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.14 . Memory (MB): peak = 3842.117 ; gain = 0.000 ; free physical = 9143 ; free virtual = 21094
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:33 ; elapsed = 00:00:34 . Memory (MB): peak = 3842.117 ; gain = 712.980 ; free physical = 7565 ; free virtual = 19522
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvp1202-vsva2785-1MP-i-S
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:33 ; elapsed = 00:00:34 . Memory (MB): peak = 3850.121 ; gain = 720.984 ; free physical = 7565 ; free virtual = 19522
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:34 . Memory (MB): peak = 3850.121 ; gain = 720.984 ; free physical = 7447 ; free virtual = 19404
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'PS_reg' in module 'bd_system_gt_quad_base_0_0_axi_lite_apb3_bridge'
+INFO: [Synth 8-802] inferred FSM for state register 'arb_state_reg' in module 'bd_system_gt_quad_base_0_0_tx_function'
+INFO: [Synth 8-802] inferred FSM for state register 'gpoState_reg' in module 'bd_system_gt_quad_base_0_0_tx_function'
+INFO: [Synth 8-802] inferred FSM for state register 'txrate_state_reg' in module 'bd_system_gt_quad_base_0_0_tx_function'
+INFO: [Synth 8-802] inferred FSM for state register 'txprbs_state_reg' in module 'bd_system_gt_quad_base_0_0_tx_function'
+INFO: [Synth 8-802] inferred FSM for state register 'arb_state_reg' in module 'bd_system_gt_quad_base_0_0_rx_function'
+INFO: [Synth 8-802] inferred FSM for state register 'gpoState_reg' in module 'bd_system_gt_quad_base_0_0_rx_function'
+INFO: [Synth 8-802] inferred FSM for state register 'rxrate_state_reg' in module 'bd_system_gt_quad_base_0_0_rx_function'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                   RESET |                        000000001 |                             0000
+             LATCH_RADDR |                        000000010 |                             0001
+              WAIT_RDATA |                        000000100 |                             0010
+             LATCH_RDATA |                        000001000 |                             0011
+              SEND_RDATA |                        000010000 |                             0100
+              WAIT_WDATA |                        000100000 |                             0101
+   LATCH_WADDR_AND_WDATA |                        001000000 |                             0110
+              WAIT_WRESP |                        010000000 |                             0111
+              SEND_WRESP |                        100000000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'PS_reg' using encoding 'one-hot' in module 'bd_system_gt_quad_base_0_0_axi_lite_apb3_bridge'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+            TXPRBS_START |                               01 |                               01
+           TXPRBS_STATE1 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'txprbs_state_reg' using encoding 'one-hot' in module 'bd_system_gt_quad_base_0_0_tx_function'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+            TXRATE_START |                            00001 |                            00001
+           TXRATE_STATE1 |                            00010 |                            00010
+           TXRATE_STATE2 |                            00100 |                            00100
+           TXRATE_STATE3 |                            01000 |                            01000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'txrate_state_reg' using encoding 'one-hot' in module 'bd_system_gt_quad_base_0_0_tx_function'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+               ARB_START |                            00001 |                            00001
+                ARB_WAIT |                            00010 |                            00010
+              ARB_REPORT |                            00100 |                            00100
+        ARB_WAIT_NXT_REQ |                            01000 |                            01000
+                 ARB_INC |                            10000 |                            10000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'arb_state_reg' using encoding 'one-hot' in module 'bd_system_gt_quad_base_0_0_tx_function'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                                0 |                               00
+                 iSTATE0 |                                1 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'gpoState_reg' using encoding 'sequential' in module 'bd_system_gt_quad_base_0_0_tx_function'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+            RXRATE_START |                            00001 |                            00001
+           RXRATE_STATE1 |                            00010 |                            00010
+           RXRATE_STATE2 |                            00100 |                            00100
+           RXRATE_STATE3 |                            01000 |                            01000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'rxrate_state_reg' using encoding 'one-hot' in module 'bd_system_gt_quad_base_0_0_rx_function'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+               ARB_START |                            00001 |                            00001
+                ARB_WAIT |                            00010 |                            00010
+              ARB_REPORT |                            00100 |                            00100
+        ARB_WAIT_NXT_REQ |                            01000 |                            01000
+                 ARB_INC |                            10000 |                            10000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'arb_state_reg' using encoding 'one-hot' in module 'bd_system_gt_quad_base_0_0_rx_function'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                                0 |                               00
+                 iSTATE0 |                                1 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'gpoState_reg' using encoding 'sequential' in module 'bd_system_gt_quad_base_0_0_rx_function'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:34 ; elapsed = 00:00:35 . Memory (MB): peak = 3850.121 ; gain = 720.984 ; free physical = 7232 ; free virtual = 19190
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    8 Bit       Adders := 8     
+	   2 Input    4 Bit       Adders := 16    
+	   2 Input    3 Bit       Adders := 4     
++---Registers : 
+	               32 Bit    Registers := 2     
+	               16 Bit    Registers := 1     
+	               11 Bit    Registers := 4     
+	                8 Bit    Registers := 28    
+	                4 Bit    Registers := 52    
+	                3 Bit    Registers := 148   
+	                2 Bit    Registers := 78    
+	                1 Bit    Registers := 259   
++---Muxes : 
+	   2 Input   16 Bit        Muxes := 1     
+	   9 Input    9 Bit        Muxes := 1     
+	   2 Input    9 Bit        Muxes := 10    
+	   5 Input    8 Bit        Muxes := 8     
+	   4 Input    5 Bit        Muxes := 8     
+	   2 Input    5 Bit        Muxes := 64    
+	   5 Input    5 Bit        Muxes := 8     
+	   2 Input    4 Bit        Muxes := 28    
+	   4 Input    4 Bit        Muxes := 8     
+	   2 Input    3 Bit        Muxes := 12    
+	   2 Input    2 Bit        Muxes := 162   
+	   9 Input    2 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 1     
+	   9 Input    1 Bit        Muxes := 7     
+	   2 Input    1 Bit        Muxes := 189   
+	   4 Input    1 Bit        Muxes := 19    
+	   5 Input    1 Bit        Muxes := 24    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 3984 (col length:166)
+BRAMs: 2682 (col length: RAMB18 168 RAMB36 84)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3332] Sequential element (ch0_tx_function_inst/FSM_onehot_txrate_state_reg[4]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch1_tx_function_inst/FSM_onehot_txrate_state_reg[4]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch2_tx_function_inst/FSM_onehot_txrate_state_reg[4]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch3_tx_function_inst/FSM_onehot_txrate_state_reg[4]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch0_rx_function_inst/FSM_onehot_rxrate_state_reg[4]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch1_rx_function_inst/FSM_onehot_rxrate_state_reg[4]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch2_rx_function_inst/FSM_onehot_rxrate_state_reg[4]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch3_rx_function_inst/FSM_onehot_rxrate_state_reg[4]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 3915.168 ; gain = 786.031 ; free physical = 5417 ; free virtual = 17384
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:12 ; elapsed = 00:01:15 . Memory (MB): peak = 5040.734 ; gain = 1911.598 ; free physical = 17283 ; free virtual = 29256
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:13 ; elapsed = 00:01:16 . Memory (MB): peak = 5088.766 ; gain = 1959.629 ; free physical = 16894 ; free virtual = 28868
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__86`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__86' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__87`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__87' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__88`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__88' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__89`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__89' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__90`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__90' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__91`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__91' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__92`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__92' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__93`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__93' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__94`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__94' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__95`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__95' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__96`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__96' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__97`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__97' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__parameterized0__1`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__parameterized0__1' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__98`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__98' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__99`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__99' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__1`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__1' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__72`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__72' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__73`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__73' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__74`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__74' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__75`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__75' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__76`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__76' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__77`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__77' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__78`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__78' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__79`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__79' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__80`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__80' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__81`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__81' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__82`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__82' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__83`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__83' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__parameterized0__2`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__parameterized0__2' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__84`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__84' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__85`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__85' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__2`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__2' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__58`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__58' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__59`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__59' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__60`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__60' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__61`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__61' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__62`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__62' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__63`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__63' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__64`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__64' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__65`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__65' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__66`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__66' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__67`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__67' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__68`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__68' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__69`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__69' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__parameterized0__3`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__parameterized0__3' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__70`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__70' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__71`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__71' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__3`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__3' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__7`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__7' done
+
+
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__8`
+   Worst Slack before retiming is 7.497 ns and worst slack after retiming is 7.497 ns
+   Numbers of local forward move = 0, and local backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `xpm_cdc_sync_rst__8' done
+
+
+INFO: [Common 17-14] Message 'Synth 8-5816' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Synth 8-11328] No retiming is needed, due to no register satisfying retiming conditions
+INFO: [Common 17-14] Message 'Synth 8-11328' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Synth 8-3332] Sequential element (ch0_tx_function_inst/FSM_onehot_arb_state_reg[1]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch1_tx_function_inst/FSM_onehot_arb_state_reg[1]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch2_tx_function_inst/FSM_onehot_arb_state_reg[1]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+WARNING: [Synth 8-3332] Sequential element (ch3_tx_function_inst/FSM_onehot_arb_state_reg[1]) is unused and will be removed from module bd_system_gt_quad_base_0_0_inst.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:15 ; elapsed = 00:01:18 . Memory (MB): peak = 5088.766 ; gain = 1959.629 ; free physical = 16947 ; free virtual = 28921
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 5285.578 ; gain = 2156.441 ; free physical = 16441 ; free virtual = 28405
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 5285.578 ; gain = 2156.441 ; free physical = 16433 ; free virtual = 28397
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 5285.578 ; gain = 2156.441 ; free physical = 16425 ; free virtual = 28389
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 5285.578 ; gain = 2156.441 ; free physical = 16417 ; free virtual = 28381
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 5285.578 ; gain = 2156.441 ; free physical = 16393 ; free virtual = 28357
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 5285.578 ; gain = 2156.441 ; free physical = 16385 ; free virtual = 28349
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Retiming Report:
++--------------------+----+
+|Retiming summary:   |    | 
++--------------------+----+
+|Forward Retiming    | 32 | 
+|Backward Retiming   | 5  | 
+|New registers added | 58 | 
+|Registers deleted   | 13 | 
++--------------------+----+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |GTYP_QUAD |     1|
+|2     |LUT1      |     1|
+|3     |LUT2      |   189|
+|4     |LUT3      |   223|
+|5     |LUT4      |    90|
+|6     |LUT5      |   177|
+|7     |LUT6      |   251|
+|8     |FDPE      |     4|
+|9     |FDRE      |  1468|
+|10    |FDSE      |    36|
++------+----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 5285.578 ; gain = 2156.441 ; free physical = 16385 ; free virtual = 28349
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 12 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:02 ; elapsed = 00:01:05 . Memory (MB): peak = 5285.578 ; gain = 1811.250 ; free physical = 16259 ; free virtual = 28222
+Synthesis Optimization Complete : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 5285.578 ; gain = 2156.441 ; free physical = 16259 ; free virtual = 28222
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5285.578 ; gain = 0.000 ; free physical = 16225 ; free virtual = 28189
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5320.211 ; gain = 0.000 ; free physical = 15735 ; free virtual = 27699
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 418504e
+INFO: [Common 17-83] Releasing license: Synthesis
+391 Infos, 17 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:33 ; elapsed = 00:01:34 . Memory (MB): peak = 5320.246 ; gain = 3503.109 ; free physical = 19608 ; free virtual = 31571
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 4131.569; main = 4042.748; forked = 176.447
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 6228.867; main = 5320.215; forked = 1039.098
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5344.223 ; gain = 0.000 ; free physical = 19618 ; free virtual = 31581
+INFO: [Common 17-1381] The checkpoint '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_gt_quad_base_0_0_synth_1/bd_system_gt_quad_base_0_0.dcp' has been generated.
+INFO: [Ipptcl 7-1612] Added synthesis output to IP cache for IP bd_system_gt_quad_base_0_0, cache-ID = d7a9bf59869bcb8d
+INFO: [Coretcl 2-1174] Renamed 140 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00 . Memory (MB): peak = 5344.223 ; gain = 0.000 ; free physical = 23228 ; free virtual = 35194
+INFO: [Common 17-1381] The checkpoint '/home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/bd_system_gt_quad_base_0_0_synth_1/bd_system_gt_quad_base_0_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file bd_system_gt_quad_base_0_0_utilization_synth.rpt -pb bd_system_gt_quad_base_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 11:50:42 2026...

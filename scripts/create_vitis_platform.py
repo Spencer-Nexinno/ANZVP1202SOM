@@ -1,4 +1,7 @@
 import subprocess
+import os
+import shutil
+import sys
 from pathlib import Path
 
 import vitis
@@ -17,7 +20,14 @@ OS  = "standalone"
 # Vitis Installation
 ###############################################################################
 
-VITIS_ROOT = Path(r"C:\Xilinx\Vitis\2024.2")
+if os.environ.get("XILINX_VITIS"):
+    VITIS_ROOT = Path(os.environ["XILINX_VITIS"])
+elif shutil.which("vitis"):
+    VITIS_ROOT = Path(shutil.which("vitis")).resolve().parent.parent
+elif os.name == "nt":
+    VITIS_ROOT = Path(r"C:\Xilinx\Vitis\2024.2")
+else:
+    raise RuntimeError("Set XILINX_VITIS or add vitis to PATH")
 
 CONFIG_BSP = (
     VITIS_ROOT /
@@ -28,15 +38,7 @@ CONFIG_BSP = (
     "config_bsp.py"
 )
 
-LOPPER_PYTHON = (
-    VITIS_ROOT /
-    "tps" /
-    "win64" /
-    "lopper-1.1.0" /
-    "env" /
-    "Scripts" /
-    "python.exe"
-)
+LOPPER_PYTHON = Path(sys.executable)
 
 ###############################################################################
 # Paths

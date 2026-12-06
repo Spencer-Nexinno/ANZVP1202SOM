@@ -1,0 +1,1 @@
+# Dummy OOC XDC for bufg_gt_v1_0_11.

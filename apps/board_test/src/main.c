@@ -61,12 +61,16 @@ void platform_enable_interrupts(void);
 void start_application(void);
 void print_app_header(void);
 
-#if defined (__arm__) && !defined (ARMR5)
+#if defined (__arm__) && !defined (ARMR5) && !defined(BOARD_TEST_SI5344)
 #if XPAR_GIGE_PCS_PMA_SGMII_CORE_PRESENT == 1 || \
 		 XPAR_GIGE_PCS_PMA_1000BASEX_CORE_PRESENT == 1
 int ProgramSi5324(void);
 int ProgramSfpPhy(void);
 #endif
+#endif
+
+#ifdef BOARD_TEST_SI5344
+int ProgramSi5344(void);
 #endif
 
 #ifdef XPS_BOARD_ZCU102
@@ -98,6 +102,7 @@ static void print_ip_settings(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
 	print_ip("Gateway :       ", gw);
 }
 
+#if !defined(BOARD_TEST_DIRECT_ETHERNET)
 static void assign_default_ip(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
 {
 	int err;
@@ -116,6 +121,22 @@ static void assign_default_ip(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
 	if (!err)
 		xil_printf("Invalid default gateway address: %d\r\n", err);
 }
+#endif
+
+#if defined(BOARD_TEST_DIRECT_ETHERNET)
+static void assign_direct_ip(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
+{
+	if (!inet_aton(DEFAULT_IP_ADDRESS, ip) ||
+	    !inet_aton(DEFAULT_IP_MASK, mask) ||
+	    !inet_aton("0.0.0.0", gw)) {
+		xil_printf("ERROR: Invalid direct-link Ethernet configuration\r\n");
+		return;
+	}
+
+	xil_printf("Direct-link mode: static IP %s/24, no DHCP required\r\n",
+		   DEFAULT_IP_ADDRESS);
+}
+#endif
 #endif /* LWIP_IPV6 */
 
 int main(void)
@@ -127,7 +148,7 @@ int main(void)
 		0x00, 0x0a, 0x35, 0x00, 0x01, 0x02 };
 
 	netif = &server_netif;
-#if defined (__arm__) && !defined (ARMR5)
+#if defined (__arm__) && !defined (ARMR5) && !defined(BOARD_TEST_SI5344)
 #if XPAR_GIGE_PCS_PMA_SGMII_CORE_PRESENT == 1 || \
 		XPAR_GIGE_PCS_PMA_1000BASEX_CORE_PRESENT == 1
 	ProgramSi5324();
@@ -146,8 +167,15 @@ int main(void)
 
 	init_platform();
 
+#ifdef BOARD_TEST_SI5344
+	if (ProgramSi5344() != 0) {
+		xil_printf("ERROR: Si5344 setup failed; stopping board test\r\n");
+		return -1;
+	}
+#endif
+
 	xil_printf("\r\n\r\n");
-	xil_printf("-----lwIP RAW Mode TCP Server Application-----\r\n");
+	xil_printf("-----ANZVP1202SOM Ethernet Board Test-----\r\n");
 
 	/* initialize lwIP */
 	lwip_init();
@@ -177,7 +205,7 @@ int main(void)
 	netif_set_up(netif);
 
 #if (LWIP_IPV6==0)
-#if (LWIP_DHCP==1)
+#if (LWIP_DHCP==1) && !defined(BOARD_TEST_DIRECT_ETHERNET)
 	/* Create a new DHCP client for this interface.
 	 * Note: you must call dhcp_fine_tmr() and dhcp_coarse_tmr() at
 	 * the predefined regular intervals after starting the client.
@@ -197,7 +225,11 @@ int main(void)
 
 	/* print IP address, netmask and gateway */
 #else
+#if defined(BOARD_TEST_DIRECT_ETHERNET)
+	assign_direct_ip(&(netif->ip_addr), &(netif->netmask), &(netif->gw));
+#else
 	assign_default_ip(&(netif->ip_addr), &(netif->netmask), &(netif->gw));
+#endif
 #endif
 	print_ip_settings(&(netif->ip_addr), &(netif->netmask), &(netif->gw));
 #endif /* LWIP_IPV6 */

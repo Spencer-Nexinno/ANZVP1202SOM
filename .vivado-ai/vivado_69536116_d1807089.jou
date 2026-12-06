@@ -1,0 +1,102 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Fri Nov 20 18:12:17 2026
+# Process ID         : 12720
+# Current directory  : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM
+# Command line       : vivado -mode tcl -log .vivado-ai/vivado_69536116_d1807089.log -journal .vivado-ai/vivado_69536116_d1807089.jou -notrace -source .vivado-ai/init_69536116_d1807089.tcl
+# Log file           : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/.vivado-ai/vivado_69536116_d1807089.log
+# Journal file       : /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/.vivado-ai/vivado_69536116_d1807089.jou
+# Running On         : eelab02-cto
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 26.04.1 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13800H
+# CPU Frequency      : 2482.074 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 65633 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 74222 MB
+# Available Virtual  : 70259 MB
+#-----------------------------------------------------------
+source .vivado-ai/init_69536116_d1807089.tcl -notrace
+set_param -quiet messaging.defaultLimit 10000000
+puts "MCPPROBE:5y7x067zjgep:[get_param messaging.defaultLimit]"
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:6k416xm4ninc===}
+puts "VSCSTART" ; set exitCode [catch {source scripts/build_it.tcl} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:6k416xm4ninc:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:yalna25sbtxw===}
+puts "VSCSTART" ; set exitCode [catch {source scripts/build_it.tcl} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:yalna25sbtxw:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:9icalvcc2gqp===}
+puts "VSCSTART" ; set exitCode [catch {close_project; source scripts/build_it.tcl} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:9icalvcc2gqp:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:kbre6i0mizge===}
+puts "VSCSTART" ; set exitCode [catch {close_project; puts [get_ipdefs -filter {VLNV =~ *gt* || NAME =~ *gtm*}]} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:kbre6i0mizge:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:b7tqto71pwof===}
+puts "VSCSTART" ; set exitCode [catch {puts [get_ipdefs -filter {VLNV =~ *gt* || NAME =~ *gtm*}]} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:b7tqto71pwof:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:6ax721so2vxm===}
+puts "VSCSTART" ; set exitCode [catch {close_project; source scripts/build_it.tcl} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:6ax721so2vxm:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:m1xpjrj8hqv4===}
+puts "VSCSTART" ; set exitCode [catch {source scripts/build_it.tcl} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:m1xpjrj8hqv4:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:tphmqiwc18ap===}
+puts "VSCSTART" ; set exitCode [catch {close_project -quiet; source scripts/build_it.tcl} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:tphmqiwc18ap:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:dukvfjuaf2m6===}
+puts "VSCSTART" ; set exitCode [catch {close_project -quiet; open_hw_manager; connect_hw_server -url localhost:3121 -allow_non_jtag; refresh_hw_server [lindex [get_hw_servers] 0]; puts "TARGETS_BEGIN"; foreach t [get_hw_targets -quiet] {puts "TARGET=[get_property NAME $t]"}; puts "TARGETS_END"} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:dukvfjuaf2m6:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:n0nct8tt385a===}
+puts "VSCSTART" ; set exitCode [catch {refresh_hw_server [lindex [get_hw_servers] 0]; foreach t [get_hw_targets -quiet] {puts "TARGET=[get_property NAME $t]"}; set target [lindex [get_hw_targets -quiet] 0]; if {[llength $target] == 0} {error "No JTAG hardware target after reconnection"}; open_hw_target $target; puts "DEVICES_BEGIN"; foreach d [get_hw_devices -quiet] {puts "DEVICE=[get_property NAME $d] PART=[get_property PART $d]"}; puts "DEVICES_END"} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:n0nct8tt385a:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:1tsd8kqi5549===}
+puts "VSCSTART" ; set exitCode [catch {set dev [get_hw_devices xcvp1202_1]; set_property PROGRAM.FILE /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_top.pdi $dev; program_hw_devices $dev; refresh_hw_device $dev; puts "PROGRAMMED_PART=[get_property PART $dev]"} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:1tsd8kqi5549:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:vckyw8bhnavv===}
+puts "VSCSTART" ; set exitCode [catch {set dev [get_hw_devices xcvp1202_1]; puts "PROGRAM_LOG_BEGIN"; puts [get_property PROGRAM.LOG $dev]; puts "PROGRAM_LOG_END"; puts "ERROR_STATUS=[get_property ERROR_STATUS $dev]"} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:vckyw8bhnavv:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:fd7vmogkyfkk===}
+puts "VSCSTART" ; set exitCode [catch {set dev [get_hw_devices xcvp1202_1]; reset_hw_device -quiet $dev; set_property PROGRAM.FILE /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_top.pdi $dev; program_hw_devices $dev} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:fd7vmogkyfkk:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:upyo0bnladf1===}
+puts "VSCSTART" ; set exitCode [catch {set dev [get_hw_devices xcvp1202_1]; refresh_hw_device $dev; set_property PROGRAM.FILE /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_top.pdi $dev; program_hw_devices $dev} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:upyo0bnladf1:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:qbqnir3ycffa===}
+puts "VSCSTART" ; set exitCode [catch {set dev [get_hw_devices xcvp1202_1]; set_property PROGRAM.FILE /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_01.pdi $dev; program_hw_devices $dev; refresh_hw_device $dev} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:qbqnir3ycffa:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:y02k0hnt6b0e===}
+puts "VSCSTART" ; set exitCode [catch {close_project -quiet; open_hw_manager; connect_hw_server -url localhost:3121 -allow_non_jtag; refresh_hw_server [lindex [get_hw_servers] 0]; set t [lindex [get_hw_targets -quiet] 0]; open_hw_target $t; set dev [get_hw_devices xcvp1202_1]; set_property PROGRAM.FILE /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_top.pdi $dev; program_hw_devices $dev; refresh_hw_device $dev; puts "DONE=[get_property PROGRAM.CURRENT_STATE $dev]"} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:y02k0hnt6b0e:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:pma7r5iqb6iz===}
+puts "VSCSTART" ; set exitCode [catch {close_hw_target; disconnect_hw_server} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:pma7r5iqb6iz:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:b0gf9m6i6uh7===}
+puts "VSCSTART" ; set exitCode [catch {open_hw_manager; connect_hw_server -url localhost:3121 -allow_non_jtag; refresh_hw_server [lindex [get_hw_servers] 0]; set target [lindex [get_hw_targets -quiet] 0]; open_hw_target $target; set dev [get_hw_devices xcvp1202_1]; set_property PROGRAM.FILE /home/eelab02-cto/FPGA_Proj/ANZVP1202SOM/release/hardware/ANZVP1202SOM_top.pdi $dev; program_hw_devices $dev} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:b0gf9m6i6uh7:$exitCode==="
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:k3ckrfeg1jiw===}
+puts "VSCSTART" ; set exitCode [catch {puts [get_property PROGRAM.LOG [get_hw_devices xcvp1202_1]]} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:k3ckrfeg1jiw:$exitCode==="

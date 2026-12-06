@@ -1,0 +1,11 @@
+[x] Found the timing gaps in constrains/ANZVP1202SOM_interfaces.xdc: the PL GPIO/UART ports had no input or output delays, and the three GT reference-clock positive ports had no primary clocks.
+[x] Confirmed why they were problematic: the missing I/O timing created 10 TIMING-18 violations, and the three unclocked 156.25 MHz GT reference inputs led to 6 TIMING-26 violations.
+[x] Applied the correct resolutions: per user-confirmed asynchronous intent, false-path the DIP-only GPIO and asynchronous PL UART RX/TX; define 6.400 ns primary clocks on the three positive differential GT reference ports.
+[x] The selected I/O treatment is preferable to guessed numeric delays because GPIO and UART are asynchronous interfaces; the GT clocks use the design's specified 156.25 MHz reference rate.
+
+User intent recorded: GPIO are asynchronous DIP inputs only, no GPIO outputs are used, and PL UART is asynchronous serial. GT reference frequency is 156.25 MHz per the design requirements.
+
+Staged methodology evidence on the existing routed design:
+- Baseline: TIMING-18 = 10; TIMING-26 = 6.
+- After asynchronous-interface exceptions: TIMING-18 = 0; TIMING-26 = 6.
+- After the GT reference clocks: TIMING-18 = 0; TIMING-26 = 0.

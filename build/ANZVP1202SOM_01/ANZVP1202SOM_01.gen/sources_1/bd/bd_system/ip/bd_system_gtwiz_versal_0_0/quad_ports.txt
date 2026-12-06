@@ -1,0 +1,9 @@
+       input              gtwiz_freerun_clk,
+       // GPIO
+       input  [31:0]      QUAD0_gpi ,
+       output [31:0]      QUAD0_gpo ,
+       // APB3 Interface
+       output [3:0]       QUAD0_txp ,
+       output [3:0]       QUAD0_txn ,
+       input  [3:0]       QUAD0_rxp ,
+       input  [3:0]       QUAD0_rxn ,
