@@ -259,7 +259,7 @@ void cleanup_platform()
 	return;
 }
 
-u64_t get_time_ms()
+u64 get_time_ms()
 {
 #define COUNTS_PER_MILLI_SECOND (COUNTS_PER_SECOND/20)
 	XTime tCur = 0;

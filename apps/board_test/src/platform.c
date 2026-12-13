@@ -60,7 +60,7 @@ void dhcp_coarse_tmr();
 volatile int TcpFastTmrFlag = 0;
 volatile int TcpSlowTmrFlag = 0;
 
-volatile u64_t tickcntr = 0;
+volatile u64 tickcntr = 0;
 void timer_callback()
 {
 	/* we need to call tcp_fasttmr & tcp_slowtmr at intervals specified
@@ -214,7 +214,7 @@ void init_platform()
 }
 
 #ifdef SDT
-void TimerCounterHandler(void *CallBackRef, u32_t TmrCtrNumber)
+void TimerCounterHandler(void *CallBackRef, u32 TmrCtrNumber)
 {
 	timer_callback();
 }
@@ -226,13 +226,13 @@ void init_timer()
 	XTimer_SetHandler(TimerCounterHandler, 0, XINTERRUPT_DEFAULT_PRIORITY);
 }
 /* Timer ticking for SDT flow */
-u64_t get_time_ms()
+u64 get_time_ms()
 {
 	return tickcntr;
 }
 #else
 /* Timer tocking for Microblaze flow */
-u64_t get_time_ms()
+u64 get_time_ms()
 {
 	return tickcntr;
 }

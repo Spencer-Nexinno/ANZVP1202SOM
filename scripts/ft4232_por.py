@@ -15,8 +15,10 @@ except ImportError as exc:
 
 FTDI_VID = 0x0403
 FTDI_PID = 0x6011
-FTDI_DESCRIPTION = "ANZVP1202CARRIER_001"
-FTDI_SERIAL = "ANZVP1202C001"
+# Carriers are programmed with per-board strings, so match on VID/PID by
+# default (--description/--serial narrow it down when several are attached).
+FTDI_DESCRIPTION = None
+FTDI_SERIAL = None
 
 ADBUS6 = 1 << 6
 MPSSE_SET_BITS_LOW = 0x80
@@ -41,7 +43,7 @@ def set_por(ftdi, asserted):
         )
 
 
-def pulse_por():
+def pulse_por(description=FTDI_DESCRIPTION, serial=FTDI_SERIAL):
     ftdi = ftdi1.new()
     opened = False
     mpsse_enabled = False
@@ -99,6 +101,16 @@ def main():
         )
     )
     parser.add_argument(
+        "--description",
+        default=FTDI_DESCRIPTION,
+        help="FTDI USB product string to match (default: any)",
+    )
+    parser.add_argument(
+        "--serial",
+        default=FTDI_SERIAL,
+        help="FTDI USB serial number to match (default: any)",
+    )
+    parser.add_argument(
         "--pulse",
         action="store_true",
         help="perform the 100 ms active-low POR pulse (required to change hardware)",
@@ -108,7 +120,7 @@ def main():
         parser.error("no hardware action taken; pass --pulse to assert FPGA POR")
 
     try:
-        pulse_por()
+        pulse_por(args.description, args.serial)
     except RuntimeError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

@@ -1,20 +1,51 @@
 #!/usr/bin/env python3
 import re
 import sys
-from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Union
 
+# The operation records are written out by hand instead of using @dataclass:
+# this script is executed by whichever interpreter CMake discovers, and some of
+# the bundled toolchain environments ship a partial `dataclasses` module that
+# silently produces field-less classes (see the "takes 1 positional argument"
+# failure seen when the Vitis application build invokes this generator).
 
-@dataclass(frozen=True)
+
 class RegisterWrite:
-    address: int
-    value: int
+    __slots__ = ("address", "value")
+
+    def __init__(self, address: int, value: int) -> None:
+        self.address = address
+        self.value = value
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, RegisterWrite):
+            return NotImplemented
+        return (self.address, self.value) == (other.address, other.value)
+
+    def __hash__(self) -> int:
+        return hash(("RegisterWrite", self.address, self.value))
+
+    def __repr__(self) -> str:
+        return f"RegisterWrite(address={self.address}, value={self.value})"
 
 
-@dataclass(frozen=True)
 class Delay:
-    milliseconds: int
+    __slots__ = ("milliseconds",)
+
+    def __init__(self, milliseconds: int) -> None:
+        self.milliseconds = milliseconds
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Delay):
+            return NotImplemented
+        return self.milliseconds == other.milliseconds
+
+    def __hash__(self) -> int:
+        return hash(("Delay", self.milliseconds))
+
+    def __repr__(self) -> str:
+        return f"Delay(milliseconds={self.milliseconds})"
 
 
 Operation = Union[RegisterWrite, Delay]

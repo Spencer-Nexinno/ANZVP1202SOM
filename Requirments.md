@@ -112,12 +112,43 @@ UART, GTY, and available PS/PL clocking resources required for board test.
   temperature continuously at 60-second intervals and retain a CSV log with
   the current and maximum sampled temperature.
 - The temperature monitor shall issue configurable warning and critical
-  messages; it shall not modify board power or reset state.
+  messages.
+- Thermal protection (supersedes the earlier "monitor only" rule, see
+  TC-02.1): when the junction temperature reaches the configurable throttle
+  threshold (default 85 °C, confirmed by two consecutive samples) the ARM
+  shall assert the block-design reset request so the programmable logic is
+  held in reset and its dynamic load is shed. Board power shall not be
+  modified - no PMBus rail shutdown and no `PM_PL_POWER_DOWN` - and the
+  always-on domain (PS, PL console UART, AXI interconnect, GPIO control
+  registers) shall stay alive so the ARM keeps the console and can always
+  release the reset.
+- Release shall be automatic: the request is dropped only after the junction
+  temperature has stayed strictly below the configurable recovery threshold
+  (default 60 °C) for six consecutive samples, and the application may then
+  resume the paused work.
 - Read LTM4673Y and LTM4681Y voltage and current telemetry through
   PMC I2C0 on PMC_MIO46/47.
 - PASS: all rails are within the schematic/datasheet limits and junction
   temperature is below the device maximum for the operating mode.
 - PASS: no power-monitor communication error is reported.
+
+### TC-02.1 ARM-controlled PL reset block
+
+- The block design provides the reset block the thermal protection relies on:
+  `axi_gpio_1` bit 0 (AXI4-Lite, `0xA410_0000`, always-on reset domain) feeds
+  `util_vector_logic_0` (NOT) into `proc_sys_reset_1/aux_reset_in`;
+  `proc_sys_reset_1/peripheral_reset` drives the `per_reset` pin of the GTY
+  serdes hierarchies, which fans out to every `ch*_gtrxreset` /
+  `ch*_gttxreset` lane reset of `gt_quad_base_0`.
+- The GPIO powers up as 0, so `aux_reset_in` is de-asserted and the fabric
+  boots exactly as before; the reset is only ever applied by firmware.
+- `proc_sys_reset_1` is clocked by `clk_wizard_0/clk_out1`, uses
+  `CIPS_0/pl0_resetn` as `ext_reset_in` and `clk_wizard_0/locked` as
+  `dcm_locked`, so a dropped MMCM lock also holds the switchable domain in
+  reset.
+- PASS: driving `axi_gpio_1` bit 0 high and low resets and re-releases the
+  transceiver lanes while the PS UART console and AXI access to the control
+  registers remain usable.
 
 ### TC-03 Clock verification
 

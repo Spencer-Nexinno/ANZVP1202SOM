@@ -30,6 +30,8 @@
 #ifndef __PLATFORM_H_
 #define __PLATFORM_H_
 
+#include "xil_types.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -38,14 +40,19 @@ void init_platform();
 void cleanup_platform();
 #ifdef SDT
 void init_timer();
-void TimerCounterHandler(void *CallBackRef, u32_t TmrCtrNumber);
+void TimerCounterHandler(void *CallBackRef, u32 TmrCtrNumber);
 #endif
 #ifdef __MICROBLAZE__
 void timer_callback();
 #endif
 void platform_setup_timer();
 void platform_enable_interrupts();
-u64_t get_time_ms();
+/*
+ * Milliseconds since the timer was started.  Returns the standalone 'u64'
+ * type rather than the lwip 'u64_t' so that this header stays usable from
+ * code that does not pull in the lwip headers.
+ */
+u64 get_time_ms();
 
 #ifdef __cplusplus
 }

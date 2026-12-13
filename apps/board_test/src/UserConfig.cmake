@@ -29,7 +29,11 @@ set(USER_UNDEFINED_SYMBOLS
 set(USER_INCLUDE_DIRECTORIES
 )
 set(USER_COMPILE_SOURCES
+"board_menu.c"
+"board_reset.c"
+"console.c"
 "i2c_access.c"
+"i2c_util.c"
 "iic_phyreset.c"
 "main.c"
 "platform.c"
@@ -37,9 +41,21 @@ set(USER_COMPILE_SOURCES
 "platform_zynq.c"
 "platform_zynqmp.c"
 "sfp.c"
-"si5344.c"
 "si5324.c"
+"si5344.c"
 "tcp_perf_server.c"
+"test_ddr.c"
+"test_ethernet.c"
+"test_i2c.c"
+"test_pluart.c"
+"test_power.c"
+"test_qspi.c"
+"test_si5344.c"
+"test_spi.c"
+"test_stubs.c"
+"test_temp.c"
+"thermal_guard.c"
+"thermal_policy.c"
 )
 
 # -----------------------------------------

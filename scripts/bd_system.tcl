@@ -214,6 +214,7 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
 
   # Create pins
   create_bd_pin -dir I -type clk s_axi_lite_clk
+  create_bd_pin -dir I -type rst per_reset
 
   # Create instance: gt_quad_base_0, and set properties
   set gt_quad_base_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:gt_quad_base:1.1 gt_quad_base_0 ]
@@ -269,6 +270,17 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/s_axi_lite_clk]
   connect_bd_net -net util_ds_buf_0_IBUF_OUT  [get_bd_pins util_ds_buf_0/IBUF_OUT] \
   [get_bd_pins gt_quad_base_0/GT_REFCLK0]
+  # ARM-switchable transceiver reset (axi_gpio_1 -> proc_sys_reset_1). Idle
+  # state is de-asserted so power-on behaviour is unchanged.
+  connect_bd_net -net per_reset_1  [get_bd_pins per_reset] \
+  [get_bd_pins gt_quad_base_0/ch0_gtrxreset] \
+  [get_bd_pins gt_quad_base_0/ch0_gttxreset] \
+  [get_bd_pins gt_quad_base_0/ch1_gtrxreset] \
+  [get_bd_pins gt_quad_base_0/ch1_gttxreset] \
+  [get_bd_pins gt_quad_base_0/ch2_gtrxreset] \
+  [get_bd_pins gt_quad_base_0/ch2_gttxreset] \
+  [get_bd_pins gt_quad_base_0/ch3_gtrxreset] \
+  [get_bd_pins gt_quad_base_0/ch3_gttxreset]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -373,6 +385,7 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
 
   # Create pins
   create_bd_pin -dir I -type clk s_axi_lite_clk
+  create_bd_pin -dir I -type rst per_reset
 
   # Create instance: gt_quad_base_0, and set properties
   set gt_quad_base_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:gt_quad_base:1.1 gt_quad_base_0 ]
@@ -428,6 +441,17 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/s_axi_lite_clk]
   connect_bd_net -net util_ds_buf_0_IBUF_OUT  [get_bd_pins util_ds_buf_0/IBUF_OUT] \
   [get_bd_pins gt_quad_base_0/GT_REFCLK0]
+  # ARM-switchable transceiver reset (axi_gpio_1 -> proc_sys_reset_1). Idle
+  # state is de-asserted so power-on behaviour is unchanged.
+  connect_bd_net -net per_reset_1  [get_bd_pins per_reset] \
+  [get_bd_pins gt_quad_base_0/ch0_gtrxreset] \
+  [get_bd_pins gt_quad_base_0/ch0_gttxreset] \
+  [get_bd_pins gt_quad_base_0/ch1_gtrxreset] \
+  [get_bd_pins gt_quad_base_0/ch1_gttxreset] \
+  [get_bd_pins gt_quad_base_0/ch2_gtrxreset] \
+  [get_bd_pins gt_quad_base_0/ch2_gttxreset] \
+  [get_bd_pins gt_quad_base_0/ch3_gtrxreset] \
+  [get_bd_pins gt_quad_base_0/ch3_gttxreset]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -2203,7 +2227,7 @@ proc create_root_design { parentCell } {
   # Create instance: smartconnect_0, and set properties
   set smartconnect_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 smartconnect_0 ]
   set_property -dict [list \
-    CONFIG.NUM_MI {5} \
+    CONFIG.NUM_MI {6} \
     CONFIG.NUM_SI {1} \
   ] $smartconnect_0
 
@@ -2214,6 +2238,38 @@ proc create_root_design { parentCell } {
   # Create instance: axi_gpio_0, and set properties
   set axi_gpio_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 axi_gpio_0 ]
   set_property CONFIG.C_GPIO_WIDTH {4} $axi_gpio_0
+
+
+  # Create instance: axi_gpio_1, and set properties
+  # ARM->PL reset request register written by the board_test thermal guard.
+  # bit0 = 1 holds the switchable reset domain (transceivers) in reset,
+  #        0 (the power-on default) lets it run.
+  # Width is 1 so the request drives the inverter directly; get_bd_pins cannot
+  # bit-select an IP leaf port, so spare bits would be unusable here anyway.
+  set axi_gpio_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 axi_gpio_1 ]
+  set_property -dict [list \
+    CONFIG.C_ALL_OUTPUTS {1} \
+    CONFIG.C_GPIO_WIDTH {1} \
+    CONFIG.C_IS_DUAL {0} \
+  ] $axi_gpio_1
+
+
+  # Create instance: util_vector_logic_0, and set properties
+  # axi_gpio_1[0] is an active-high "hold in reset" request, aux_reset_in is
+  # active-high-de-asserted, so the request is inverted here.
+  set util_vector_logic_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:util_vector_logic:2.0 util_vector_logic_0 ]
+  set_property -dict [list \
+    CONFIG.C_OPERATION {not} \
+    CONFIG.C_SIZE {1} \
+  ] $util_vector_logic_0
+
+
+  # Create instance: proc_sys_reset_1, and set properties
+  # Switchable reset domain: transceiver lane resets only. The debug/console
+  # path (axi_uartlite_0, axi_intc_0, smartconnect_0, axi_gpio_0/1) stays in
+  # the always-on proc_sys_reset_0 domain so the ARM keeps the console and can
+  # always release the reset.
+  set proc_sys_reset_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 proc_sys_reset_1 ]
 
 
   # Create instance: axi_uartlite_0, and set properties
@@ -2261,6 +2317,7 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net smartconnect_0_M02_AXI [get_bd_intf_pins smartconnect_0/M02_AXI] [get_bd_intf_pins axi_gpio_0/S_AXI]
   connect_bd_intf_net -intf_net smartconnect_0_M03_AXI [get_bd_intf_pins smartconnect_0/M03_AXI] [get_bd_intf_pins axi_uartlite_0/S_AXI]
   connect_bd_intf_net -intf_net smartconnect_0_M04_AXI [get_bd_intf_pins smartconnect_0/M04_AXI] [get_bd_intf_pins Serdes2/AXI_LITE]
+  connect_bd_intf_net -intf_net smartconnect_0_M05_AXI [get_bd_intf_pins smartconnect_0/M05_AXI] [get_bd_intf_pins axi_gpio_1/S_AXI]
   connect_bd_intf_net -intf_net sys_clk0_0_1 [get_bd_intf_ports LPDDR4_CLK1] [get_bd_intf_pins sys_noc_lpddr4/sys_clk0]
   connect_bd_intf_net -intf_net sys_clk0_1_1 [get_bd_intf_ports LPDDR4_CLK2] [get_bd_intf_pins noc_lpddr4/sys_clk0]
   connect_bd_intf_net -intf_net sys_clk1_0_1 [get_bd_intf_ports LPDDR4_CLK3] [get_bd_intf_pins noc_lpddr4/sys_clk1]
@@ -2284,7 +2341,8 @@ proc create_root_design { parentCell } {
   [get_bd_pins clk_wizard_0/clk_in1]
   connect_bd_net -net CIPS_0_pl_resetn1  [get_bd_pins CIPS_0/pl0_resetn] \
   [get_bd_pins clk_wizard_0/resetn] \
-  [get_bd_pins proc_sys_reset_0/ext_reset_in]
+  [get_bd_pins proc_sys_reset_0/ext_reset_in] \
+  [get_bd_pins proc_sys_reset_1/ext_reset_in]
   connect_bd_net -net CIPS_0_pmc_axi_noc_axi0_clk  [get_bd_pins CIPS_0/pmc_axi_noc_axi0_clk] \
   [get_bd_pins cips_noc/aclk8]
   connect_bd_net -net axi_intc_0_irq  [get_bd_pins axi_intc_0/irq] \
@@ -2295,21 +2353,32 @@ proc create_root_design { parentCell } {
   [get_bd_pins Serdes1/s_axi_lite_clk] \
   [get_bd_pins CIPS_0/m_axi_fpd_aclk] \
   [get_bd_pins axi_gpio_0/s_axi_aclk] \
+  [get_bd_pins axi_gpio_1/s_axi_aclk] \
   [get_bd_pins axi_intc_0/s_axi_aclk] \
   [get_bd_pins axi_uartlite_0/s_axi_aclk] \
   [get_bd_pins cips_noc/aclk0] \
   [get_bd_pins proc_sys_reset_0/slowest_sync_clk] \
+  [get_bd_pins proc_sys_reset_1/slowest_sync_clk] \
   [get_bd_pins smartconnect_0/aclk] \
   [get_bd_pins Serdes2/s_axi_lite_clk] \
   [get_bd_pins Serdes3/freerun_clk]
   connect_bd_net -net clk_wizard_0_locked  [get_bd_pins clk_wizard_0/locked] \
-  [get_bd_pins proc_sys_reset_0/dcm_locked]
+  [get_bd_pins proc_sys_reset_0/dcm_locked] \
+  [get_bd_pins proc_sys_reset_1/dcm_locked]
   connect_bd_net -net proc_sys_reset_0_peripheral_aresetn  [get_bd_pins proc_sys_reset_0/peripheral_aresetn] \
   [get_bd_pins axi_gpio_0/s_axi_aresetn] \
+  [get_bd_pins axi_gpio_1/s_axi_aresetn] \
   [get_bd_pins axi_intc_0/s_axi_aresetn] \
   [get_bd_pins axi_uartlite_0/s_axi_aresetn] \
   [get_bd_pins smartconnect_0/aresetn] \
   [get_bd_pins Serdes3/rst_in]
+  connect_bd_net -net axi_gpio_1_gpio_io_o  [get_bd_pins axi_gpio_1/gpio_io_o] \
+  [get_bd_pins util_vector_logic_0/Op1]
+  connect_bd_net -net util_vector_logic_0_Res  [get_bd_pins util_vector_logic_0/Res] \
+  [get_bd_pins proc_sys_reset_1/aux_reset_in]
+  connect_bd_net -net proc_sys_reset_1_peripheral_reset  [get_bd_pins proc_sys_reset_1/peripheral_reset] \
+  [get_bd_pins Serdes1/per_reset] \
+  [get_bd_pins Serdes2/per_reset]
 
   # Create address segments
   assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
@@ -2334,6 +2403,9 @@ proc create_root_design { parentCell } {
   assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/LPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
   assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/LPD_AXI_NOC_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force
   assign_bd_address -offset 0xA4010000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_gpio_0/S_AXI/Reg] -force
+  # 0xA410_0000: the 0xA408_0000 GT quad windows are 256K wide, so the low
+  # 0xA40x_xxxx holes are already taken by the transceiver address maps.
+  assign_bd_address -offset 0xA4100000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_gpio_1/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4000000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_intc_0/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4020000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_uartlite_0/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4040000 -range 0x00040000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs Serdes1/gt_quad_base_0/AXI_LITE/Reg] -force

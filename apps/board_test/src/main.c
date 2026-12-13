@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2018 - 2022 Xilinx, Inc.
- * Copyright (C) 2022 - 2024 Advanced Micro Devices, Inc.
+ * Copyright (C) 2022 - 2026 Advanced Micro Devices, Inc.
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification,
@@ -27,235 +27,60 @@
  *
  */
 
+/*
+ * ANZVP1202SOM board self-test.
+ *
+ * Boot does as little as possible: drivers up, thermal guard armed, menu
+ * printed.  Every peripheral is only touched by the menu item that tests it,
+ * which matches the image shipped on this board and keeps idle PL power low.
+ */
+
 #include <stdio.h>
 #include "xparameters.h"
-#include "netif/xadapter.h"
-#include "platform.h"
-#include "platform_config.h"
-#include "lwipopts.h"
 #include "xil_printf.h"
-#include "sleep.h"
-#include "lwip/priv/tcp_priv.h"
-#include "lwip/init.h"
-#include "lwip/inet.h"
+#include "xil_types.h"
+#include "xstatus.h"
+#include "platform.h"
+#include "board_menu.h"
+#include "thermal_guard.h"
 
-#if LWIP_IPV6==1
-#include "lwip/ip6_addr.h"
-#include "lwip/ip6.h"
-#else
+void tcp_perf_pause_session(void);
 
-#if LWIP_DHCP==1
-#include "lwip/dhcp.h"
-extern volatile int dhcp_timoutcntr;
-#endif
-#define DEFAULT_IP_ADDRESS	"192.168.1.10"
-#define DEFAULT_IP_MASK		"255.255.255.0"
-#define DEFAULT_GW_ADDRESS	"192.168.1.1"
-#endif /* LWIP_IPV6 */
-
-extern volatile int TcpFastTmrFlag;
-extern volatile int TcpSlowTmrFlag;
-
-
-void platform_enable_interrupts(void);
-void start_application(void);
-void print_app_header(void);
-
-#if defined (__arm__) && !defined (ARMR5) && !defined(BOARD_TEST_SI5344)
-#if XPAR_GIGE_PCS_PMA_SGMII_CORE_PRESENT == 1 || \
-		 XPAR_GIGE_PCS_PMA_1000BASEX_CORE_PRESENT == 1
-int ProgramSi5324(void);
-int ProgramSfpPhy(void);
-#endif
-#endif
-
-#ifdef BOARD_TEST_SI5344
-int ProgramSi5344(void);
-#endif
-
-#ifdef XPS_BOARD_ZCU102
-#ifdef XPAR_XIICPS_0_DEVICE_ID
-int IicPhyReset(void);
-#endif
-#endif
-
-struct netif server_netif;
-
-#if LWIP_IPV6==1
-static void print_ipv6(char *msg, ip_addr_t *ip)
+/*
+ * ThelwIP performance session is the only fabric load the application starts
+ * on its own, so it is closed before the PL is reset; a new connection is
+ * accepted once the die has cooled down and the PL reset has been released.
+ */
+static void thermal_pause_ethernet(void *ctx)
 {
-	print(msg);
-	xil_printf(" %s\n\r", inet6_ntoa(*ip));
+	(void)ctx;
+	tcp_perf_pause_session();
 }
-#else
-static void print_ip(char *msg, ip_addr_t *ip)
-{
-	print(msg);
-	xil_printf("%d.%d.%d.%d\r\n", ip4_addr1(ip), ip4_addr2(ip),
-			ip4_addr3(ip), ip4_addr4(ip));
-}
-
-static void print_ip_settings(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
-{
-	print_ip("Board IP:       ", ip);
-	print_ip("Netmask :       ", mask);
-	print_ip("Gateway :       ", gw);
-}
-
-#if !defined(BOARD_TEST_DIRECT_ETHERNET)
-static void assign_default_ip(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
-{
-	int err;
-
-	xil_printf("Configuring default IP %s \r\n", DEFAULT_IP_ADDRESS);
-
-	err = inet_aton(DEFAULT_IP_ADDRESS, ip);
-	if (!err)
-		xil_printf("Invalid default IP address: %d\r\n", err);
-
-	err = inet_aton(DEFAULT_IP_MASK, mask);
-	if (!err)
-		xil_printf("Invalid default IP MASK: %d\r\n", err);
-
-	err = inet_aton(DEFAULT_GW_ADDRESS, gw);
-	if (!err)
-		xil_printf("Invalid default gateway address: %d\r\n", err);
-}
-#endif
-
-#if defined(BOARD_TEST_DIRECT_ETHERNET)
-static void assign_direct_ip(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
-{
-	if (!inet_aton(DEFAULT_IP_ADDRESS, ip) ||
-	    !inet_aton(DEFAULT_IP_MASK, mask) ||
-	    !inet_aton("0.0.0.0", gw)) {
-		xil_printf("ERROR: Invalid direct-link Ethernet configuration\r\n");
-		return;
-	}
-
-	xil_printf("Direct-link mode: static IP %s/24, no DHCP required\r\n",
-		   DEFAULT_IP_ADDRESS);
-}
-#endif
-#endif /* LWIP_IPV6 */
 
 int main(void)
 {
-	struct netif *netif;
-
-	/* the mac address of the board. this should be unique per board */
-	unsigned char mac_ethernet_address[] = {
-		0x00, 0x0a, 0x35, 0x00, 0x01, 0x02 };
-
-	netif = &server_netif;
-#if defined (__arm__) && !defined (ARMR5) && !defined(BOARD_TEST_SI5344)
-#if XPAR_GIGE_PCS_PMA_SGMII_CORE_PRESENT == 1 || \
-		XPAR_GIGE_PCS_PMA_1000BASEX_CORE_PRESENT == 1
-	ProgramSi5324();
-	ProgramSfpPhy();
-#endif
-#endif
-
-	/* Define this board specific macro in order perform PHY reset
-	 * on ZCU102
-	 */
-#ifdef XPS_BOARD_ZCU102
-#if defined (XPAR_XIICPS_0_DEVICE_ID) || defined (XPAR_XIICPS_0_BASEADDR)
-	IicPhyReset();
-#endif
-#endif
-
 	init_platform();
 
-#ifdef BOARD_TEST_SI5344
-	if (ProgramSi5344() != 0) {
-		xil_printf("ERROR: Si5344 setup failed; stopping board test\r\n");
-		return -1;
-	}
-#endif
-
-	xil_printf("\r\n\r\n");
-	xil_printf("-----ANZVP1202SOM Ethernet Board Test-----\r\n");
-
-	/* initialize lwIP */
-	lwip_init();
-
-	/* Add network interface to the netif_list, and set it as default */
-	if (!xemac_add(netif, NULL, NULL, NULL, mac_ethernet_address,
-				PLATFORM_EMAC_BASEADDR)) {
-		xil_printf("Error adding N/W interface\r\n");
-		return -1;
-	}
-
-#if LWIP_IPV6==1
-	netif->ip6_autoconfig_enabled = 1;
-	netif_create_ip6_linklocal_address(netif, 1);
-	netif_ip6_addr_set_state(netif, 0, IP6_ADDR_VALID);
-	print_ipv6("\n\rlink local IPv6 address is:", &netif->ip6_addr[0]);
-#endif /* LWIP_IPV6 */
-
-	netif_set_default(netif);
-
-#ifndef SDT
-	/* now enable interrupts */
-	platform_enable_interrupts();
-#endif
-
-	/* specify that the network if is up */
-	netif_set_up(netif);
-
-#if (LWIP_IPV6==0)
-#if (LWIP_DHCP==1) && !defined(BOARD_TEST_DIRECT_ETHERNET)
-	/* Create a new DHCP client for this interface.
-	 * Note: you must call dhcp_fine_tmr() and dhcp_coarse_tmr() at
-	 * the predefined regular intervals after starting the client.
+	/*
+	 * Temperature protection is armed before anything loads the fabric so
+	 * that a hot die holds the PL in reset from the first moment on.
 	 */
-	dhcp_start(netif);
-	dhcp_timoutcntr = 240;
-	while (((netif->ip_addr.addr) == 0) && (dhcp_timoutcntr > 0))
-		xemacif_input(netif);
+	if (Thermal_Init() != XST_SUCCESS) {
+		xil_printf("WARNING: thermal guard unavailable, continuing unprotected\r\n");
+	} else {
+		static const ThermalClient eth_client = {
+			"tcp perf session", thermal_pause_ethernet,
+			(ThermalHook)0, (void *)0
+		};
 
-	if (dhcp_timoutcntr <= 0) {
-		if ((netif->ip_addr.addr) == 0) {
-			xil_printf("ERROR: DHCP request timed out\r\n");
-			assign_default_ip(&(netif->ip_addr),
-					&(netif->netmask), &(netif->gw));
-		}
+		(void) Thermal_RegisterClient(&eth_client);
 	}
 
-	/* print IP address, netmask and gateway */
-#else
-#if defined(BOARD_TEST_DIRECT_ETHERNET)
-	assign_direct_ip(&(netif->ip_addr), &(netif->netmask), &(netif->gw));
-#else
-	assign_default_ip(&(netif->ip_addr), &(netif->netmask), &(netif->gw));
-#endif
-#endif
-	print_ip_settings(&(netif->ip_addr), &(netif->netmask), &(netif->gw));
-#endif /* LWIP_IPV6 */
+	xil_printf("\r\nANZVP1202SOM Board Test Menu\r\n (built %s %s)\r\n",
+		   __DATE__, __TIME__);
 
-	xil_printf("\r\n");
+	BoardMenu_Run();	/* never returns */
 
-	/* print app header */
-	print_app_header();
-
-	/* start the application*/
-	start_application();
-	xil_printf("\r\n");
-
-	while (1) {
-		if (TcpFastTmrFlag) {
-			tcp_fasttmr();
-			TcpFastTmrFlag = 0;
-		}
-		if (TcpSlowTmrFlag) {
-			tcp_slowtmr();
-			TcpSlowTmrFlag = 0;
-		}
-		xemacif_input(netif);
-	}
-
-	/* never reached */
 	cleanup_platform();
 
 	return 0;
