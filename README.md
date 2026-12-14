@@ -129,11 +129,28 @@ menu keys with `printf 't\r' > /dev/ttyUSB1` after
 
 ### QSPI boot
 
+The board's boot flash is a **Dual Parallel x4** QSPI pair (block design
+`PMC_QSPI_PERIPHERAL_MODE {Dual Parallel}` + `DATA_MODE {x4}`), so the
+`program_flash` type is `qspi-x8-dual_parallel`, NOT `qspi-x4-single`.
+
+The hardware-only `release/hardware/ANZVP1202SOM_01.pdi` carries the PLM/PSM
+and PL, but **no A72 application** (its `.bif` has only `pmc_subsys`, `lpd`,
+`fpd`, and `pl_cfi` images).  To boot the board-test ELF from QSPI you must
+first build an `apu_subsystem` image whose A72 partition carries the ELF, then
+program that PDI:
+
 ```bash
+# 1. Build the app PDI: add an apu_subsystem partition with the board-test ELF
+#    (see JTAG boot above; the partition must carry core = a72-0).
+/opt/Xilinx/2026.1/Vivado/bin/bootgen -arch versal \
+    -image build/ANZVP1202SOM_01/ANZVP1202SOM_01.runs/impl_1/app.bif \
+    -w -o release/hardware/ANZVP1202SOM_01_app.pdi
+
+# 2. Program the boot flash (dual-parallel x4 -> x8)
 /opt/Xilinx/2026.1/Vitis/bin/program_flash \
-    -f release/hardware/ANZVP1202SOM_01.pdi \
-    -pdi release/hardware/ANZVP1202SOM_01.pdi \
-    -flash_type qspi-x4-single -blank_check -verify \
+    -f release/hardware/ANZVP1202SOM_01_app.pdi \
+    -pdi release/hardware/ANZVP1202SOM_01_app.pdi \
+    -flash_type qspi-x8-dual_parallel -blank_check -verify \
     -url tcp:localhost:3121
 ```
 
@@ -268,9 +285,12 @@ POR and UART were verified on hardware on 2026-11-20:
   Board Test Menu.
 - POR booted the image from QSPI. A PDI loaded over JTAG is volatile and is
   replaced by the QSPI boot image after POR.
-- From the QSPI booted board-test menu, the full DDR test passed all regions:
-  `DDR_LOW1` 4096 MB, `DDR_CH1` 4084 MB, and `DDR_CH2` 4096 MB, in 82.852 s.
-  This confirms the board/QSPI DDR configuration, not the separate JTAG-built
+- From the QSPI booted board-test menu, the DDR test passed over its bounded
+  window (4 MiB above the image, with explicit D-cache flush/invalidate so the
+  verify sweep reads DRAM, not the cache).  It does NOT sweep all 12 GiB: the
+  whole-region run documented in an earlier revision was an O(n^2) pattern bug
+  that never completed, and this domain's MMU only maps `DDR_CH1`.  This
+  confirms the board/QSPI DDR configuration, not the separate JTAG-built
   PDI, whose DDRMC calibration remains under investigation.
 
 ## Bring-Up Issue Log
@@ -378,13 +398,13 @@ All of them were software or setup issues; none required a PL change.
   on `BOARD_I2C0`; its `*RST` is driven from PS **LPD_MIO19** through the
   TXS0108 U24 and `GPIO_PP` from **PMC_MIO44**
   [`Docs/ANZVP1202SOM-20260811.pdf`](Docs/ANZVP1202SOM-20260811.pdf),
-  annotation `I2C Addr = 0x2E`).  In
-  [`scripts/bd_system.tcl`](scripts/bd_system.tcl) both pins are configured as
-  `DIRECTION in` / `USAGE Unassigned` (PS_MIO19 and PMC_MIO44), and the BSP has
-  no `gpiops` driver, so firmware cannot release the TPM from reset and the
-  level shifter input is undriven.  This is a PS-configuration gap: it needs
-  MIO19/MIO44 driven as outputs plus `gpiops` in the BSP, i.e. a Vivado PS
-  change and a full re-implementation - not an application bug.
+  annotation `I2C Addr = 0x2E`).  Fixed in
+  [`scripts/bd_system.tcl`](scripts/bd_system.tcl): both pins are now
+  `DIRECTION out` / `USAGE GPIO` with `OUTPUT_DATA high` (PS_MIO19 releases
+  the active-low `*RST`, PMC_MIO44 drives `GPIO_PP` high), so the TPM comes
+  out of reset at POR.  Still outstanding: the BSP has no `gpiops` driver, so
+  firmware cannot *re-assert* reset in software - only the fixed POR level is
+  applied.
 - **Si5344 postamble readback** `0x0B24` returns `0x02` instead of `0xC3`
   after 462 register writes; the `readback` check is the PASS criterion, so
   `c` currently FAILs and skips the rest of the report table.

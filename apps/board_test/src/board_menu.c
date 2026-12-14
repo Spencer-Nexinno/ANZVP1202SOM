@@ -17,6 +17,7 @@
 #include "console.h"
 #include "tests.h"
 #include "thermal_guard.h"
+#include "network.h"
 #include "xil_printf.h"
 #include "xil_types.h"
 
@@ -250,9 +251,20 @@ static void RunAll(void)
 	xil_printf("RESULT: %s\r\n", result);
 }
 
+/*
+ * Combined idle hook: keep the thermal guard sampling on its schedule and
+ * pump the lwIP stack so the TCP performance server stays responsive while
+ * the menu blocks on console input.
+ */
+static void BoardMenu_Idle(void)
+{
+	Thermal_Task();
+	Network_Poll();
+}
+
 void BoardMenu_Run(void)
 {
-	Console_SetIdleHook(Thermal_Task);
+	Console_SetIdleHook(BoardMenu_Idle);
 
 	for (;;) {
 		int ch;

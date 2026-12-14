@@ -50,8 +50,10 @@ enum {
 	KCONV_GIGA,
 };
 
-/* labels for formats [KMG] */
-const char kLabel[] =
+/* labels for formats [KMG].  static so each translation unit that includes
+ * this header gets its own copy (tcp_perf_server.c and network.c both pull it
+ * in); a non-static definition here caused a multiple-definition link error. */
+static const char kLabel[] =
 {
 	' ',
 	'K',

@@ -216,6 +216,12 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   create_bd_pin -dir I -type clk s_axi_lite_clk
   create_bd_pin -dir I -type rst per_reset
 
+  # PRBS self-test control pins (shared across the four lanes; see Serdes1).
+  create_bd_pin -dir I -from 3 -to 0 prbs_txsel
+  create_bd_pin -dir I -from 3 -to 0 prbs_rxsel
+  create_bd_pin -dir I -from 2 -to 0 prbs_loopback
+  create_bd_pin -dir I prbs_rxcntreset
+
   # Create instance: gt_quad_base_0, and set properties
   set gt_quad_base_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:gt_quad_base:1.1 gt_quad_base_0 ]
   set_property -dict [list \
@@ -281,6 +287,28 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/ch2_gttxreset] \
   [get_bd_pins gt_quad_base_0/ch3_gtrxreset] \
   [get_bd_pins gt_quad_base_0/ch3_gttxreset]
+
+  # PRBS self-test controls: one shared setting fans out to the four lanes.
+  connect_bd_net [get_bd_pins prbs_txsel] \
+  [get_bd_pins gt_quad_base_0/ch0_txprbssel] \
+  [get_bd_pins gt_quad_base_0/ch1_txprbssel] \
+  [get_bd_pins gt_quad_base_0/ch2_txprbssel] \
+  [get_bd_pins gt_quad_base_0/ch3_txprbssel]
+  connect_bd_net [get_bd_pins prbs_rxsel] \
+  [get_bd_pins gt_quad_base_0/ch0_rxprbssel] \
+  [get_bd_pins gt_quad_base_0/ch1_rxprbssel] \
+  [get_bd_pins gt_quad_base_0/ch2_rxprbssel] \
+  [get_bd_pins gt_quad_base_0/ch3_rxprbssel]
+  connect_bd_net [get_bd_pins prbs_loopback] \
+  [get_bd_pins gt_quad_base_0/ch0_loopback] \
+  [get_bd_pins gt_quad_base_0/ch1_loopback] \
+  [get_bd_pins gt_quad_base_0/ch2_loopback] \
+  [get_bd_pins gt_quad_base_0/ch3_loopback]
+  connect_bd_net [get_bd_pins prbs_rxcntreset] \
+  [get_bd_pins gt_quad_base_0/ch0_rxprbscntreset] \
+  [get_bd_pins gt_quad_base_0/ch1_rxprbscntreset] \
+  [get_bd_pins gt_quad_base_0/ch2_rxprbscntreset] \
+  [get_bd_pins gt_quad_base_0/ch3_rxprbscntreset]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -387,6 +415,15 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   create_bd_pin -dir I -type clk s_axi_lite_clk
   create_bd_pin -dir I -type rst per_reset
 
+  # PRBS self-test control pins (one shared setting drives all four lanes:
+  # a near-end PMA loopback test uses the same pattern and loopback on every
+  # lane).  Driven from an AXI GPIO so the board-test firmware can toggle the
+  # pattern generator/checker without reconfiguring the fabric.
+  create_bd_pin -dir I -from 3 -to 0 prbs_txsel
+  create_bd_pin -dir I -from 3 -to 0 prbs_rxsel
+  create_bd_pin -dir I -from 2 -to 0 prbs_loopback
+  create_bd_pin -dir I prbs_rxcntreset
+
   # Create instance: gt_quad_base_0, and set properties
   set gt_quad_base_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:gt_quad_base:1.1 gt_quad_base_0 ]
   set_property -dict [list \
@@ -452,6 +489,28 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/ch2_gttxreset] \
   [get_bd_pins gt_quad_base_0/ch3_gtrxreset] \
   [get_bd_pins gt_quad_base_0/ch3_gttxreset]
+
+  # PRBS self-test controls: one shared setting fans out to the four lanes.
+  connect_bd_net [get_bd_pins prbs_txsel] \
+  [get_bd_pins gt_quad_base_0/ch0_txprbssel] \
+  [get_bd_pins gt_quad_base_0/ch1_txprbssel] \
+  [get_bd_pins gt_quad_base_0/ch2_txprbssel] \
+  [get_bd_pins gt_quad_base_0/ch3_txprbssel]
+  connect_bd_net [get_bd_pins prbs_rxsel] \
+  [get_bd_pins gt_quad_base_0/ch0_rxprbssel] \
+  [get_bd_pins gt_quad_base_0/ch1_rxprbssel] \
+  [get_bd_pins gt_quad_base_0/ch2_rxprbssel] \
+  [get_bd_pins gt_quad_base_0/ch3_rxprbssel]
+  connect_bd_net [get_bd_pins prbs_loopback] \
+  [get_bd_pins gt_quad_base_0/ch0_loopback] \
+  [get_bd_pins gt_quad_base_0/ch1_loopback] \
+  [get_bd_pins gt_quad_base_0/ch2_loopback] \
+  [get_bd_pins gt_quad_base_0/ch3_loopback]
+  connect_bd_net [get_bd_pins prbs_rxcntreset] \
+  [get_bd_pins gt_quad_base_0/ch0_rxprbscntreset] \
+  [get_bd_pins gt_quad_base_0/ch1_rxprbscntreset] \
+  [get_bd_pins gt_quad_base_0/ch2_rxprbscntreset] \
+  [get_bd_pins gt_quad_base_0/ch3_rxprbscntreset]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -770,7 +829,7 @@ proc create_root_design { parentCell } {
       PMC_MIO41 {{AUX_IO 0} {DIRECTION in} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Unassigned}} \
       PMC_MIO42 {{AUX_IO 0} {DIRECTION in} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Reserved}} \
       PMC_MIO43 {{AUX_IO 0} {DIRECTION out} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 1} {SLEW slow} {USAGE Reserved}} \
-      PMC_MIO44 {{AUX_IO 0} {DIRECTION in} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Unassigned}} \
+      PMC_MIO44 {{AUX_IO 0} {DIRECTION out} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA high} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE GPIO}} \
       PMC_MIO45 {{AUX_IO 0} {DIRECTION in} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Unassigned}} \
       PMC_MIO46 {{AUX_IO 0} {DIRECTION inout} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Reserved}} \
       PMC_MIO47 {{AUX_IO 0} {DIRECTION inout} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Reserved}} \
@@ -1242,7 +1301,7 @@ proc create_root_design { parentCell } {
       PS_MIO16 {{AUX_IO 0} {DIRECTION inout} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Reserved}} \
       PS_MIO17 {{AUX_IO 0} {DIRECTION inout} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Reserved}} \
       PS_MIO18 {{AUX_IO 0} {DIRECTION in} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Unassigned}} \
-      PS_MIO19 {{AUX_IO 0} {DIRECTION in} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Unassigned}} \
+      PS_MIO19 {{AUX_IO 0} {DIRECTION out} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA high} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE GPIO}} \
       PS_MIO2 {{AUX_IO 0} {DIRECTION out} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 1} {SLEW slow} {USAGE Reserved}} \
       PS_MIO20 {{AUX_IO 0} {DIRECTION in} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Unassigned}} \
       PS_MIO21 {{AUX_IO 0} {DIRECTION in} {DRIVE_STRENGTH 8mA} {OUTPUT_DATA default} {PULL pullup} {SCHMITT 0} {SLEW slow} {USAGE Unassigned}} \
@@ -2227,7 +2286,7 @@ proc create_root_design { parentCell } {
   # Create instance: smartconnect_0, and set properties
   set smartconnect_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 smartconnect_0 ]
   set_property -dict [list \
-    CONFIG.NUM_MI {6} \
+    CONFIG.NUM_MI {7} \
     CONFIG.NUM_SI {1} \
   ] $smartconnect_0
 
@@ -2254,9 +2313,50 @@ proc create_root_design { parentCell } {
   ] $axi_gpio_1
 
 
+  # Create instance: axi_gpio_2, and set properties
+  # ARM->PL PRBS self-test control register.  All outputs, 24 bits wide, split
+  # as two 12-bit groups:
+  #   [11:0]  Serdes1 (GTY106 / QSFP3): prbs_txsel[3:0], prbs_rxsel[3:0],
+  #                                     prbs_loopback[2:0], prbs_rxcntreset
+  #   [23:12] Serdes2 (GTY200 / QSFP1): same layout
+  # Bit order within a group matches the Serdes PRBS pins above.
+  set axi_gpio_2 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 axi_gpio_2 ]
+  set_property -dict [list \
+    CONFIG.C_ALL_OUTPUTS {1} \
+    CONFIG.C_GPIO_WIDTH {24} \
+    CONFIG.C_IS_DUAL {0} \
+  ] $axi_gpio_2
+
+  # Bit-slice the 24-bit PRBS GPIO into the per-signal sub-buses.  Vivado BD
+  # does not support get_bd_pins partial-slice syntax, so each field is peeled
+  # off with an xlslice cell.  Layout (LSB-first, see above):
+  #   s1_txsel  [3:0], s1_rxsel [7:4], s1_lpbk [10:8], s1_rxcnt [11:11]
+  #   s2_txsel [15:12], s2_rxsel [19:16], s2_lpbk [22:20], s2_rxcnt [23:23]
+  set prbs_s1_txsel [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 prbs_s1_txsel ]
+  set_property -dict [list CONFIG.DIN_WIDTH {24} CONFIG.DIN_FROM {3} CONFIG.DIN_TO {0} CONFIG.DOUT_WIDTH {4}] $prbs_s1_txsel
+  set prbs_s1_rxsel [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 prbs_s1_rxsel ]
+  set_property -dict [list CONFIG.DIN_WIDTH {24} CONFIG.DIN_FROM {7} CONFIG.DIN_TO {4} CONFIG.DOUT_WIDTH {4}] $prbs_s1_rxsel
+  set prbs_s1_lpbk [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 prbs_s1_lpbk ]
+  set_property -dict [list CONFIG.DIN_WIDTH {24} CONFIG.DIN_FROM {10} CONFIG.DIN_TO {8} CONFIG.DOUT_WIDTH {3}] $prbs_s1_lpbk
+  set prbs_s1_rxcnt [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 prbs_s1_rxcnt ]
+  set_property -dict [list CONFIG.DIN_WIDTH {24} CONFIG.DIN_FROM {11} CONFIG.DIN_TO {11} CONFIG.DOUT_WIDTH {1}] $prbs_s1_rxcnt
+  set prbs_s2_txsel [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 prbs_s2_txsel ]
+  set_property -dict [list CONFIG.DIN_WIDTH {24} CONFIG.DIN_FROM {15} CONFIG.DIN_TO {12} CONFIG.DOUT_WIDTH {4}] $prbs_s2_txsel
+  set prbs_s2_rxsel [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 prbs_s2_rxsel ]
+  set_property -dict [list CONFIG.DIN_WIDTH {24} CONFIG.DIN_FROM {19} CONFIG.DIN_TO {16} CONFIG.DOUT_WIDTH {4}] $prbs_s2_rxsel
+  set prbs_s2_lpbk [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 prbs_s2_lpbk ]
+  set_property -dict [list CONFIG.DIN_WIDTH {24} CONFIG.DIN_FROM {22} CONFIG.DIN_TO {20} CONFIG.DOUT_WIDTH {3}] $prbs_s2_lpbk
+  set prbs_s2_rxcnt [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 prbs_s2_rxcnt ]
+  set_property -dict [list CONFIG.DIN_WIDTH {24} CONFIG.DIN_FROM {23} CONFIG.DIN_TO {23} CONFIG.DOUT_WIDTH {1}] $prbs_s2_rxcnt
+
+
   # Create instance: util_vector_logic_0, and set properties
-  # axi_gpio_1[0] is an active-high "hold in reset" request, aux_reset_in is
-  # active-high-de-asserted, so the request is inverted here.
+  # axi_gpio_1[0] is an active-high "hold in reset" request (1 = reset).
+  # proc_sys_reset_1/aux_reset_in is ACTIVE LOW (C_AUX_RESET_HIGH=0), so a NOT
+  # gate bridges the two: gpio=1 -> aux=0 (reset asserted); gpio=0 -> aux=1
+  # (released).  This matches the GPIO's power-on value of 0 leaving the GT
+  # lane resets de-asserted.  The output peripheral_reset (active high) then
+  # feeds Serdes1/Serdes2 per_reset -> ch*_gtrxreset/gttxreset (active high).
   set util_vector_logic_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:util_vector_logic:2.0 util_vector_logic_0 ]
   set_property -dict [list \
     CONFIG.C_OPERATION {not} \
@@ -2318,6 +2418,7 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net smartconnect_0_M03_AXI [get_bd_intf_pins smartconnect_0/M03_AXI] [get_bd_intf_pins axi_uartlite_0/S_AXI]
   connect_bd_intf_net -intf_net smartconnect_0_M04_AXI [get_bd_intf_pins smartconnect_0/M04_AXI] [get_bd_intf_pins Serdes2/AXI_LITE]
   connect_bd_intf_net -intf_net smartconnect_0_M05_AXI [get_bd_intf_pins smartconnect_0/M05_AXI] [get_bd_intf_pins axi_gpio_1/S_AXI]
+  connect_bd_intf_net -intf_net smartconnect_0_M06_AXI [get_bd_intf_pins smartconnect_0/M06_AXI] [get_bd_intf_pins axi_gpio_2/S_AXI]
   connect_bd_intf_net -intf_net sys_clk0_0_1 [get_bd_intf_ports LPDDR4_CLK1] [get_bd_intf_pins sys_noc_lpddr4/sys_clk0]
   connect_bd_intf_net -intf_net sys_clk0_1_1 [get_bd_intf_ports LPDDR4_CLK2] [get_bd_intf_pins noc_lpddr4/sys_clk0]
   connect_bd_intf_net -intf_net sys_clk1_0_1 [get_bd_intf_ports LPDDR4_CLK3] [get_bd_intf_pins noc_lpddr4/sys_clk1]
@@ -2354,6 +2455,7 @@ proc create_root_design { parentCell } {
   [get_bd_pins CIPS_0/m_axi_fpd_aclk] \
   [get_bd_pins axi_gpio_0/s_axi_aclk] \
   [get_bd_pins axi_gpio_1/s_axi_aclk] \
+  [get_bd_pins axi_gpio_2/s_axi_aclk] \
   [get_bd_pins axi_intc_0/s_axi_aclk] \
   [get_bd_pins axi_uartlite_0/s_axi_aclk] \
   [get_bd_pins cips_noc/aclk0] \
@@ -2368,9 +2470,16 @@ proc create_root_design { parentCell } {
   connect_bd_net -net proc_sys_reset_0_peripheral_aresetn  [get_bd_pins proc_sys_reset_0/peripheral_aresetn] \
   [get_bd_pins axi_gpio_0/s_axi_aresetn] \
   [get_bd_pins axi_gpio_1/s_axi_aresetn] \
+  [get_bd_pins axi_gpio_2/s_axi_aresetn] \
   [get_bd_pins axi_intc_0/s_axi_aresetn] \
   [get_bd_pins axi_uartlite_0/s_axi_aresetn] \
-  [get_bd_pins smartconnect_0/aresetn] \
+  [get_bd_pins smartconnect_0/aresetn]
+  # Serdes3 (QSFP2 / GTM Bank206) rst_in drives INTF0_rst_all_in, which is
+  # ACTIVE HIGH.  It must be fed from peripheral_reset (active high), never
+  # from peripheral_aresetn (active low) - the latter held the GTM in reset
+  # permanently whenever the design was running.
+  connect_bd_net -net proc_sys_reset_0_peripheral_reset \
+  [get_bd_pins proc_sys_reset_0/peripheral_reset] \
   [get_bd_pins Serdes3/rst_in]
   connect_bd_net -net axi_gpio_1_gpio_io_o  [get_bd_pins axi_gpio_1/gpio_io_o] \
   [get_bd_pins util_vector_logic_0/Op1]
@@ -2379,6 +2488,26 @@ proc create_root_design { parentCell } {
   connect_bd_net -net proc_sys_reset_1_peripheral_reset  [get_bd_pins proc_sys_reset_1/peripheral_reset] \
   [get_bd_pins Serdes1/per_reset] \
   [get_bd_pins Serdes2/per_reset]
+
+  # PRBS self-test control fan-out from axi_gpio_2 via xlslice.  Bits [11:0]
+  # drive Serdes1 (GTY106), bits [23:12] drive Serdes2 (GTY200).
+  connect_bd_net [get_bd_pins axi_gpio_2/gpio_io_o] \
+  [get_bd_pins prbs_s1_txsel/Din] \
+  [get_bd_pins prbs_s1_rxsel/Din] \
+  [get_bd_pins prbs_s1_lpbk/Din] \
+  [get_bd_pins prbs_s1_rxcnt/Din] \
+  [get_bd_pins prbs_s2_txsel/Din] \
+  [get_bd_pins prbs_s2_rxsel/Din] \
+  [get_bd_pins prbs_s2_lpbk/Din] \
+  [get_bd_pins prbs_s2_rxcnt/Din]
+  connect_bd_net [get_bd_pins prbs_s1_txsel/Dout] [get_bd_pins Serdes1/prbs_txsel]
+  connect_bd_net [get_bd_pins prbs_s1_rxsel/Dout] [get_bd_pins Serdes1/prbs_rxsel]
+  connect_bd_net [get_bd_pins prbs_s1_lpbk/Dout] [get_bd_pins Serdes1/prbs_loopback]
+  connect_bd_net [get_bd_pins prbs_s1_rxcnt/Dout] [get_bd_pins Serdes1/prbs_rxcntreset]
+  connect_bd_net [get_bd_pins prbs_s2_txsel/Dout] [get_bd_pins Serdes2/prbs_txsel]
+  connect_bd_net [get_bd_pins prbs_s2_rxsel/Dout] [get_bd_pins Serdes2/prbs_rxsel]
+  connect_bd_net [get_bd_pins prbs_s2_lpbk/Dout] [get_bd_pins Serdes2/prbs_loopback]
+  connect_bd_net [get_bd_pins prbs_s2_rxcnt/Dout] [get_bd_pins Serdes2/prbs_rxcntreset]
 
   # Create address segments
   assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/FPD_AXI_NOC_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
@@ -2406,6 +2535,7 @@ proc create_root_design { parentCell } {
   # 0xA410_0000: the 0xA408_0000 GT quad windows are 256K wide, so the low
   # 0xA40x_xxxx holes are already taken by the transceiver address maps.
   assign_bd_address -offset 0xA4100000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_gpio_1/S_AXI/Reg] -force
+  assign_bd_address -offset 0xA4110000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_gpio_2/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4000000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_intc_0/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4020000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_uartlite_0/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4040000 -range 0x00040000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs Serdes1/gt_quad_base_0/AXI_LITE/Reg] -force

@@ -161,11 +161,11 @@ if {[string first "synth_design Complete!" $synth_status] == -1} {
     error "Synthesis did not complete successfully: $synth_status"
 }
 
-open_run synth_1
-set serdes2_quads [get_cells -hierarchical -quiet -filter {NAME =~ *Serdes2*gt_quad_base_0*inst*quad_inst}]
-if {[llength $serdes2_quads] > 0} {
-    set_property LOC GTYP_QUAD_X1Y0 [lindex $serdes2_quads 0]
-}
+# NOTE: no post-synthesis LOC override for the Serdes2 GT quad.  Setting LOC
+# on quad_inst is illegal (GTYP_QUAD site / GTYP_CHANNEL_IPADP bel mismatch)
+# and conflicts with the PACKAGE_PIN-locked RPM shape in the interface XDC,
+# which already pins the quad to its real Bank200 site.  Vivado ignored the
+# old override and emitted 12-1411 critical warnings.
 
 ###############################################################################
 # Run Implementation

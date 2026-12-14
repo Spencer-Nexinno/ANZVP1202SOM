@@ -7,10 +7,11 @@
  *                                  proc_sys_reset_1/peripheral_reset ->
  *                                  Serdes1/Serdes2 gt_quad_base lane resets
  *
- * bit0 = 1 requests the reset (active high aux_reset_in is internally
- * inverted by util_vector_logic so that the GPIO power-on value of 0 leaves
- * the logic running). axi_gpio_1 is instantiated one bit wide in the block
- * design, so bit0 is the only implemented request line; the driver masks all
+ * bit0 = 1 requests the reset.  aux_reset_in is ACTIVE LOW
+ * (C_AUX_RESET_HIGH=0), so util_vector_logic (NOT) inverts the active-high
+ * GPIO request into the active-low aux_reset_in; the GPIO power-on value of 0
+ * therefore leaves the GT lane resets de-asserted.  axi_gpio_1 is one bit
+ * wide, so bit0 is the only implemented request line; the driver masks all
  * other bits away.
  *
  * When the hardware was built without axi_gpio_1 the driver degrades to

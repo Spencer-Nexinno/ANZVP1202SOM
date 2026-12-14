@@ -74,7 +74,10 @@ static int SpiCmdRead(u8 cs, u8 cmd, u8 *rx, u32 rx_len)
 	u8 zero = 0U;
 	int status;
 
-	status = XSpiPs_SetSlaveSelect(&SpiInstance, (u8)(1U << cs));
+	/* XSpiPs_SetSlaveSelect() takes a SLAVE NUMBER, not an active-low bit
+	 * mask: in FORCE_SSELECT mode the driver itself computes ~(1 << number).
+	 * Passing (1 << cs) probed SS1/SS2/SS4 instead of SS0/SS1/SS2. */
+	status = XSpiPs_SetSlaveSelect(&SpiInstance, cs);
 	if (status != XST_SUCCESS) {
 		return status;
 	}

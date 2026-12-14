@@ -16,12 +16,18 @@
 #include "xil_printf.h"
 #include "xil_types.h"
 #include "xstatus.h"
+#include "xil_cache.h"
 
 #include "thermal_guard.h"
 #include "tests.h"
 
 extern char _end;	/* last byte of .stack, lscript.ld */
 
+/* The test sweeps a bounded window above the image, NOT the full 12 GiB that
+ * an old README revision claimed.  A whole-region 12 GiB sweep would run for
+ * tens of minutes and would also walk into the other controllers' address
+ * space, which this domain's MMU may not map.  The size below is the actual
+ * window; the README now states the same figure. */
 #define DDR_TEST_WINDOW_BYTES	(4U * 1024U * 1024U)
 #define DDR_TEST_WINDOW_WORDS	(DDR_TEST_WINDOW_BYTES / 4U)
 #define DDR_TEST_GAP_BYTES	(16U * 1024U * 1024U)
@@ -80,9 +86,19 @@ static int RunPatternPass(volatile u32 *win, u64 base,
 		win[i] = next_word(ctx, i);
 	}
 
+	/* Push every written line out of the D-cache so the verify sweep below
+	 * reads the DRAM cells, not a stale cache line.  Without this, a
+	 * read-back-after-write on an A72 with the D-cache on would compare
+	 * the cache against itself and never catch a real DRAM fault. */
+	Xil_DCacheFlushRange((INTPTR)win, DDR_TEST_WINDOW_BYTES);
+
 	if (Thermal_Checkpoint("ddr") != 0) {
 		return DDR_THERMAL_ABORT;
 	}
+
+	/* Invalidate so the compare reads fresh DRAM content (the flush above
+	 * already pushed dirty lines out; the invalidate drops clean copies). */
+	Xil_DCacheInvalidateRange((INTPTR)win, DDR_TEST_WINDOW_BYTES);
 
 	for (i = 0U; i < DDR_TEST_WINDOW_WORDS; i++) {
 		u32 expect = next_word(ctx, i);

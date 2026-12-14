@@ -16,9 +16,12 @@ MEMORY
 	psv_r5_0_atcm_global_MEM_0 : ORIGIN = 0xFFE00000, LENGTH = 0x40000
 	psv_r5_1_atcm_global_MEM_0 : ORIGIN = 0xFFE90000, LENGTH = 0x10000
 	psv_r5_1_btcm_global_MEM_0 : ORIGIN = 0xFFEB0000, LENGTH = 0x10000
-	axi_noc_DDR_CH_1 : ORIGIN = 0x50000000000, LENGTH = 0x200000000
-	axi_noc_DDR_CH_2 : ORIGIN = 0x60100000000, LENGTH = 0x200000000
-	axi_noc_DDR_LOW_1 : ORIGIN = 0x800000000, LENGTH = 0x200000000
+	/* Each AXI NoC DDR segment is 4 GiB (range 0x000100000000 in
+	 * scripts/bd_system.tcl), not 8 GiB.  The old 0x200000000 length let
+	 * the linker place data past the end of a region. */
+	axi_noc_DDR_CH_1 : ORIGIN = 0x50000000000, LENGTH = 0x100000000
+	axi_noc_DDR_CH_2 : ORIGIN = 0x60100000000, LENGTH = 0x100000000
+	axi_noc_DDR_LOW_1 : ORIGIN = 0x800000000, LENGTH = 0x100000000
 	psv_ocm_0 : ORIGIN = 0xfffc0000, LENGTH = 0x40000
 }
 

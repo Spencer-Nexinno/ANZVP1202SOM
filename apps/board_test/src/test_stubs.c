@@ -11,16 +11,14 @@
  */
 
 #include "xil_printf.h"
-#include "lwip/netif.h"
 
 #include "tests.h"
 
 /*
- * The lwIP server used by the TCP performance example keeps its control
- * block here until test_ethernet.c is written; that module owns the GEM bring
- * up, the DHCP/static address choice and this netif.
+ * The lwIP netif (server_netif) and the TCP performance server are owned by
+ * network.c, which brings the stack up at boot and pumps it from the menu
+ * idle hook.  Nothing here may own the netif.
  */
-struct netif server_netif;
 
 static int NotImplemented(const char *what)
 {
@@ -39,17 +37,8 @@ int Test_Emmc(void)
 	return NotImplemented("eMMC SD1 scratch test (test_emmc.c)");
 }
 
-int Test_GtQspl3(void)
-{
-	return NotImplemented("GTY106 PRBS test (test_gt.c)");
-}
+/*
+ * The three GT PRBS tests (Test_GtQspl1/2/3) now live in test_gt.c; only USB
+ * and eMMC remain as stubs here.
+ */
 
-int Test_GtQspl1(void)
-{
-	return NotImplemented("GTY200 PRBS test (test_gt.c)");
-}
-
-int Test_GtQspl2(void)
-{
-	return NotImplemented("GTM206 PRBS test (test_gt.c)");
-}

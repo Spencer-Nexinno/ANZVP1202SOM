@@ -31,8 +31,13 @@
 
 #define SI5344_ADDR_I2C		0x68U	/* Si5344B-D-GMR on I2C0	*/
 
-/* Si5344 two-byte addressing: register 0x01 selects the high byte (page),
- * then the 16-bit address is written with the data in one burst. */
+/* Si5344 uses an 8-bit register address with a page register at 0x01:
+ *   select page  -> write {0x01, page}
+ *   write reg    -> write {reg[7:0], value}
+ *   read reg     -> 1-byte pointer + repeated-start read
+ * The old code treated the part as 16-bit addressed (3-byte bursts and
+ * I2c_ReadPtr16), which is the wrong protocol and explains the bad postamble
+ * readback at 0x0B24. */
 #define SI5344_PAGE_REG		0x01U
 
 /*
@@ -81,31 +86,40 @@ static const struct {
 	{ 0x0B25U, 0x02U },	/* last postamble write in the image	*/
 };
 
+/* Cached page so a run of registers in the same page does not re-select it.
+ * UINT16_MAX forces a select before the first access. */
+static u16 Si5344_CurrentPage = 0xFFFFU;
+
 static int Si5344_PageSelect(u8 page)
 {
-	u8 cmd[3];
+	u8 cmd[2];
 
-	/* Si5344 addressing is 16-bit: the page register is address 0x0001, so
-	 * the write must carry both address bytes before the data byte. */
-	cmd[0] = 0x00U;
-	cmd[1] = SI5344_PAGE_REG;
-	cmd[2] = page;
-	return I2c_Write(SI5344_ADDR_I2C, cmd, 3);
+	if (Si5344_CurrentPage == (u16)page) {
+		return XST_SUCCESS;
+	}
+	/* Page register is an ordinary 8-bit address: {0x01, page}. */
+	cmd[0] = SI5344_PAGE_REG;
+	cmd[1] = page;
+	if (I2c_Write(SI5344_ADDR_I2C, cmd, 2) != XST_SUCCESS) {
+		return XST_FAILURE;
+	}
+	Si5344_CurrentPage = (u16)page;
+	return XST_SUCCESS;
 }
 
 static int Si5344_WriteReg(u16 reg, u8 value)
 {
-	u8 burst[3];
+	u8 burst[2];
 	int status;
 
 	status = Si5344_PageSelect((u8)(reg >> 8));
 	if (status != XST_SUCCESS) {
 		return status;
 	}
-	burst[0] = (u8)(reg >> 8);
-	burst[1] = (u8)(reg & 0xFFU);
-	burst[2] = value;
-	return I2c_Write(SI5344_ADDR_I2C, burst, 3);
+	/* Offset is one byte once the page is selected. */
+	burst[0] = (u8)(reg & 0xFFU);
+	burst[1] = value;
+	return I2c_Write(SI5344_ADDR_I2C, burst, 2);
 }
 
 static int Si5344_ReadReg(u16 reg, u8 *value)
@@ -116,8 +130,8 @@ static int Si5344_ReadReg(u16 reg, u8 *value)
 	if (status != XST_SUCCESS) {
 		return status;
 	}
-	/* Pointer and data must be one message (repeated start). */
-	return I2c_ReadPtr16(SI5344_ADDR_I2C, reg, value);
+	/* One-byte pointer + repeated-start read, not a 16-bit pointer. */
+	return I2c_ReadReg(SI5344_ADDR_I2C, (u8)(reg & 0xFFU), value);
 }
 
 /*

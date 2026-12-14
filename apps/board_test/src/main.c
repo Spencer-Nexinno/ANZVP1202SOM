@@ -43,6 +43,7 @@
 #include "platform.h"
 #include "board_menu.h"
 #include "thermal_guard.h"
+#include "network.h"
 
 void tcp_perf_pause_session(void);
 
@@ -74,6 +75,15 @@ int main(void)
 		};
 
 		(void) Thermal_RegisterClient(&eth_client);
+	}
+
+	/*
+	 * Start the lwIP stack and the TCP performance server now that the timer
+	 * interrupt is running.  The Ethernet menu item still covers the
+	 * MDIO/PHY link check; this bring-up makes the ping/iperf path live.
+	 */
+	if (Network_Init() != 0) {
+		xil_printf("WARNING: network stack failed to start\r\n");
 	}
 
 	xil_printf("\r\nANZVP1202SOM Board Test Menu\r\n (built %s %s)\r\n",

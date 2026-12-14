@@ -211,9 +211,8 @@ int Test_Ethernet(void)
 		xil_printf("\r\n");
 	}
 
-	xil_printf("      ping / TCP:5001: INFO (lwIP server integration,"
-		   " TC-08 stage 2)\r\n");
-	xil_printf("      DHCP: INFO (deferred to lwIP integration)\r\n");
+	xil_printf("      TCP:5001 server: started at boot (see network.c)\r\n");
+	xil_printf("      IPv4: static 192.168.1.10/24 (direct ethernet, no DHCP)\r\n");
 
 	return (fail != 0) ? TEST_FAIL : TEST_PASS;
 }

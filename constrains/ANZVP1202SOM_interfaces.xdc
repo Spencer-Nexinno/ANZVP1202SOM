@@ -33,23 +33,28 @@ set_property PACKAGE_PIN AF4 [get_ports {bank106_GT_Serial_gtx_n[2]}]
 set_property PACKAGE_PIN AE7 [get_ports {bank106_GT_Serial_gtx_p[3]}]
 set_property PACKAGE_PIN AE6 [get_ports {bank106_GT_Serial_gtx_n[3]}]
 
-# Bank 200, QSFP1: 4 GTYP lanes
-set_property PACKAGE_PIN BM43 [get_ports {bank200_GT_Serial_grx_p[0]}]
-set_property PACKAGE_PIN BN43 [get_ports {bank200_GT_Serial_grx_n[0]}]
-set_property PACKAGE_PIN BM41 [get_ports {bank200_GT_Serial_grx_p[1]}]
-set_property PACKAGE_PIN BN41 [get_ports {bank200_GT_Serial_grx_n[1]}]
-set_property PACKAGE_PIN BM39 [get_ports {bank200_GT_Serial_grx_p[2]}]
-set_property PACKAGE_PIN BN39 [get_ports {bank200_GT_Serial_grx_n[2]}]
-set_property PACKAGE_PIN BM37 [get_ports {bank200_GT_Serial_grx_p[3]}]
-set_property PACKAGE_PIN BN37 [get_ports {bank200_GT_Serial_grx_n[3]}]
-set_property PACKAGE_PIN BG39 [get_ports {bank200_GT_Serial_gtx_p[0]}]
-set_property PACKAGE_PIN BH39 [get_ports {bank200_GT_Serial_gtx_n[0]}]
-set_property PACKAGE_PIN BJ38 [get_ports {bank200_GT_Serial_gtx_p[1]}]
-set_property PACKAGE_PIN BK38 [get_ports {bank200_GT_Serial_gtx_n[1]}]
-set_property PACKAGE_PIN BG37 [get_ports {bank200_GT_Serial_gtx_p[2]}]
-set_property PACKAGE_PIN BH37 [get_ports {bank200_GT_Serial_gtx_n[2]}]
-set_property PACKAGE_PIN BJ36 [get_ports {bank200_GT_Serial_gtx_p[3]}]
-set_property PACKAGE_PIN BK36 [get_ports {bank200_GT_Serial_gtx_n[3]}]
+# Bank 200, QSFP1 (BNak200): 4 GTYP lanes.
+# The SOM schematic numbers GTYP lanes P0..P3 opposite to the QSFP connector
+# net names: GTYP lane0 = GTY_B200_TX3/RX3, lane3 = TX0/RX0.  The gtwiz IP has
+# CONFIG.CHANNEL_ORDERING {} set and cannot swap channels, so the indices
+# below are reversed relative to the CSV net numbering.  Do not "restore"
+# connector order here - that is the bug this fix corrects.
+set_property PACKAGE_PIN BM37 [get_ports {bank200_GT_Serial_grx_p[0]}]  ;# GTYP lane0 = GTY_B200_RX3_P
+set_property PACKAGE_PIN BN37 [get_ports {bank200_GT_Serial_grx_n[0]}]
+set_property PACKAGE_PIN BM39 [get_ports {bank200_GT_Serial_grx_p[1]}]  ;# GTYP lane1 = GTY_B200_RX2_P
+set_property PACKAGE_PIN BN39 [get_ports {bank200_GT_Serial_grx_n[1]}]
+set_property PACKAGE_PIN BM41 [get_ports {bank200_GT_Serial_grx_p[2]}]  ;# GTYP lane2 = GTY_B200_RX1_P
+set_property PACKAGE_PIN BN41 [get_ports {bank200_GT_Serial_grx_n[2]}]
+set_property PACKAGE_PIN BM43 [get_ports {bank200_GT_Serial_grx_p[3]}]  ;# GTYP lane3 = GTY_B200_RX0_P
+set_property PACKAGE_PIN BN43 [get_ports {bank200_GT_Serial_grx_n[3]}]
+set_property PACKAGE_PIN BJ36 [get_ports {bank200_GT_Serial_gtx_p[0]}]  ;# GTYP lane0 = GTY_B200_TX3_P
+set_property PACKAGE_PIN BK36 [get_ports {bank200_GT_Serial_gtx_n[0]}]
+set_property PACKAGE_PIN BG37 [get_ports {bank200_GT_Serial_gtx_p[1]}]  ;# GTYP lane1 = GTY_B200_TX2_P
+set_property PACKAGE_PIN BH37 [get_ports {bank200_GT_Serial_gtx_n[1]}]
+set_property PACKAGE_PIN BJ38 [get_ports {bank200_GT_Serial_gtx_p[2]}]  ;# GTYP lane2 = GTY_B200_TX1_P
+set_property PACKAGE_PIN BK38 [get_ports {bank200_GT_Serial_gtx_n[2]}]
+set_property PACKAGE_PIN BG39 [get_ports {bank200_GT_Serial_gtx_p[3]}]  ;# GTYP lane3 = GTY_B200_TX0_P
+set_property PACKAGE_PIN BH39 [get_ports {bank200_GT_Serial_gtx_n[3]}]
 
 # Bank 206, QSFP2: 4 GTM lanes
 set_property PACKAGE_PIN AC52 [get_ports {bank206_GT_Serial_grx_p[0]}]

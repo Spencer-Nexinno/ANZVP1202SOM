@@ -49,6 +49,7 @@ struct rail {
 	unsigned int pages;		/* output rails addressable via PAGE */
 	enum ltm_kind kind;
 	int vout_nom_mv;		/* schematic nominal, 0 = report only */
+	int off_by_design;		/* 1 = rail disabled in this BOM, skip VOUT range */
 };
 
 /*
@@ -59,9 +60,12 @@ struct rail {
  * 10.8..13.2 V regulator window to count as healthy.
  */
 static const struct rail rails[] = {
-	{ 0x41U, "LTM4681 0x41 (VCCINT)", 1U, 2U, LTM4681, 0 },
-	{ 0x4FU, "LTM4681 0x4f", 1U, 2U, LTM4681, 0 },
-	{ 0x5CU, "LTM4673 0x5c", 2U, 4U, LTM4673, 0 },
+	{ 0x41U, "LTM4681 0x41 (VCCINT)", 1U, 2U, LTM4681, 0, 0 },
+	/* 0x4F is populated but its output rail is turned OFF by design in this
+	 * SOM BOM (it is checked against no voltage window: it legitimately
+	 * reads ~0 V).  Report telemetry but never FAIL on its VOUT. */
+	{ 0x4FU, "LTM4681 0x4f (off by design)", 1U, 2U, LTM4681, 0, 1 },
+	{ 0x5CU, "LTM4673 0x5c", 2U, 4U, LTM4673, 0, 0 },
 };
 
 #define RAIL_COUNT	(sizeof(rails) / sizeof(rails[0]))
@@ -226,19 +230,21 @@ static int ReadRailPage(const struct rail *r, unsigned int page)
 	I2c_PrintHex16(status);
 
 	/* Only these two are hard TC-02 criteria; current and die temperature
-	 * depend on the load and are reported for information only. */
-	if ((vmode != 0x14U) && (vmode != 0x13U)) {
+	 * depend on the load and are reported for information only.  Rails that
+	 * are off-by-design (0x4F) are exempt from the VOUT/VOUT_MODE windows:
+	 * they are expected to read ~0 V and must not trip a FAIL. */
+	if ((vmode != 0x14U) && (vmode != 0x13U) && (r->off_by_design == 0)) {
 		out_of_range = 1;
 	}
 	if (linear11_to_milli(vin) < 4500 || linear11_to_milli(vin) > 16000) {
 		out_of_range = 1;	/* carrier input rail is 12 V */
 	}
-	if ((r->kind == LTM4673) &&
+	if ((r->kind == LTM4673) && (r->off_by_design == 0) &&
 	    ((linear16_to_milli(vout, vexp) < 600) ||
 	     (linear16_to_milli(vout, vexp) > 5300))) {
 		out_of_range = 1;
 	}
-	if ((r->kind == LTM4681) &&
+	if ((r->kind == LTM4681) && (r->off_by_design == 0) &&
 	    ((linear16_to_milli(vout, vexp) < 594) ||
 	     (linear16_to_milli(vout, vexp) > 1800))) {
 		out_of_range = 1;

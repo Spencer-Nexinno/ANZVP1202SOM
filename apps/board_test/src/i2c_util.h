@@ -36,7 +36,9 @@ int I2c_Probe(u16 addr);
  * PMBus controllers, the TPM, the EEPROMs and the Si5344 expect. */
 int I2c_ReadReg(u16 addr, u8 reg, u8 *value);
 int I2c_ReadReg16(u16 addr, u8 reg, u16 *value);
-/* Wide register pointer: Si5344 uses a 16-bit big-endian pointer. */
+/* Wide register pointer (16-bit big-endian) for devices that really do use
+ * it.  The Si5344 does NOT: it uses 8-bit offsets plus a page register at
+ * 0x01, so its reads go through I2c_ReadReg(). */
 int I2c_ReadPtr16(u16 addr, u16 reg, u8 *value);
 
 /* Select mux channel ch (control byte 1 << ch) and verify the readback. */

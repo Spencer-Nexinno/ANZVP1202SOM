@@ -261,7 +261,8 @@ int I2c_ReadPtr16(u16 addr, u16 reg, u8 *value)
 	int attempt;
 	int status;
 
-	/* Si5344 style: register address big-endian on the wire. */
+	/* 16-bit devices only: register address big-endian on the wire.
+	 * Do not use this for the Si5344 (8-bit offset + page register). */
 	ptr[0] = (u8)((reg >> 8) & 0xFFU);
 	ptr[1] = (u8)(reg & 0xFFU);
 

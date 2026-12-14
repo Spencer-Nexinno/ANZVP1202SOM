@@ -5,7 +5,7 @@
  * bus width 2 in xparameters.h).  This test initialises the PS QSPI
  * controller, validates the JEDEC ID against a table of known vendors, and
  * reads the first bytes of the flash to locate the Versal PDI boot header
- * ("XNLZ").  It never erases or programs: the destructive scratch test of
+ * ("XNLX").  It never erases or programs: the destructive scratch test of
  * TC-05.2 (save/erase/write/restore on first/last sector) stays behind this
  * read-only stage until the read path is trusted on silicon.
  */
@@ -212,9 +212,10 @@ int Test_Qspi(void)
 		fail = 1;
 	}
 
-	/* Boot header: Versal PDI carries the ASCII ID "XNLZ" in the first
-	 * few hundred bytes; dual-parallel interleaves the two dies so the
-	 * logical offset is read as straight from 0. */
+	/* Boot header: the Versal PDI in this release carries the ASCII ID
+	 * "XNLX" (little-endian 0x584C4E58) at offset 0x14 of the header.
+	 * The old "XNLZ" search could never match real silicon and made the
+	 * test fail unconditionally. */
 	Thermal_Checkpoint("qspi header");
 	if (QspiRead(0U, head, sizeof(head)) != XST_SUCCESS) {
 		xil_printf("      header read: FAIL\r\n");
@@ -222,17 +223,17 @@ int Test_Qspi(void)
 	} else {
 		for (i = 0; i <= (int)sizeof(head) - 4; i++) {
 			if (head[i] == 'X' && head[i + 1] == 'N' &&
-			    head[i + 2] == 'L' && head[i + 3] == 'Z') {
+			    head[i + 2] == 'L' && head[i + 3] == 'X') {
 				found = i;
 				break;
 			}
 		}
 		if (found >= 0) {
-			xil_printf("      boot header: PASS (XNLZ at ");
+			xil_printf("      boot header: PASS (XNLX at ");
 			QspiPrintHex32((u32)found);
 			xil_printf(")\r\n");
 		} else {
-			xil_printf("      boot header: FAIL (XNLZ not in first 256 B)\r\n");
+			xil_printf("      boot header: FAIL (XNLX not in first 256 B)\r\n");
 			fail = 1;
 		}
 		/* first word is the width-detection / header field,
