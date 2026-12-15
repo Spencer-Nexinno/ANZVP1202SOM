@@ -27,18 +27,13 @@ static int NotImplemented(const char *what)
 	return TEST_NA;
 }
 
-int Test_Usb(void)
-{
-	return NotImplemented("USB ULPI/host test (test_usb.c)");
-}
-
 int Test_Emmc(void)
 {
 	return NotImplemented("eMMC SD1 scratch test (test_emmc.c)");
 }
 
 /*
- * The three GT PRBS tests (Test_GtQspl1/2/3) now live in test_gt.c; only USB
- * and eMMC remain as stubs here.
+ * The three GT PRBS tests (Test_GtQspl1/2/3) now live in test_gt.c and the
+ * USB ULPI test in test_usb.c; only eMMC remains as a stub here.
  */
 

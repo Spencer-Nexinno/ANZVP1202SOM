@@ -56,6 +56,7 @@ set(USER_COMPILE_SOURCES
 "test_spi.c"
 "test_stubs.c"
 "test_temp.c"
+"test_usb.c"
 "thermal_guard.c"
 "thermal_policy.c"
 )
