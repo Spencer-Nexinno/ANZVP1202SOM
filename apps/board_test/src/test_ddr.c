@@ -2,35 +2,38 @@
  * test_ddr.c - TC-04 LPDDR4 verification (board test application).
  *
  * The image, heap and stacks of this application live in the axi_noc_DDR_CH_1
- * region at 0x50000000000 (see lscript.ld), so every byte from _end upwards
- * in that region is free.  The test runs walking-ones, walking-zeros,
- * checkerboard and pseudo-random patterns over a bounded window placed a
- * safe distance above _end, with a full compare after every pass.
+ * region at 0x50000000000 (see lscript.ld).  The test runs walking-ones,
+ * walking-zeros, checkerboard and pseudo-random patterns over a bounded
+ * 4 MiB window at the base of EACH of the three DDR controller regions
+ * (DDR_CH_1, DDR_CH_2, DDR_LOW_1), with a full compare after every pass.
+ * All three regions are marked normal cacheable memory in the MMU
+ * translation table, so they are directly addressable from the A72.
  *
- * Only CH_1 is exercised: it is the region this domain's MMU mapping is
- * guaranteed to cover and the one the A72 actually boots from.  The
- * controller-side ECC / TRIP error nodes are owned by the PSM and are not
- * exposed to this domain, so that part of TC-04 is reported as INFO.
+ * The controller-side ECC / TRIP error nodes are owned by the PSM and are
+ * not exposed to this domain, so that part of TC-04 is reported as INFO.
  */
 
 #include "xil_printf.h"
 #include "xil_types.h"
 #include "xstatus.h"
 #include "xil_cache.h"
+#include "xparameters.h"
 
 #include "thermal_guard.h"
 #include "tests.h"
 
-extern char _end;	/* last byte of .stack, lscript.ld */
-
-/* The test sweeps a bounded window above the image, NOT the full 12 GiB that
- * an old README revision claimed.  A whole-region 12 GiB sweep would run for
- * tens of minutes and would also walk into the other controllers' address
- * space, which this domain's MMU may not map.  The size below is the actual
- * window; the README now states the same figure. */
+/* The test sweeps a bounded 4 MiB window per region, NOT the full region.
+ * A whole-region sweep would run for tens of minutes.
+ *
+ * IMPORTANT: the application image is itself loaded into DDR_CH_1.  The
+ * linker script (lscript.ld) places .text at the very base of that region
+ * (0x50000000000, also the ELF entry point) and .bss/.heap/.stack at +2 MiB.
+ * Testing at the region base therefore overwrites the running code and
+ * wedges the CPU.  Offset each region's window by 64 MiB, which is far past
+ * the end of the image (~6.6 MiB) and still well inside the 4 GiB region. */
 #define DDR_TEST_WINDOW_BYTES	(4U * 1024U * 1024U)
 #define DDR_TEST_WINDOW_WORDS	(DDR_TEST_WINDOW_BYTES / 4U)
-#define DDR_TEST_GAP_BYTES	(16U * 1024U * 1024U)
+#define DDR_TEST_WINDOW_OFFSET	(64U * 1024U * 1024U)
 
 #define DDR_THERMAL_ABORT	(-1)
 
@@ -182,28 +185,30 @@ static struct {
 
 #define PATTERN_COUNT (sizeof(Patterns) / sizeof(Patterns[0]))
 
-int Test_Ddr(void)
-{
-	volatile u32 *win;
+/*
+ * The three DDR controller regions exposed to this domain (base addresses
+ * from xparameters.h).  Each is a distinct memory controller channel, so a
+ * fault on one must not be hidden by only sweeping the boot channel.  The
+ * MMU translation table marks each of these as normal cacheable memory, so
+ * they are all directly addressable from the A72.
+ */
+static const struct {
+	const char *name;
 	u64 base;
-	int fail = 0;
+} DdrRegions[] = {
+	{ "DDR_CH_1",  XPAR_AXI_NOC_DDR_CH_1_BASEADDR },
+	{ "DDR_CH_2",  XPAR_AXI_NOC_DDR_CH_2_BASEADDR },
+	{ "DDR_LOW_1", XPAR_AXI_NOC_DDR_LOW_1_BASEADDR },
+};
+
+#define DDR_REGION_COUNT (sizeof(DdrRegions) / sizeof(DdrRegions[0]))
+
+/* Run every pattern (plus the pseudo-random pass) over one region's window. */
+static int RunRegionPasses(volatile u32 *win, u64 base)
+{
 	unsigned int p;
 	u32 seed = 0x12345678U;
 	int rc;
-
-	xil_printf("--- LPDDR4 test (TC-04, bounded window above image) ---\r\n");
-
-	base = (u64)(UINTPTR)&_end;
-	base += DDR_TEST_GAP_BYTES;
-	base = (base + 0xFFFFU) & ~(u64)0xFFFFU;
-	win = (volatile u32 *)(UINTPTR)base;
-
-	xil_printf("      window base ");
-	PrintHex64(base);
-	xil_printf(" size ");
-	xil_printf("%d", (int)(DDR_TEST_WINDOW_BYTES / (1024U * 1024U)));
-	xil_printf(" MiB\r\n");
-	xil_printf("      ECC/controller error nodes: INFO (owned by PSM)\r\n");
 
 	for (p = 0U; p < PATTERN_COUNT; p++) {
 		void *ctx = (Patterns[p].is_fixed != 0)
@@ -212,25 +217,61 @@ int Test_Ddr(void)
 
 		rc = RunPatternPass(win, base, Patterns[p].fn, ctx, 1);
 		if (rc == DDR_THERMAL_ABORT) {
-			xil_printf("      ABORT (thermal)\r\n");
-			return TEST_FAIL;
+			return DDR_THERMAL_ABORT;
 		}
 		if (rc != 0) {
-			fail = 1;
 			xil_printf("      ");
 			xil_printf("%s", Patterns[p].label);
 			xil_printf(": FAIL\r\n");
+			return 1;
 		}
 	}
 
 	rc = RunPatternPass(win, base, pat_lcg, &seed, 1);
 	if (rc == DDR_THERMAL_ABORT) {
-		xil_printf("      ABORT (thermal)\r\n");
-		return TEST_FAIL;
+		return DDR_THERMAL_ABORT;
 	}
 	if (rc != 0) {
-		fail = 1;
 		xil_printf("      pseudo-random: FAIL\r\n");
+		return 1;
+	}
+
+	return 0;
+}
+
+int Test_Ddr(void)
+{
+	int fail = 0;
+	unsigned int r;
+	int rc;
+
+	xil_printf("--- LPDDR4 test (TC-04, window per DDR controller region) ---\r\n");
+	xil_printf("      ECC/controller error nodes: INFO (owned by PSM)\r\n");
+
+	for (r = 0U; r < DDR_REGION_COUNT; r++) {
+		volatile u32 *win;
+		u64 base = DdrRegions[r].base;
+
+		u64 win_base = base + DDR_TEST_WINDOW_OFFSET;
+
+		xil_printf("      region %s: window base ", DdrRegions[r].name);
+		PrintHex64(win_base);
+		xil_printf(" size ");
+		xil_printf("%d", (int)(DDR_TEST_WINDOW_BYTES / (1024U * 1024U)));
+		xil_printf(" MiB\r\n");
+
+		win = (volatile u32 *)(UINTPTR)win_base;
+		rc = RunRegionPasses(win, base);
+		if (rc == DDR_THERMAL_ABORT) {
+			xil_printf("      ABORT (thermal)\r\n");
+			return TEST_FAIL;
+		}
+		if (rc != 0) {
+			fail = 1;
+			xil_printf("      region %s: FAIL\r\n", DdrRegions[r].name);
+		} else {
+			xil_printf("      region %s: PASS\r\n", DdrRegions[r].name);
+		}
 	}
 
 	return (fail != 0) ? TEST_FAIL : TEST_PASS;

@@ -24,6 +24,7 @@
 #define SPI_CMD_READ_ID		0x9FU	/* JEDEC ID, single I/O        */
 #define SPI_CMD_READ_STATUS	0x05U	/* WIP/WEL status byte         */
 #define SPI_CS_COUNT		3U
+#define SPI_FRAME_MAX		8U	/* opcode + up to 7 reply bytes */
 
 static XSpiPs SpiInstance;
 static u8 SpiReady;
@@ -67,12 +68,28 @@ static int SpiInit(void)
 	return XST_SUCCESS;
 }
 
-/* One command phase followed by a receive phase, manual CS control. */
+/*
+ * One command byte immediately followed by a receive phase, kept as a SINGLE
+ * transfer so the slave select stays asserted for the whole frame.  The
+ * driver (XSpiPs_PolledTransfer) de-asserts every slave select (writes
+ * XSPIPS_CR_SSCTRL_MASK) at the end of each call in manual-SS mode, so
+ * splitting the opcode and the read across two calls drops CS mid-frame and
+ * the flash aborts the command.
+ *
+ * The opcode and the rx_len read bytes are carried in one contiguous buffer:
+ * the opcode occupies byte 0 and the reply lands in bytes 1..rx_len.  A
+ * single PolledTransfer with SendBufPtr == RecvBufPtr == the buffer clocks
+ * the opcode out while capturing the reply bytes into the tail.
+ */
 static int SpiCmdRead(u8 cs, u8 cmd, u8 *rx, u32 rx_len)
 {
-	u8 cmd_byte = cmd;
-	u8 zero = 0U;
+	u8 frame[SPI_FRAME_MAX];
+	u32 i;
 	int status;
+
+	if (rx_len == 0U || rx_len > (SPI_FRAME_MAX - 1U)) {
+		return XST_FAILURE;
+	}
 
 	/* XSpiPs_SetSlaveSelect() takes a SLAVE NUMBER, not an active-low bit
 	 * mask: in FORCE_SSELECT mode the driver itself computes ~(1 << number).
@@ -82,13 +99,22 @@ static int SpiCmdRead(u8 cs, u8 cmd, u8 *rx, u32 rx_len)
 		return status;
 	}
 
-	status = XSpiPs_PolledTransfer(&SpiInstance, &cmd_byte, (u8 *)0, 1U);
-	if (status == XST_SUCCESS) {
-		status = XSpiPs_PolledTransfer(&SpiInstance, (u8 *)0, rx,
-					       rx_len);
+	frame[0] = cmd;
+	for (i = 0U; i < rx_len; i++) {
+		frame[1U + i] = 0U;
 	}
-	(void)zero;
-	return status;
+
+	/* Single transfer: clock the opcode out of frame[0] while the reply
+	 * bytes are captured into frame[1..rx_len].  CS stays low throughout. */
+	status = XSpiPs_PolledTransfer(&SpiInstance, frame, frame, 1U + rx_len);
+	if (status != XST_SUCCESS) {
+		return status;
+	}
+
+	for (i = 0U; i < rx_len; i++) {
+		rx[i] = frame[1U + i];
+	}
+	return XST_SUCCESS;
 }
 
 static int AllSame(const u8 *p, u32 len, u8 val)

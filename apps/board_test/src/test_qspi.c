@@ -102,13 +102,28 @@ static int QspiInit(void)
 }
 
 /*
- * Run one command + data phase at single-bus width.  0 on success.
+ * Select which flash die (CS) the next transfer addresses.  The board is
+ * wired dual-parallel x4: XQSPIPSU_SELECT_FLASH_CS_LOWER probes the lower
+ * die, CS_UPPER the upper die, and CS_BOTH makes the controller interleave
+ * the two dies (the normal operating mode for a dual-parallel image).
  */
-static int QspiCmdData(u8 cmd, u8 *rx, u32 rx_len)
+static void QspiSelectFlash(u8 flash_cs)
+{
+	XQspiPsu_SelectFlash(&QspiInstance, flash_cs,
+			     XQSPIPSU_SELECT_MODE_SPI);
+}
+
+/*
+ * Run one command + data phase at single-bus width on the selected die(s).
+ * 0 on success.
+ */
+static int QspiCmdData(u8 flash_cs, u8 cmd, u8 *rx, u32 rx_len)
 {
 	XQspiPsu_Msg msgs[2];
 	u8 cmd_byte = cmd;
 	int status;
+
+	QspiSelectFlash(flash_cs);
 
 	msgs[0].TxBfrPtr = &cmd_byte;
 	msgs[0].RxBfrPtr = NULL;
@@ -128,12 +143,14 @@ static int QspiCmdData(u8 cmd, u8 *rx, u32 rx_len)
 	return status;
 }
 
-/* SPI 03h read with 24-bit address, single-bus. */
-static int QspiRead(u32 addr, u8 *buf, u32 len)
+/* SPI 03h read with 24-bit address, single-bus, on the selected die(s). */
+static int QspiRead(u8 flash_cs, u32 addr, u8 *buf, u32 len)
 {
 	XQspiPsu_Msg msgs[2];
 	u8 hdr[4];
 	int status;
+
+	QspiSelectFlash(flash_cs);
 
 	hdr[0] = QSPI_CMD_READ;
 	hdr[1] = (u8)((addr >> 16) & 0xFFU);
@@ -167,6 +184,7 @@ static u32 GetLe32(const u8 *p)
 int Test_Qspi(void)
 {
 	u8 id[4];
+	u8 id_upper[4];
 	u8 head[256];
 	int fail = 0;
 	int status;
@@ -185,19 +203,22 @@ int Test_Qspi(void)
 		return TEST_FAIL;
 	}
 
-	/* JEDEC ID: 0x9F then 3 bytes (mfgr, type, capacity). */
+	/* JEDEC ID: 0x9F then 3 bytes (mfgr, type, capacity), on the LOWER die.
+	 * The board is dual-parallel, so the same ID must also be returned by
+	 * the UPPER die; a missing or mismatched upper die is a fault. */
 	for (i = 0; i < 3; i++) {
 		id[i] = 0U;
 	}
-	status = QspiCmdData(QSPI_CMD_READ_ID, id, 3U);
+	status = QspiCmdData(XQSPIPSU_SELECT_FLASH_CS_LOWER, QSPI_CMD_READ_ID,
+			     id, 3U);
 	if (status != XST_SUCCESS) {
-		xil_printf("      JEDEC ID read: FAIL (");
+		xil_printf("      JEDEC ID read (lower die): FAIL (");
 		xil_printf("%d", status);
 		xil_printf(")\r\n");
 		return TEST_FAIL;
 	}
 
-	xil_printf("      JEDEC ID: ");
+	xil_printf("      JEDEC ID (lower): ");
 	I2c_PrintHex8(id[0]);
 	xil_printf(" ");
 	I2c_PrintHex8(id[1]);
@@ -212,12 +233,46 @@ int Test_Qspi(void)
 		fail = 1;
 	}
 
+	/* Probe the upper die and require it to match the lower die. */
+	for (i = 0; i < 3; i++) {
+		id_upper[i] = 0U;
+	}
+	status = QspiCmdData(XQSPIPSU_SELECT_FLASH_CS_UPPER, QSPI_CMD_READ_ID,
+			     id_upper, 3U);
+	if (status != XST_SUCCESS) {
+		xil_printf("      JEDEC ID read (upper die): FAIL (");
+		xil_printf("%d", status);
+		xil_printf(")\r\n");
+		fail = 1;
+	} else {
+		xil_printf("      JEDEC ID (upper): ");
+		I2c_PrintHex8(id_upper[0]);
+		xil_printf(" ");
+		I2c_PrintHex8(id_upper[1]);
+		xil_printf(" ");
+		I2c_PrintHex8(id_upper[2]);
+		xil_printf("\r\n");
+
+		if (id_upper[0] == 0x00U || id_upper[0] == 0xFFU) {
+			xil_printf("      upper die: FAIL (no response)\r\n");
+			fail = 1;
+		} else if (id_upper[0] != id[0] || id_upper[1] != id[1] ||
+			   id_upper[2] != id[2]) {
+			xil_printf("      upper die: FAIL (ID mismatch vs lower)\r\n");
+			fail = 1;
+		} else {
+			xil_printf("      upper die: PASS (matches lower)\r\n");
+		}
+	}
+
 	/* Boot header: the Versal PDI in this release carries the ASCII ID
 	 * "XNLX" (little-endian 0x584C4E58) at offset 0x14 of the header.
 	 * The old "XNLZ" search could never match real silicon and made the
-	 * test fail unconditionally. */
+	 * test fail unconditionally.  Select both dies so the controller
+	 * interleaves across the dual-parallel pair (the normal boot mode). */
 	Thermal_Checkpoint("qspi header");
-	if (QspiRead(0U, head, sizeof(head)) != XST_SUCCESS) {
+	if (QspiRead(XQSPIPSU_SELECT_FLASH_CS_BOTH, 0U, head,
+		     sizeof(head)) != XST_SUCCESS) {
 		xil_printf("      header read: FAIL\r\n");
 		fail = 1;
 	} else {
