@@ -1,0 +1,61 @@
+pDie temp: 72.8 C (max 74.0 C)
+
+--- Power telemetry (read-only PMBus) ---
+  0x41 PAGE 0: VOUT_MODE=0x14 V=0.798 A=3.128 C=46.3 STATUS=0x0000
+  0x41 PAGE 1: VOUT_MODE=0x14 V=0.798 A=1.880 C=45.5 STATUS=0x0000
+  0x4F PAGE 0: VOUT_MODE=0x14 V=0.798 A=0.011 C=46.3 STATUS=0x0840
+  0x4F PAGE 1: VOUT_MODE=0x14 V=0.799 A=-0.024 C=44.8 STATUS=0x0840
+  0x5C PAGE 0: VOUT_MODE=0x13 V=1.099 A=1.583 C=51.5 STATUS=0x0002
+  0x5C PAGE 1: VOUT_MODE=0x13 V=1.800 A=0.267 C=51.8 STATUS=0x0002
+  0x5C PAGE 2: VOUT_MODE=0x13 V=1.500 A=1.138 C=52.2 STATUS=0x0002
+  0x5C PAGE 3: VOUT_MODE=0x13 V=0.800 A=4.781 C=51.8 STATUS=0x0002
+  die temperature: see Temp test / thermal guard log
+
+==== Power telemetry : PASS (0.064 s) ====
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 
+Die temp: 72.8 C (max 74.0 C)
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 

@@ -1,0 +1,58 @@
+3Die temp: 71.9 C (max 72.6 C)
+--- LPDDR4 test (TC-04, window per DDR controller region) ---
+      ECC/controller error nodes: INFO (owned by PSM)
+      region DDR_CH_1: window base 0x0000050004000000 size 4 MiB
+      region DDR_CH_1: PASS
+      region DDR_CH_2: window base 0x0000060104000000 size 4 MiB
+      region DDR_CH_2: PASS
+      region DDR_LOW_1: window base 0x0000000804000000 size 4 MiB
+      region DDR_LOW_1: PASS
+
+==== DDR : PASS (60.911 s) ====
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 
+Die temp: 72.8 C (max 74.0 C)
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 

@@ -207,6 +207,10 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   # Create interface pins
   create_bd_intf_pin -mode Slave -vlnv xilinx.com:interface:aximm_rtl:1.0 AXI_LITE
 
+  # Fabric-PRBS control/status AXI-Lite slave (gt_prbs_quad), exposed to the
+  # root smartconnect (see Serdes1).
+  create_bd_intf_pin -mode Slave -vlnv xilinx.com:interface:aximm_rtl:1.0 PRBS_AXI
+
   create_bd_intf_pin -mode Master -vlnv xilinx.com:interface:gt_rtl:1.0 bank106_GT_Serial
 
   create_bd_intf_pin -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 Bank106_GT_REFCLK
@@ -215,6 +219,7 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   # Create pins
   create_bd_pin -dir I -type clk s_axi_lite_clk
   create_bd_pin -dir I -type rst per_reset
+  create_bd_pin -dir I -type rst prbs_aresetn
 
   # PRBS self-test control pins (shared across the four lanes; see Serdes1).
   create_bd_pin -dir I -from 3 -to 0 prbs_txsel
@@ -309,6 +314,42 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/ch1_rxprbscntreset] \
   [get_bd_pins gt_quad_base_0/ch2_rxprbscntreset] \
   [get_bd_pins gt_quad_base_0/ch3_rxprbscntreset]
+
+  # ---- Fabric PRBS-31 self-test (matches the golden reference "mode FAB") ----
+  set gt_prbs_quad_0 [ create_bd_cell -type module -reference gt_prbs_quad gt_prbs_quad_0 ]
+
+  set xlconstant_txctrl  [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_txctrl ]
+  set_property -dict [list CONFIG.CONST_WIDTH {16} CONFIG.CONST_VAL {0}] $xlconstant_txctrl
+  set xlconstant_txctrl2 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_txctrl2 ]
+  set_property -dict [list CONFIG.CONST_WIDTH {8} CONFIG.CONST_VAL {0}] $xlconstant_txctrl2
+  set xlconstant_txheader [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_txheader ]
+  set_property -dict [list CONFIG.CONST_WIDTH {6} CONFIG.CONST_VAL {0}] $xlconstant_txheader
+
+  connect_bd_intf_net [get_bd_intf_pins PRBS_AXI] [get_bd_intf_pins gt_prbs_quad_0/s_axi]
+  connect_bd_net [get_bd_pins prbs_aresetn] [get_bd_pins gt_prbs_quad_0/s_axi_aresetn]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/tx_data_0] [get_bd_pins gt_quad_base_0/ch0_txdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/tx_data_1] [get_bd_pins gt_quad_base_0/ch1_txdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/tx_data_2] [get_bd_pins gt_quad_base_0/ch2_txdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/tx_data_3] [get_bd_pins gt_quad_base_0/ch3_txdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rx_data_0] [get_bd_pins gt_quad_base_0/ch0_rxdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rx_data_1] [get_bd_pins gt_quad_base_0/ch1_rxdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rx_data_2] [get_bd_pins gt_quad_base_0/ch2_rxdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rx_data_3] [get_bd_pins gt_quad_base_0/ch3_rxdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/txusrclk] [get_bd_pins gt_quad_base_0/ch0_txusrclk]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rxusrclk] [get_bd_pins gt_quad_base_0/ch0_rxusrclk]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/gt_rst] [get_bd_pins per_reset]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/s_axi_aclk] [get_bd_pins s_axi_lite_clk]
+  connect_bd_net [get_bd_pins xlconstant_txctrl/dout] \
+  [get_bd_pins gt_quad_base_0/ch0_txctrl0] [get_bd_pins gt_quad_base_0/ch1_txctrl0] \
+  [get_bd_pins gt_quad_base_0/ch2_txctrl0] [get_bd_pins gt_quad_base_0/ch3_txctrl0] \
+  [get_bd_pins gt_quad_base_0/ch0_txctrl1] [get_bd_pins gt_quad_base_0/ch1_txctrl1] \
+  [get_bd_pins gt_quad_base_0/ch2_txctrl1] [get_bd_pins gt_quad_base_0/ch3_txctrl1]
+  connect_bd_net [get_bd_pins xlconstant_txctrl2/dout] \
+  [get_bd_pins gt_quad_base_0/ch0_txctrl2] [get_bd_pins gt_quad_base_0/ch1_txctrl2] \
+  [get_bd_pins gt_quad_base_0/ch2_txctrl2] [get_bd_pins gt_quad_base_0/ch3_txctrl2]
+  connect_bd_net [get_bd_pins xlconstant_txheader/dout] \
+  [get_bd_pins gt_quad_base_0/ch0_txheader] [get_bd_pins gt_quad_base_0/ch1_txheader] \
+  [get_bd_pins gt_quad_base_0/ch2_txheader] [get_bd_pins gt_quad_base_0/ch3_txheader]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -406,6 +447,11 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   # Create interface pins
   create_bd_intf_pin -mode Slave -vlnv xilinx.com:interface:aximm_rtl:1.0 AXI_LITE
 
+  # Fabric-PRBS control/status AXI-Lite slave (gt_prbs_quad), exposed to the
+  # root smartconnect so the board-test firmware can run/read the fabric PRBS
+  # generator/checker and its bit/error counters.
+  create_bd_intf_pin -mode Slave -vlnv xilinx.com:interface:aximm_rtl:1.0 PRBS_AXI
+
   create_bd_intf_pin -mode Master -vlnv xilinx.com:interface:gt_rtl:1.0 bank_GTY_Serial
 
   create_bd_intf_pin -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 Bank_GTY_REFCLK
@@ -414,6 +460,7 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   # Create pins
   create_bd_pin -dir I -type clk s_axi_lite_clk
   create_bd_pin -dir I -type rst per_reset
+  create_bd_pin -dir I -type rst prbs_aresetn
 
   # PRBS self-test control pins (one shared setting drives all four lanes:
   # a near-end PMA loopback test uses the same pattern and loopback on every
@@ -511,6 +558,46 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/ch1_rxprbscntreset] \
   [get_bd_pins gt_quad_base_0/ch2_rxprbscntreset] \
   [get_bd_pins gt_quad_base_0/ch3_rxprbscntreset]
+
+  # ---- Fabric PRBS-31 self-test (matches the golden reference "mode FAB") ----
+  # A quad-wide fabric PRBS generator/checker drives the gt_quad_base parallel
+  # datapath (ch*_txdata/rxdata) instead of the GT's built-in PRBS, and exposes
+  # per-lane bit/error counters over AXI-Lite.
+  set gt_prbs_quad_0 [ create_bd_cell -type module -reference gt_prbs_quad gt_prbs_quad_0 ]
+
+  # Zero the unused RAW-mode TX control/header buses (80-bit data, no ctrl/header).
+  set xlconstant_txctrl  [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_txctrl ]
+  set_property -dict [list CONFIG.CONST_WIDTH {16} CONFIG.CONST_VAL {0}] $xlconstant_txctrl
+  set xlconstant_txctrl2 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_txctrl2 ]
+  set_property -dict [list CONFIG.CONST_WIDTH {8} CONFIG.CONST_VAL {0}] $xlconstant_txctrl2
+  set xlconstant_txheader [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_txheader ]
+  set_property -dict [list CONFIG.CONST_WIDTH {6} CONFIG.CONST_VAL {0}] $xlconstant_txheader
+
+  connect_bd_intf_net [get_bd_intf_pins PRBS_AXI] [get_bd_intf_pins gt_prbs_quad_0/s_axi]
+  connect_bd_net [get_bd_pins prbs_aresetn] [get_bd_pins gt_prbs_quad_0/s_axi_aresetn]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/tx_data_0] [get_bd_pins gt_quad_base_0/ch0_txdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/tx_data_1] [get_bd_pins gt_quad_base_0/ch1_txdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/tx_data_2] [get_bd_pins gt_quad_base_0/ch2_txdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/tx_data_3] [get_bd_pins gt_quad_base_0/ch3_txdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rx_data_0] [get_bd_pins gt_quad_base_0/ch0_rxdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rx_data_1] [get_bd_pins gt_quad_base_0/ch1_rxdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rx_data_2] [get_bd_pins gt_quad_base_0/ch2_rxdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rx_data_3] [get_bd_pins gt_quad_base_0/ch3_rxdata]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/txusrclk] [get_bd_pins gt_quad_base_0/ch0_txusrclk]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/rxusrclk] [get_bd_pins gt_quad_base_0/ch0_rxusrclk]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/gt_rst] [get_bd_pins per_reset]
+  connect_bd_net [get_bd_pins gt_prbs_quad_0/s_axi_aclk] [get_bd_pins s_axi_lite_clk]
+  connect_bd_net [get_bd_pins xlconstant_txctrl/dout] \
+  [get_bd_pins gt_quad_base_0/ch0_txctrl0] [get_bd_pins gt_quad_base_0/ch1_txctrl0] \
+  [get_bd_pins gt_quad_base_0/ch2_txctrl0] [get_bd_pins gt_quad_base_0/ch3_txctrl0] \
+  [get_bd_pins gt_quad_base_0/ch0_txctrl1] [get_bd_pins gt_quad_base_0/ch1_txctrl1] \
+  [get_bd_pins gt_quad_base_0/ch2_txctrl1] [get_bd_pins gt_quad_base_0/ch3_txctrl1]
+  connect_bd_net [get_bd_pins xlconstant_txctrl2/dout] \
+  [get_bd_pins gt_quad_base_0/ch0_txctrl2] [get_bd_pins gt_quad_base_0/ch1_txctrl2] \
+  [get_bd_pins gt_quad_base_0/ch2_txctrl2] [get_bd_pins gt_quad_base_0/ch3_txctrl2]
+  connect_bd_net [get_bd_pins xlconstant_txheader/dout] \
+  [get_bd_pins gt_quad_base_0/ch0_txheader] [get_bd_pins gt_quad_base_0/ch1_txheader] \
+  [get_bd_pins gt_quad_base_0/ch2_txheader] [get_bd_pins gt_quad_base_0/ch3_txheader]
 
   # Restore current instance
   current_bd_instance $oldCurInst
@@ -2286,7 +2373,7 @@ proc create_root_design { parentCell } {
   # Create instance: smartconnect_0, and set properties
   set smartconnect_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 smartconnect_0 ]
   set_property -dict [list \
-    CONFIG.NUM_MI {7} \
+    CONFIG.NUM_MI {9} \
     CONFIG.NUM_SI {1} \
   ] $smartconnect_0
 
@@ -2419,6 +2506,8 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net smartconnect_0_M04_AXI [get_bd_intf_pins smartconnect_0/M04_AXI] [get_bd_intf_pins Serdes2/AXI_LITE]
   connect_bd_intf_net -intf_net smartconnect_0_M05_AXI [get_bd_intf_pins smartconnect_0/M05_AXI] [get_bd_intf_pins axi_gpio_1/S_AXI]
   connect_bd_intf_net -intf_net smartconnect_0_M06_AXI [get_bd_intf_pins smartconnect_0/M06_AXI] [get_bd_intf_pins axi_gpio_2/S_AXI]
+  connect_bd_intf_net -intf_net smartconnect_0_M07_AXI [get_bd_intf_pins smartconnect_0/M07_AXI] [get_bd_intf_pins Serdes1/PRBS_AXI]
+  connect_bd_intf_net -intf_net smartconnect_0_M08_AXI [get_bd_intf_pins smartconnect_0/M08_AXI] [get_bd_intf_pins Serdes2/PRBS_AXI]
   connect_bd_intf_net -intf_net sys_clk0_0_1 [get_bd_intf_ports LPDDR4_CLK1] [get_bd_intf_pins sys_noc_lpddr4/sys_clk0]
   connect_bd_intf_net -intf_net sys_clk0_1_1 [get_bd_intf_ports LPDDR4_CLK2] [get_bd_intf_pins noc_lpddr4/sys_clk0]
   connect_bd_intf_net -intf_net sys_clk1_0_1 [get_bd_intf_ports LPDDR4_CLK3] [get_bd_intf_pins noc_lpddr4/sys_clk1]
@@ -2473,6 +2562,8 @@ proc create_root_design { parentCell } {
   [get_bd_pins axi_gpio_2/s_axi_aresetn] \
   [get_bd_pins axi_intc_0/s_axi_aresetn] \
   [get_bd_pins axi_uartlite_0/s_axi_aresetn] \
+  [get_bd_pins Serdes1/prbs_aresetn] \
+  [get_bd_pins Serdes2/prbs_aresetn] \
   [get_bd_pins smartconnect_0/aresetn]
   # Serdes3 (QSFP2 / GTM Bank206) rst_in drives INTF0_rst_all_in, which is
   # ACTIVE HIGH.  It must be fed from peripheral_reset (active high), never
@@ -2540,6 +2631,9 @@ proc create_root_design { parentCell } {
   assign_bd_address -offset 0xA4020000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs axi_uartlite_0/S_AXI/Reg] -force
   assign_bd_address -offset 0xA4040000 -range 0x00040000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs Serdes1/gt_quad_base_0/AXI_LITE/Reg] -force
   assign_bd_address -offset 0xA4080000 -range 0x00040000 -with_name SEG_gt_quad_base_0_Reg_1 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs Serdes2/gt_quad_base_0/AXI_LITE/Reg] -force
+  # Fabric-PRBS control/status AXI-Lite slaves (gt_prbs_quad), one per GTYP quad.
+  assign_bd_address -offset 0xA4120000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs Serdes1/gt_prbs_quad_0/s_axi/reg0] -force
+  assign_bd_address -offset 0xA4130000 -range 0x00010000 -target_address_space [get_bd_addr_spaces CIPS_0/M_AXI_FPD] [get_bd_addr_segs Serdes2/gt_prbs_quad_0/s_axi/reg0] -force
   assign_bd_address -offset 0x050000000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH1x2] -force
   assign_bd_address -offset 0x060100000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs noc_lpddr4/S00_INI/C0_DDR_CH2x2] -force
   assign_bd_address -offset 0x000800000000 -range 0x000100000000 -target_address_space [get_bd_addr_spaces CIPS_0/PMC_NOC_AXI_0] [get_bd_addr_segs sys_noc_lpddr4/S00_INI/C0_DDR_LOW1] -force

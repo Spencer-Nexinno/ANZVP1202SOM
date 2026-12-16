@@ -123,6 +123,19 @@ Then, with `hw_server` running:
 xsdb -e 'connect; device program .../ANZVP1202SOM_01_app.pdi'
 ```
 
+If `device program` reports `ROM in error state`, the Versal boot ROM is not in
+JTAG boot mode. Use the recovery wrapper instead; it checks
+`device status jtag_status`, forces boot mode `0000` when needed, and retries
+programming once if the ROM still reports an error:
+
+```bash
+PDI=release/hardware/ANZVP1202SOM_01_app.pdi \
+    xsdb scripts/program_app_pdi.tcl
+```
+
+If the wrapper cannot force boot mode `0000`, set the physical BOOTMODE
+switches to JTAG (`0x0`) and power-cycle the board.
+
 The application banner and menu appear on `/dev/ttyUSB1` (115200 8N1).  Send
 menu keys with `printf 't\r' > /dev/ttyUSB1` after
 `stty -F /dev/ttyUSB1 115200 raw -echo -crtscts -ixon`.

@@ -34,11 +34,32 @@ Board bring-up issues.  Grouped by area; `[x]` = fixed in source, `[ ]` = open.
       `-range 0x000100000000`).
 - [x] **QSPI test searched "XNLZ"** — boot header ID is "XNLX"; corrected the
       magic search and messages in `test_qspi.c`.
+- [x] **QSPI test reads only the lower flash die** — `test_qspi.c` now
+      probes both dies: `QspiCmdData()`/`QspiRead()` take a flash-CS argument
+      and call `XQspiPsu_SelectFlash()`.  The JEDEC ID is read from the LOWER
+      and UPPER dies and compared (a missing/mismatched upper die fails), and
+      the 0x03 header read uses `XQSPIPSU_SELECT_FLASH_CS_BOTH` so the
+      controller interleaves across the dual-parallel pair.
 - [x] **SPI test selected wrong chip-selects** — `XSpiPs_SetSlaveSelect()`
       takes a slave number, not a bit mask; was passing `1 << cs`.  Fixed.
+- [x] **SPI still broken: command and read are two separate transfers** —
+      `SpiCmdRead()` in `test_spi.c` now builds a single `1 + rx_len` buffer
+      (opcode at byte 0, dummy bytes after) and issues one
+      `XSpiPs_PolledTransfer()` with `SendBufPtr == RecvBufPtr`, taking the
+      reply from byte 1 onward.  This keeps CS asserted for the whole
+      command+read frame instead of the driver de-asserting it between two
+      transfers.  (Also dropped the unused `zero` local.)
 - [x] **DDR test 4 MB window / no cache flush, README claimed 12 GB** —
       added `Xil_DCacheFlushRange`/`InvalidateRange` around the write/verify
       sweeps in `test_ddr.c`; README corrected to state the 4 MiB window.
+- [x] **DDR test still covers only one 4 MiB window in a single region** —
+      `test_ddr.c` now sweeps a 4 MiB window at the base of each of the three
+      DDR controller regions (`DDR_CH_1` 0x50000000000, `DDR_CH_2`
+      0x60100000000, `DDR_LOW_1` 0x800000000, base addresses from
+      `xparameters.h`).  All three are normal cacheable memory in the MMU
+      translation table, so they are directly addressable; `RunRegionPasses()`
+      runs every pattern plus the pseudo-random pass over each region's
+      window and reports a per-region PASS/FAIL.
 - [x] **Power test: LTM4681 0x4F off-by-design still range-checked** —
       added `off_by_design` flag; 0x4F is exempt from the VOUT/VOUT_MODE
       windows in `test_power.c`.

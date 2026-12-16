@@ -1,0 +1,94 @@
+dDie temp: 73.2 C (max 74.0 C)
+
+--- PMBus dump: LTM4681 registers (read-only) ---
+  LTM4681 0x41 (VCCINT):
+      0x20  VOUT_MODE = 0x0014
+      0x78  STATUS_BYTE = 0x0000
+      0x79  STATUS_WORD = 0x0000
+      0x7A  STATUS_VOUT = 0x0000
+      0x7B  STATUS_IOUT = 0x0000
+      0x7C  STATUS_INPUT = 0x0000
+      0x7D  STATUS_TEMPERATURE = 0x0000
+      0x7E  STATUS_CML = 0x0000
+      0x88  READ_VIN = 0xD30B
+      0x89  READ_IIN = 0xA287
+      0x8C  READ_IOUT = 0xBBD8
+      0x8B  READ_VOUT = 0x0CC8
+      0x8D  READ_TEMPERATURE_1 = 0xE2DA
+  LTM4681 0x4f (off by design):
+      0x20  VOUT_MODE = 0x0014
+      0x78  STATUS_BYTE = 0x0040
+      0x79  STATUS_WORD = 0x0840
+      0x7A  STATUS_VOUT = 0x0000
+      0x7B  STATUS_IOUT = 0x0000
+      0x7C  STATUS_INPUT = 0x0000
+      0x7D  STATUS_TEMPERATURE = 0x0000
+      0x7E  STATUS_CML = 0x0000
+      0x88  READ_VIN = 0xD30A
+      0x89  READ_IIN = 0x801C
+      0x8C  READ_IOUT = 0x8144
+      0x8B  READ_VOUT = 0x0CC9
+      0x8D  READ_TEMPERATURE_1 = 0xE2CF
+  LTM4673 0x5c:
+      0x20  VOUT_MODE = 0x0013
+      0x78  STATUS_BYTE = 0x0002
+      0x79  STATUS_WORD = 0x0002
+      0x7A  STATUS_VOUT = 0x0000
+      0x7B  STATUS_IOUT = 0x0000
+      0x7C  STATUS_INPUT = 0x0000
+      0x7D  STATUS_TEMPERATURE = 0x0000
+      0x7E  STATUS_CML = 0x0002
+      0x88  READ_VIN = 0xD30B
+      0x89  READ_IIN = 0xABDB
+      0x8C  READ_IOUT = 0xCA60
+      0x8B  READ_VOUT = 0x199B
+      0x8D  READ_TEMPERATURE_1 = 0xE33B
+
+==== PMBus dump : PASS (0.127 s) ====
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 
+Die temp: 72.9 C (max 74.0 C)
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 

@@ -1,0 +1,62 @@
+9Die temp: 73.1 C (max 74.0 C)
+--- GT PRBS test (fabric): GTY106 (QSFP3) ---
+[reset] FPGA logic reset asserted (axi_gpio_1@0xa4100000 bit0)
+[reset] FPGA logic reset released (axi_gpio_1@0xa4100000 bit0)
+  GTY106 (QSFP3): running fabric PRBS-31 in external loopback
+      lane0: lock=0 bit=0x0000000000000000 err=0x0000000000000000 (+0)
+      lane1: lock=0 bit=0x0000000000000000 err=0x0000000000000000 (+0)
+      lane2: lock=0 bit=0x0000000000000000 err=0x0000000000000000 (+0)
+      lane3: lock=0 bit=0x0000000000000000 err=0x0000000000000000 (+0)
+  GTY106 (QSFP3): lane0 FAIL (checker not locked; external loopback/refclk?)
+  GTY106 (QSFP3): lane1 FAIL (checker not locked; external loopback/refclk?)
+  GTY106 (QSFP3): lane2 FAIL (checker not locked; external loopback/refclk?)
+  GTY106 (QSFP3): lane3 FAIL (checker not locked; external loopback/refclk?)
+
+==== GT : FAIL (1.215 s) ====
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 
+Die temp: 73.1 C (max 74.0 C)
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 

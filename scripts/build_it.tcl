@@ -83,6 +83,23 @@ create_project \
 set_property target_language Verilog [current_project]
 
 ###############################################################################
+# Add RTL Sources (BEFORE the block design so that BD module references such
+# as gt_prbs_quad resolve via create_bd_cell -type module -reference).
+###############################################################################
+
+puts "Adding RTL Sources..."
+
+add_files -norecurse \
+    [glob $HDL_DIR/ANZVP1202SOM_top.sv]
+
+# Fabric PRBS-31 self-test RTL (module references inside the GTYP quads).
+add_files -norecurse \
+    [glob $HDL_DIR/gt_prbs31.sv] \
+    [glob $HDL_DIR/gt_prbs_quad.sv]
+
+update_compile_order -fileset sources_1
+
+###############################################################################
 # Generate Block Design
 ###############################################################################
 
@@ -102,15 +119,6 @@ set bd_file [get_files bd_system.bd]
 generate_target all $bd_file
 
 ###############################################################################
-# Add RTL Sources
-###############################################################################
-
-puts "Adding RTL Sources..."
-	
-add_files -norecurse \
-    [glob $HDL_DIR/ANZVP1202SOM_top.sv]
-
-###############################################################################
 # Add Constraints
 ###############################################################################
 
@@ -125,6 +133,16 @@ if {[llength $xdc_files] > 0} {
 
     add_files -fileset constrs_1 $xdc_files
 
+}
+
+# CDC clock-groups constraint for the GT recovered clocks.  These clocks are
+# generated during implementation (not visible at synthesis), so this file is
+# marked used_in_synthesis=false and applied only during implementation.
+set cdc_xdc [glob -nocomplain "$CONSTRAINT_DIR/gt_prbs_cdc.xdc"]
+if {[llength $cdc_xdc] > 0} {
+    add_files -fileset constrs_1 $cdc_xdc
+    set_property used_in_synthesis false [get_files $cdc_xdc]
+    set_property used_in_implementation true [get_files $cdc_xdc]
 }
 
 ###############################################################################

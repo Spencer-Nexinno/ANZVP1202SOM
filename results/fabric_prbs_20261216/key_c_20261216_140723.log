@@ -1,0 +1,77 @@
+cDie temp: 70.6 C (max 71.9 C)
+
+--- Si5344 test ---
+  462 registers written (CBPro design VP1202)
+  part number: 0x4453
+  0x000C status: 0xC0 (SYSINCAL=0 LOSXAXB=0 XAXB_ERR=0)
+  0x000E status: 0x2F - free-run on 48 MHz XTAL (no inputs enabled, LOL/HOLD expected)
+  0x0002 PN_BASE lo                 0x44
+  0x0003 PN_BASE hi                 0x53
+  0x0004 GRADE                      0x01
+  0x0005 DEVICE_REV                 0x03
+  0x000B I2C_ADDR                   0x68
+  0x000C SYSINCAL/LOSXAXB/XAXB_ERR  0xC0
+  0x000D LOS[3:0] OOF[7:4]          0x40
+  0x000E LOL/HOLD                   0x2F
+  0x000F CAL_PLL                    0xDF
+  0x0011 sticky 0x0C                0xDF
+  0x0012 sticky 0x0D                0xFF
+  0x0013 sticky 0x0E                0x2F
+  0x00E2 ACTIVE_NVM_BANK            0x03
+  0x00FE DEVICE_READY               0x0F
+  0x0102 OUTALL_DISABLE_LOW         0x01
+  0x0112 OUT0 cfg                   0x06
+  0x0117 OUT1 cfg                   0x06
+  0x0126 OUT2 cfg                   0x06
+  0x012B OUT3 cfg                   0x06
+  DESIGN_ID (0x026B): 56 50 31 32 30 32 00 00
+  OPN_ID (0x0278): 00 00 00 00 00
+
+==== Si5344 : PASS (0.658 s) ====
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 
+Die temp: 70.7 C (max 71.9 C)
+
+
+=====================================================
+          ANZVP1202SOM Board Test Menu
+=====================================================
+ 1) IIC       Requirements.md read-only device map
+ 2) QSPI      scratch test at last 1 MB (confirm)
+ 3) DDR       LPDDR4 memory test
+ 4) Ethernet  GEM0 link/DHCP check or interactive
+ 5) USB       ULPI ID + host VBUS / device attach
+ 6) eMMC      SD1 scratch test at last 1 MB (confirm)
+ 7) SPI       PS SPI0 CS0..CS2 JEDEC/status, optional erase
+ 8) PL_UART   AXI UARTLite prompt/echo
+ 9) GTY106   PRBS test/control (QSFP3)
+ a) GTY200   PRBS test/control (QSFP1)
+ b) GTM206   PRBS test/control (QSFP2)
+ c) Si5344   load/status
+ p) Power    PMBus telemetry (read-only)
+ d) PMBus dump LTM4681 U19 config registers (read-only)
+ t) Temp     SYSMON die temperature
+ r) Run all  non-destructive tests
+=====================================================
+Select: 
