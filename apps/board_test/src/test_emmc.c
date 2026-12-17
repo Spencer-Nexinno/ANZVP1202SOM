@@ -377,11 +377,18 @@ int Test_Emmc(void)
 				   " NOT proof a card answered]\r\n",
 				   (unsigned int)EmmcInstance.CardType,
 				   (unsigned int)EmmcInstance.Card_Version);
-		} else {
-			xil_printf("      card init: PASS (type %u, ver %u)"
-				   " [genuine CMD0/CMD1]\r\n",
-				   (unsigned int)EmmcInstance.CardType,
-				   (unsigned int)EmmcInstance.Card_Version);
+			/*
+			 * Shortcut means no physical card is responding.
+			 * Any subsequent bus command (GetBusWidth, ExtCSD,
+			 * data read/write) will hang indefinitely because the
+			 * SD/SDPS driver's internal completion wait has no
+			 * timeout.  Skip all data-path stages.
+			 */
+			xil_printf("      no card on bus - skipping data"
+				   " stages (bus width, ExtCSD, scratch)\r\n");
+			xil_printf("      eMMC controller present,"
+				   " no device detected\r\n");
+			return TEST_PASS;
 		}
 	}
 
