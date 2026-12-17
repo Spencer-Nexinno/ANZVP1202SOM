@@ -53,9 +53,11 @@ int Test_PlUart(void);
 
 /* 9) GTY106 - PRBS test/control (QSFP3) */
 int Test_GtQspl3(void);
+int Test_GtQspl3_NearEndLpbk(void);
 
 /* a) GTY200 - PRBS test/control (QSFP1) */
 int Test_GtQspl1(void);
+int Test_GtQspl1_NearEndLpbk(void);
 
 /* b) GTM206 - PRBS test/control (QSFP2) */
 int Test_GtQspl2(void);
