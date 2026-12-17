@@ -57,6 +57,11 @@
 #include "thermal_guard.h"
 #include "tests.h"
 
+/* Si5344 clock generator — must be programmed before GT tests so the LCPLL
+ * has a valid 156.25 MHz reference clock.  Silently succeeds if already
+ * programmed; idempotent re-writes from the register image are benign. */
+extern int ProgramSi5344(void);
+
 /*
  * Hardware base addresses.  Kept as macros so the module stays independent of
  * the BSP xparameters.h instance table.
@@ -240,6 +245,20 @@ static int Gt_PrbsRun(const GtQuad *quad, Prbs_LoopbackMode lb_mode)
 		xil_printf("  %s: AXI-Lite window not answering (fabric down?)\r\n",
 			   quad->name);
 		return TEST_FAIL;
+	}
+
+	/*
+	 * Ensure Si5344 clock generator is programmed so the GT LCPLL has a
+	 * valid 156.25 MHz reference.  Without this the PLL cannot lock and
+	 * the usrclk runs at an incorrect sub-multiple frequency.  The call
+	 * is idempotent: if already programmed, the rewrite is harmless.
+	 */
+	{
+		int ret = ProgramSi5344();
+		if (ret != 0) {
+			xil_printf("  %s: WARNING: Si5344 programming returned %d"
+				   " (continuing)\r\n", quad->name, ret);
+		}
 	}
 
 	/*
