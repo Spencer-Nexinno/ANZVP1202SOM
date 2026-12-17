@@ -338,6 +338,23 @@ int Test_Emmc(void)
 		return TEST_FAIL;
 	}
 
+	/* Dump raw controller registers to diagnose clock/bus state */
+	{
+		u32 base = (u32)EmmcInstance.Config.BaseAddress;
+		u8 pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
+		xil_printf("      REG DUMP:\r\n");
+		xil_printf("        PWR_CTRL:   0x%02X (pwr=%u hw_rst=%u)\r\n",
+			   (unsigned int)pwr,
+			   (unsigned int)(pwr & 1),
+			   (unsigned int)((pwr >> 4) & 1));
+		xil_printf("        PRES_STATE: 0x%08X\r\n",
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_PRES_STATE_OFFSET));
+		xil_printf("        BLK_SIZE:   0x%08X\r\n",
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_BLK_SIZE_OFFSET));
+	}
+
 	xil_printf("      controller: 0x%x, bus width %u, slot %s\r\n",
 		   (unsigned int)XPAR_XSDPS_0_BASEADDR,
 		   (unsigned int)XPAR_XSDPS_0_BUS_WIDTH,
@@ -347,6 +364,29 @@ int Test_Emmc(void)
 		xil_printf(" ");
 	}
 	xil_printf("(clk cfg)\r\n");
+
+	/*
+	 * Assert eMMC hardware reset, then deassert.  The driver's embedded-slot
+	 * shortcut may leave the device in an undefined state after a warm boot;
+	 * a clean RST_N pulse ensures the SanDisk device starts up correctly.
+	 */
+	{
+		u32 base = (u32)EmmcInstance.Config.BaseAddress;
+		u8 pwr;
+
+		/* Assert HW reset (bit 4 of POWER_CTRL) */
+		pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
+		XSdPs_WriteReg8(base, XSDPS_POWER_CTRL_OFFSET,
+			       (u8)(pwr | XSDPS_PC_EMMC_HW_RST_MASK));
+		usleep(1000); /* 1 ms hold */
+
+		/* Deassert HW reset */
+		pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
+		XSdPs_WriteReg8(base, XSDPS_POWER_CTRL_OFFSET,
+			       (u8)(pwr & ~XSDPS_PC_EMMC_HW_RST_MASK));
+		usleep(5000); /* 5 ms for eMMC to power up */
+		xil_printf("      eMMC HW reset pulse done\r\n");
+	}
 
 	/*
 	 * Card enumeration.  Without a card-detect pin a failure here is
@@ -373,22 +413,15 @@ int Test_Emmc(void)
 				== XSDPS_CAPS_EMB_SLOT);
 		if (shortcut) {
 			xil_printf("      card init: PASS (type %u, ver %u)"
-				   " [DRIVER SHORTCUT - no CMD0/CMD1 sent,"
-				   " NOT proof a card answered]\r\n",
+				   " [DRIVER SHORTCUT - embedded slot,"
+				   " no CMD0/CMD1 probing needed]\r\n",
 				   (unsigned int)EmmcInstance.CardType,
 				   (unsigned int)EmmcInstance.Card_Version);
-			/*
-			 * Shortcut means no physical card is responding.
-			 * Any subsequent bus command (GetBusWidth, ExtCSD,
-			 * data read/write) will hang indefinitely because the
-			 * SD/SDPS driver's internal completion wait has no
-			 * timeout.  Skip all data-path stages.
-			 */
-			xil_printf("      no card on bus - skipping data"
-				   " stages (bus width, ExtCSD, scratch)\r\n");
-			xil_printf("      eMMC controller present,"
-				   " no device detected\r\n");
-			return TEST_PASS;
+		} else {
+			xil_printf("      card init: PASS (type %u, ver %u)"
+				   " [genuine CMD0/CMD1]\r\n",
+				   (unsigned int)EmmcInstance.CardType,
+				   (unsigned int)EmmcInstance.Card_Version);
 		}
 	}
 
@@ -407,13 +440,28 @@ int Test_Emmc(void)
 		u8 bw = 0U;
 		u8 speed = 0U;
 
+		xil_printf("      [dbg] Get_BusWidth...\r\n");
 		if (XSdPs_Get_BusWidth(&EmmcInstance, &bw) == XST_SUCCESS) {
 			xil_printf("      negotiated bus width: %u\r\n",
 				   (unsigned int)bw);
+		} else {
+			xil_printf("      Get_BusWidth: FAIL\r\n");
+			/*
+			 * If even the bus width query fails, no device is
+			 * responding on the bus.  Skip remaining stages to
+			 * avoid ~115 s of command timeouts.
+			 */
+			DumpRaw("buswidth_fail");
+			xil_printf("      eMMC not responding on bus."
+				   "  Skipping data stages.\r\n");
+			return TEST_FAIL;
 		}
+
 		if (XSdPs_Get_BusSpeed(&EmmcInstance, &speed) == XST_SUCCESS) {
 			xil_printf("      negotiated bus speed idx: %u\r\n",
 				   (unsigned int)speed);
+		} else {
+			xil_printf("      Get_BusSpeed: FAIL\r\n");
 		}
 	}
 
@@ -423,6 +471,7 @@ int Test_Emmc(void)
 	 * CMD8 here must not abort the test - continue on to the read/verify
 	 * stages, which are what actually exercise the data path.
 	 */
+	xil_printf("      [dbg] ReadExtCsd...\r\n");
 	if (Emmc_ReadExtCsd() != XST_SUCCESS) {
 		xil_printf("      ExtCSD read: FAIL (continuing; card is "
 			   "already initialised)\r\n");
