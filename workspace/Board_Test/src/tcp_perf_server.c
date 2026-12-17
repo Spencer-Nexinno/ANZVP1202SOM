@@ -239,6 +239,23 @@ static err_t tcp_server_accept(void *arg, struct tcp_pcb *newpcb, err_t err)
 	return ERR_OK;
 }
 
+/*
+ * Close the active bandwidth-test session. Called by the thermal guard before
+ * it sheds the fabric load; the listener stays up, so a new session is
+ * accepted automatically once the die has cooled down.
+ */
+void tcp_perf_pause_session(void)
+{
+	if (c_pcb != NULL) {
+		u64_t now = get_time_ms();
+
+		tcp_server_close(c_pcb);
+		c_pcb = NULL;
+		tcp_conn_report(now - server.start_time, TCP_DONE_SERVER);
+		xil_printf("TCP session closed by thermal guard\r\n");
+	}
+}
+
 void start_application(void)
 {
 	err_t err;

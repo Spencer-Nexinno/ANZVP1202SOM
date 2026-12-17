@@ -30,15 +30,21 @@
 // is valid from the very first cycle, so the emitted serial stream is a clean
 // PRBS31 sequence with zero startup corruption.
 //
-// Checker: self-synchronising.  It seeds its (DATA_WIDTH+31)-bit window from
-// two consecutive received words (80 + 31 bits), then compares each received
-// word against the 80 NEWEST bits of the stepped window.  The error count is a
-// popcount of the per-bit compare added into a 64-bit accumulator.
+// Checker: self-synchronising from the FIRST received word after rx_en.  An
+// 80-bit word is already wide enough to contain the 31-bit PRBS state (its
+// top 31 bits), so the checker loads sr[79:0] from that first word and
+// generates sr[110:80] forward from the recurrence.  Every following word is
+// compared against the 80-bit continuation rx_sr_next[79:0].  It must NOT wait
+// for the second word to seed, otherwise it locks to the wrong pattern and
+// reports errors even on a healthy link.
 //
 // Error injection: a one-cycle inject pulse XORs bit 0 of the transmitted word
 // (pure output XOR - no combinational loop).
 //
-// The generator runs on txclk (TXUSRCLK); the checker on rxclk (RXUSRCLK).
+// Reset is asynchronous because txclk/rxclk are recovered clocks that STOP
+// while the GT PLL/reset is asserted.  A clocked init flag loads the PRBS
+// window on the first clock edge after reset release, so the logic still
+// initialises correctly even though no clock was present during reset.
 //
 // (c) 2026 - reconstructed to match the ANZVP1202SOM golden GT self-test.
 //------------------------------------------------------------------------------
@@ -95,6 +101,7 @@ module gt_prbs31 #(
     //======================================================================
     reg [SHIFT_LEN-1:0] tx_sr;
     reg [DATA_WIDTH-1:0] tx_data_r;
+    reg                  tx_init_done;
 
     integer ti;
     reg [SHIFT_LEN-1:0] tx_sr_next;
@@ -108,10 +115,15 @@ module gt_prbs31 #(
             tx_sr_next[ti] = tx_sr_next[ti - 31] ^ tx_sr_next[ti - 28];
     end
 
-    always @(posedge txclk) begin
+    // Asynchronous reset (clock may be stopped) + synchronous first-cycle init.
+    always @(posedge txclk or posedge rst) begin
         if (rst) begin
-            tx_sr     <= PRBS31_WINDOW;
-            tx_data_r <= {DATA_WIDTH{1'b0}};
+            tx_init_done <= 1'b0;
+            tx_data_r    <= {DATA_WIDTH{1'b0}};
+        end else if (!tx_init_done) begin
+            tx_init_done <= 1'b1;
+            tx_sr        <= PRBS31_WINDOW;
+            tx_data_r    <= {DATA_WIDTH{1'b0}};
         end else if (tx_en) begin
             tx_sr     <= tx_sr_next;
             tx_data_r <= tx_sr[DATA_WIDTH-1:0];
@@ -121,32 +133,21 @@ module gt_prbs31 #(
     assign tx_data = tx_data_r ^ {{(DATA_WIDTH-1){1'b0}}, inject};
 
     //======================================================================
-    // RX CHECKER (rxclk domain, self-synchronising)
+    // RX CHECKER (rxclk domain, self-synchronising from the first word)
     //
-    // In external loopback rx_data = tx_data, so rx_data[i] = b[80k + i]
-    // (bit 0 = oldest) for received word k.  The checker rebuilds the same
-    // 111-bit window and, once synchronised, compares each received word
-    // against the 80 NEWEST bits of the stepped window (b[111..190], i.e.
-    // rx_sr_next[31:110]).
-    //
-    // Self-synchronisation (two-word seed): a valid 111-bit window needs 111
-    // consecutive received bits, but a word carries only 80.  The checker
-    // latches word0, then on word1 seeds
-    //     sr[79:0]   = word0        = b[0..79]
-    //     sr[110:80] = word1[30:0]  = b[80..110]
-    // and marks itself synchronised.  From word2 onward the compare word is
-    //     cmp[48:0]  = prev[79:31]  = b[111..159]   (49 bits)
-    //     cmp[79:49] = cur[30:0]    = b[160..190]   (31 bits)
-    // i.e. cmp[i] = b[111+i], compared against pred[i] = rx_sr_next[31+i].
+    // First word after rx_en: load sr[79:0] = rx_data and generate
+    // sr[110:80] forward with the recurrence.  This uses the 31-bit state
+    // contained in the top of that single word.
+    // Subsequent words: compare rx_data against the 80-bit continuation
+    // rx_sr_next[79:0], accumulate popcount errors and advance rx_sr.
     //======================================================================
     reg [SHIFT_LEN-1:0] rx_sr;
-    reg                  rx_synced;
+    reg                 rx_init_done;
+    reg                 rx_synced;
     reg [BIT_CNT_WIDTH-1:0] bit_cnt_r;
     reg [ERR_CNT_WIDTH-1:0] err_cnt_r;
 
-    reg [DATA_WIDTH-1:0] rx_word_prev;   // previous received word (for seeding + compare)
-    reg                  rx_sr_seed_phase; // toggles: word0 (load prev) -> word1 (seed)
-
+    // Next 111-bit window after one more DATA_WIDTH bits.
     reg [SHIFT_LEN-1:0] rx_sr_next;
     integer ri;
 
@@ -157,61 +158,89 @@ module gt_prbs31 #(
             rx_sr_next[ri] = rx_sr_next[ri - 31] ^ rx_sr_next[ri - 28];
     end
 
-    // Compare word: 49 bits from the previous word (low half), 31 from the
-    // current word (high half).  cmp[0] = b[111] (oldest), cmp[79] = b[190].
-    reg [DATA_WIDTH-1:0] rx_cmp_word;
-    always @* begin
-        rx_cmp_word[48:0]  = rx_word_prev[79:31];
-        rx_cmp_word[79:49] = rx_data[30:0];
-    end
-
-    // Per-bit compare against the predicted word.  pred[0] = rx_sr_next[31] is
-    // the oldest new bit (b[111]); pred[79] = rx_sr_next[110] is newest (b[190]).
-    // $countones synthesises to a balanced reduction tree (~7 logic levels) and
-    // feeds the 64-bit accumulator directly (no extra latency stage).
-    reg [DATA_WIDTH-1:0] rx_err_vec;
-    reg [6:0] rx_errs_comb;
+    // One-word seed window: w[DATA_WIDTH-1:0] = rx_data, w[110:80]
+    // generated forward from the recurrence.
+    reg [SHIFT_LEN-1:0] rx_seed_window;
+    integer si;
 
     always @* begin
-        for (ri = 0; ri < DATA_WIDTH; ri = ri + 1)
-            rx_err_vec[ri] = (rx_cmp_word[ri] != rx_sr_next[31 + ri]);
-        rx_errs_comb = $countones(rx_err_vec);
+        rx_seed_window = {SHIFT_LEN{1'b0}};
+        rx_seed_window[DATA_WIDTH-1:0] = rx_data;
+        for (si = DATA_WIDTH; si < SHIFT_LEN; si = si + 1)
+            rx_seed_window[si] = rx_seed_window[si - 31] ^
+                                 rx_seed_window[si - 28];
     end
 
-    always @(posedge rxclk) begin
+    //----------------------------------------------------------------------
+    // Error counting pipeline (3 stages) so the rxusrclk path meets 322 MHz:
+    //   stage 1: capture rx_data ^ expected (single XOR into a register)
+    //   stage 2: popcount(rx_err_vec_r) into a 7-bit register
+    //   stage 3: add the 7-bit count into the 64-bit error counter
+    // Previously the XOR + 80-bit popcount + 64-bit carry chain were all in
+    // one cycle (~18 logic levels, failing setup by ~0.4 ns).  Error counts
+    // are therefore reported two cycles after the bad word; the measurement
+    // window is milliseconds so this does not affect the test.
+    //----------------------------------------------------------------------
+    reg [DATA_WIDTH-1:0] rx_err_vec_r;
+    reg [6:0]            rx_errs_r;
+    reg                  rx_err_v1, rx_err_v2;
+
+    always @(posedge rxclk or posedge rst) begin
         if (rst) begin
-            rx_sr            <= PRBS31_WINDOW;
-            rx_word_prev     <= {DATA_WIDTH{1'b0}};
-            rx_synced        <= 1'b0;
-            rx_sr_seed_phase <= 1'b0;
-            bit_cnt_r        <= {BIT_CNT_WIDTH{1'b0}};
-            err_cnt_r        <= {ERR_CNT_WIDTH{1'b0}};
+            rx_init_done <= 1'b0;
+            rx_synced    <= 1'b0;
+            bit_cnt_r    <= {BIT_CNT_WIDTH{1'b0}};
+            err_cnt_r    <= {ERR_CNT_WIDTH{1'b0}};
+            rx_err_vec_r <= {DATA_WIDTH{1'b0}};
+            rx_errs_r    <= 7'd0;
+            rx_err_v1    <= 1'b0;
+            rx_err_v2    <= 1'b0;
+        end else if (!rx_init_done) begin
+            rx_init_done <= 1'b1;
+            rx_sr        <= PRBS31_WINDOW;
+            rx_synced    <= 1'b0;
+            bit_cnt_r    <= {BIT_CNT_WIDTH{1'b0}};
+            err_cnt_r    <= {ERR_CNT_WIDTH{1'b0}};
+            rx_err_vec_r <= {DATA_WIDTH{1'b0}};
+            rx_errs_r    <= 7'd0;
+            rx_err_v1    <= 1'b0;
+            rx_err_v2    <= 1'b0;
+        end else if (clr_cnt) begin
+            bit_cnt_r <= {BIT_CNT_WIDTH{1'b0}};
+            err_cnt_r <= {ERR_CNT_WIDTH{1'b0}};
+            rx_synced <= 1'b0;
+            rx_err_vec_r <= {DATA_WIDTH{1'b0}};
+            rx_errs_r    <= 7'd0;
+            rx_err_v1    <= 1'b0;
+            rx_err_v2    <= 1'b0;
         end else begin
-            if (clr_cnt) begin
-                bit_cnt_r        <= {BIT_CNT_WIDTH{1'b0}};
-                err_cnt_r        <= {ERR_CNT_WIDTH{1'b0}};
-                rx_synced        <= 1'b0;
-                rx_sr_seed_phase <= 1'b0;
+            // Stage 3: add the popcount of the previous checked word.
+            rx_err_v2 <= rx_err_v1;
+            if (rx_err_v2) begin
+                err_cnt_r <= err_cnt_r +
+                             {{(ERR_CNT_WIDTH-7){1'b0}}, rx_errs_r};
             end
 
+            // Stage 2: popcount of the captured per-bit error vector.
+            if (rx_err_v1) begin
+                rx_errs_r <= $countones(rx_err_vec_r);
+            end else begin
+                rx_errs_r <= 7'd0;
+            end
+
+            // Stage 1: capture each word's difference after the seed word.
+            rx_err_v1 <= 1'b0;
             if (rx_en) begin
                 if (!rx_synced) begin
-                    // Two-word seed.  rx_sr_seed_phase toggles so that word0 is
-                    // first latched into rx_word_prev, then word1 completes the
-                    // 111-bit window and asserts rx_synced.
-                    if (rx_sr_seed_phase) begin
-                        rx_sr[79:0]   <= rx_word_prev;
-                        rx_sr[110:80] <= rx_data[30:0];
-                        rx_synced     <= 1'b1;
-                    end
-                    rx_word_prev     <= rx_data;
-                    rx_sr_seed_phase <= ~rx_sr_seed_phase;
+                    // Seed from the FIRST word received after enable.
+                    rx_sr     <= rx_seed_window;
+                    rx_synced <= 1'b1;
                 end else begin
-                    // Advance the window and accumulate this word's error count.
                     rx_sr        <= rx_sr_next;
-                    rx_word_prev <= rx_data;
-                    err_cnt_r    <= err_cnt_r + {{(ERR_CNT_WIDTH-7){1'b0}}, rx_errs_comb};
                     bit_cnt_r    <= bit_cnt_r + DATA_WIDTH;
+                    rx_err_vec_r <= rx_data ^
+                                    rx_sr_next[DATA_WIDTH-1:0];
+                    rx_err_v1    <= 1'b1;
                 end
             end
         end

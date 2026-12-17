@@ -283,6 +283,7 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/GT_REFCLK0]
   # ARM-switchable transceiver reset (axi_gpio_1 -> proc_sys_reset_1). Idle
   # state is de-asserted so power-on behaviour is unchanged.
+  # Drive per-lane resets, quad master/datapath resets and PLL resets.
   connect_bd_net -net per_reset_1  [get_bd_pins per_reset] \
   [get_bd_pins gt_quad_base_0/ch0_gtrxreset] \
   [get_bd_pins gt_quad_base_0/ch0_gttxreset] \
@@ -291,7 +292,42 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/ch2_gtrxreset] \
   [get_bd_pins gt_quad_base_0/ch2_gttxreset] \
   [get_bd_pins gt_quad_base_0/ch3_gtrxreset] \
-  [get_bd_pins gt_quad_base_0/ch3_gttxreset]
+  [get_bd_pins gt_quad_base_0/ch3_gttxreset] \
+  [get_bd_pins gt_quad_base_0/ch0_txmstreset] \
+  [get_bd_pins gt_quad_base_0/ch1_txmstreset] \
+  [get_bd_pins gt_quad_base_0/ch2_txmstreset] \
+  [get_bd_pins gt_quad_base_0/ch3_txmstreset] \
+  [get_bd_pins gt_quad_base_0/ch0_rxmstreset] \
+  [get_bd_pins gt_quad_base_0/ch1_rxmstreset] \
+  [get_bd_pins gt_quad_base_0/ch2_rxmstreset] \
+  [get_bd_pins gt_quad_base_0/ch3_rxmstreset] \
+  [get_bd_pins gt_quad_base_0/ch0_txmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch1_txmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch2_txmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch3_txmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch0_rxmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch1_rxmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch2_rxmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch3_rxmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/hsclk0_lcpllreset] \
+  [get_bd_pins gt_quad_base_0/hsclk0_rpllreset] \
+  [get_bd_pins gt_quad_base_0/hsclk1_lcpllreset] \
+  [get_bd_pins gt_quad_base_0/hsclk1_rpllreset]
+
+  # PMA user-ready is active high and must be asserted after reset.  Invert
+  # the active-high reset so the datapath is held during reset, then enabled.
+  set gt_userrdy_not [ create_bd_cell -type ip -vlnv xilinx.com:ip:util_vector_logic:2.0 gt_userrdy_not ]
+  set_property -dict [list CONFIG.C_OPERATION {not} CONFIG.C_SIZE {1} ] $gt_userrdy_not
+  connect_bd_net [get_bd_pins per_reset] [get_bd_pins gt_userrdy_not/Op1]
+  connect_bd_net [get_bd_pins gt_userrdy_not/Res] \
+  [get_bd_pins gt_quad_base_0/ch0_txuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch1_txuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch2_txuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch3_txuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch0_rxuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch1_rxuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch2_rxuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch3_rxuserrdy]
 
   # PRBS self-test controls: one shared setting fans out to the four lanes.
   connect_bd_net [get_bd_pins prbs_txsel] \
@@ -339,6 +375,49 @@ proc create_hier_cell_Serdes2 { parentCell nameHier } {
   connect_bd_net [get_bd_pins gt_prbs_quad_0/rxusrclk] [get_bd_pins gt_quad_base_0/ch0_rxusrclk]
   connect_bd_net [get_bd_pins gt_prbs_quad_0/gt_rst] [get_bd_pins per_reset]
   connect_bd_net [get_bd_pins gt_prbs_quad_0/s_axi_aclk] [get_bd_pins s_axi_lite_clk]
+  # GT link status -> fabric PRBS AXI-Lite status registers.
+  connect_bd_net [get_bd_pins gt_quad_base_0/gtpowergood] \
+  [get_bd_pins gt_prbs_quad_0/gt_powergood]
+  connect_bd_net [get_bd_pins gt_quad_base_0/hsclk0_lcplllock] \
+  [get_bd_pins gt_prbs_quad_0/gt_lcpll0_lock]
+  connect_bd_net [get_bd_pins gt_quad_base_0/hsclk1_lcplllock] \
+  [get_bd_pins gt_prbs_quad_0/gt_lcpll1_lock]
+  connect_bd_net [get_bd_pins gt_quad_base_0/hsclk0_rplllock] \
+  [get_bd_pins gt_prbs_quad_0/gt_rpll0_lock]
+  connect_bd_net [get_bd_pins gt_quad_base_0/hsclk1_rplllock] \
+  [get_bd_pins gt_prbs_quad_0/gt_rpll1_lock]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch0_txresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txresetdone_0]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch1_txresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txresetdone_1]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch2_txresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txresetdone_2]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch3_txresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txresetdone_3]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch0_rxresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxresetdone_0]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch1_rxresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxresetdone_1]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch2_rxresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxresetdone_2]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch3_rxresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxresetdone_3]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch0_txmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txmstresetdone_0]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch1_txmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txmstresetdone_1]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch2_txmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txmstresetdone_2]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch3_txmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txmstresetdone_3]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch0_rxmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxmstresetdone_0]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch1_rxmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxmstresetdone_1]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch2_rxmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxmstresetdone_2]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch3_rxmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxmstresetdone_3]
   connect_bd_net [get_bd_pins xlconstant_txctrl/dout] \
   [get_bd_pins gt_quad_base_0/ch0_txctrl0] [get_bd_pins gt_quad_base_0/ch1_txctrl0] \
   [get_bd_pins gt_quad_base_0/ch2_txctrl0] [get_bd_pins gt_quad_base_0/ch3_txctrl0] \
@@ -527,6 +606,7 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/GT_REFCLK0]
   # ARM-switchable transceiver reset (axi_gpio_1 -> proc_sys_reset_1). Idle
   # state is de-asserted so power-on behaviour is unchanged.
+  # Drive per-lane resets, quad master/datapath resets and PLL resets.
   connect_bd_net -net per_reset_1  [get_bd_pins per_reset] \
   [get_bd_pins gt_quad_base_0/ch0_gtrxreset] \
   [get_bd_pins gt_quad_base_0/ch0_gttxreset] \
@@ -535,7 +615,42 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   [get_bd_pins gt_quad_base_0/ch2_gtrxreset] \
   [get_bd_pins gt_quad_base_0/ch2_gttxreset] \
   [get_bd_pins gt_quad_base_0/ch3_gtrxreset] \
-  [get_bd_pins gt_quad_base_0/ch3_gttxreset]
+  [get_bd_pins gt_quad_base_0/ch3_gttxreset] \
+  [get_bd_pins gt_quad_base_0/ch0_txmstreset] \
+  [get_bd_pins gt_quad_base_0/ch1_txmstreset] \
+  [get_bd_pins gt_quad_base_0/ch2_txmstreset] \
+  [get_bd_pins gt_quad_base_0/ch3_txmstreset] \
+  [get_bd_pins gt_quad_base_0/ch0_rxmstreset] \
+  [get_bd_pins gt_quad_base_0/ch1_rxmstreset] \
+  [get_bd_pins gt_quad_base_0/ch2_rxmstreset] \
+  [get_bd_pins gt_quad_base_0/ch3_rxmstreset] \
+  [get_bd_pins gt_quad_base_0/ch0_txmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch1_txmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch2_txmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch3_txmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch0_rxmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch1_rxmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch2_rxmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/ch3_rxmstdatapathreset] \
+  [get_bd_pins gt_quad_base_0/hsclk0_lcpllreset] \
+  [get_bd_pins gt_quad_base_0/hsclk0_rpllreset] \
+  [get_bd_pins gt_quad_base_0/hsclk1_lcpllreset] \
+  [get_bd_pins gt_quad_base_0/hsclk1_rpllreset]
+
+  # PMA user-ready is active high and must be asserted after reset.  Invert
+  # the active-high reset so the datapath is held during reset, then enabled.
+  set gt_userrdy_not [ create_bd_cell -type ip -vlnv xilinx.com:ip:util_vector_logic:2.0 gt_userrdy_not ]
+  set_property -dict [list CONFIG.C_OPERATION {not} CONFIG.C_SIZE {1} ] $gt_userrdy_not
+  connect_bd_net [get_bd_pins per_reset] [get_bd_pins gt_userrdy_not/Op1]
+  connect_bd_net [get_bd_pins gt_userrdy_not/Res] \
+  [get_bd_pins gt_quad_base_0/ch0_txuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch1_txuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch2_txuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch3_txuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch0_rxuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch1_rxuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch2_rxuserrdy] \
+  [get_bd_pins gt_quad_base_0/ch3_rxuserrdy]
 
   # PRBS self-test controls: one shared setting fans out to the four lanes.
   connect_bd_net [get_bd_pins prbs_txsel] \
@@ -587,6 +702,49 @@ proc create_hier_cell_Serdes1 { parentCell nameHier } {
   connect_bd_net [get_bd_pins gt_prbs_quad_0/rxusrclk] [get_bd_pins gt_quad_base_0/ch0_rxusrclk]
   connect_bd_net [get_bd_pins gt_prbs_quad_0/gt_rst] [get_bd_pins per_reset]
   connect_bd_net [get_bd_pins gt_prbs_quad_0/s_axi_aclk] [get_bd_pins s_axi_lite_clk]
+  # GT link status -> fabric PRBS AXI-Lite status registers.
+  connect_bd_net [get_bd_pins gt_quad_base_0/gtpowergood] \
+  [get_bd_pins gt_prbs_quad_0/gt_powergood]
+  connect_bd_net [get_bd_pins gt_quad_base_0/hsclk0_lcplllock] \
+  [get_bd_pins gt_prbs_quad_0/gt_lcpll0_lock]
+  connect_bd_net [get_bd_pins gt_quad_base_0/hsclk1_lcplllock] \
+  [get_bd_pins gt_prbs_quad_0/gt_lcpll1_lock]
+  connect_bd_net [get_bd_pins gt_quad_base_0/hsclk0_rplllock] \
+  [get_bd_pins gt_prbs_quad_0/gt_rpll0_lock]
+  connect_bd_net [get_bd_pins gt_quad_base_0/hsclk1_rplllock] \
+  [get_bd_pins gt_prbs_quad_0/gt_rpll1_lock]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch0_txresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txresetdone_0]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch1_txresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txresetdone_1]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch2_txresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txresetdone_2]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch3_txresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txresetdone_3]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch0_rxresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxresetdone_0]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch1_rxresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxresetdone_1]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch2_rxresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxresetdone_2]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch3_rxresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxresetdone_3]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch0_txmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txmstresetdone_0]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch1_txmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txmstresetdone_1]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch2_txmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txmstresetdone_2]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch3_txmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_txmstresetdone_3]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch0_rxmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxmstresetdone_0]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch1_rxmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxmstresetdone_1]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch2_rxmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxmstresetdone_2]
+  connect_bd_net [get_bd_pins gt_quad_base_0/ch3_rxmstresetdone] \
+  [get_bd_pins gt_prbs_quad_0/gt_rxmstresetdone_3]
   connect_bd_net [get_bd_pins xlconstant_txctrl/dout] \
   [get_bd_pins gt_quad_base_0/ch0_txctrl0] [get_bd_pins gt_quad_base_0/ch1_txctrl0] \
   [get_bd_pins gt_quad_base_0/ch2_txctrl0] [get_bd_pins gt_quad_base_0/ch3_txctrl0] \

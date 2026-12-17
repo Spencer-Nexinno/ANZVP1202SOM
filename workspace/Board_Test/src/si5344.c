@@ -6,6 +6,7 @@
 #include "xil_printf.h"
 #include "xstatus.h"
 #include "sleep.h"
+#include "thermal_guard.h"
 #include "si5344_registers.h"
 
 #define SI5344_I2C_ADDRESS 0x68U
@@ -90,6 +91,14 @@ int ProgramSi5344(void)
 
 	for (i = 0; i < SI5344_REGISTER_IMAGE_COUNT; i++) {
 		const Si5344Operation *operation = &SI5344_REGISTER_IMAGE[i];
+
+		/* The 462 register download runs for seconds: it must yield
+		 * to the thermal guard so a hot die is not kept loaded. */
+		if (Thermal_Checkpoint("si5344 download") != 0) {
+			xil_printf("Si5344: download aborted at register 0x%x by thermal guard\r\n",
+				   operation->address);
+			return XST_FAILURE;
+		}
 
 		if (operation->delay_ms != 0u) {
 			usleep((u32)operation->delay_ms * 1000U);

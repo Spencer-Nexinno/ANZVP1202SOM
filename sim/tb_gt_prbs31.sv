@@ -4,9 +4,12 @@
 //
 // Drives the TX with txclk, loops tx_data straight back into rx_data (external
 // loopback), and checks:
-//   1. the checker locks (locked) after the two-word seed,
+//   1. the checker locks from the first word after rx_en,
 //   2. the error counter stays at zero over many words,
 //   3. a single-bit inject produces exactly one counted error.
+//
+// rx_en is asserted a few cycles after tx_en (as the firmware does) so the
+// checker does not seed on the reset value before the TX datapath is running.
 //------------------------------------------------------------------------------
 `timescale 1ps / 1ps
 
@@ -91,11 +94,12 @@ module tb_gt_prbs31;
         repeat (10) @(posedge txclk);
         rst = 1'b0;
 
-        // ---- enable TX + RX, run many words ----
+        // ---- enable TX first, then RX after a few words ----
         tx_en = 1'b1;
+        repeat (5) @(posedge txclk);
         rx_en = 1'b1;
 
-        // wait for lock (two-word seed + settle)
+        // wait for lock (one-word seed + settle)
         repeat (20) @(posedge txclk);
 
         check(locked === 1'b1, "checker locks after seed");

@@ -12,6 +12,7 @@ cmake_minimum_required(VERSION 3.16)
 set(USER_COMPILE_DEFINITIONS
 "BOARD_TEST_DIRECT_ETHERNET"
 "BOARD_TEST_SI5344"
+"EMMC_FORCE_SCRATCH=1"
 )
 
 # Undefine any previously specified compiler definitions, either built in or provided with a -D option

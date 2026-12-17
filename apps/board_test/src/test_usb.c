@@ -8,13 +8,18 @@
  *   2. Walk the USB3320 ULPI registers 0x00..0x03 through the DWC3 ULPI
  *      viewport (GUSB2PHYACC0) and check the vendor/product IDs are
  *      0x0424 / 0x0007 (SMSC/Microchip USB3320).
- *   3. Report the host port state from PORTSC0 (VBUS present / device
- *      attached / port enabled / speed), which is the "host VBUS + device
- *      attach" part of the menu item.
+ *   3. Report the host port state from the DWC3 xHCI PORTSC registers
+ *      (VBUS present / device attached / port enabled / speed), which is
+ *      the "host VBUS + device attach" part of the menu item.
  *
  * The Versal integrated USB controller (DWC3) lives at
- * XPAR_XUSBPSU_0_BASEADDR (0xFE200000).  Its register window is global
- * (GCTL/GSNPSID/GUSB2PHYCFG/GUSB2PHYACC) and host/device (DCFG/DCTL/PORTSC).
+ * XPAR_XUSBPSU_0_BASEADDR (0xFE200000).  Its register map is split into
+ * the global block at 0xC100.. (GSNPSID/GUSB2PHYCFG/GUSB2PHYACC) and the
+ * xHCI host space at 0x0000..0x7FFF.  The xHCI operational registers start
+ * at offset CAPLENGTH (read from the capability register at 0x00, 0x20 on
+ * DWC3), PORTSC(n) is at CAPLENGTH + 0x400 + (n-1)*0x10 and the port count
+ * comes from HCSPARAMS1[31:24].  PORTSC is decoded with the standard xHCI
+ * bit layout (CCS/PED/PP/speed/CSC), NOT the legacy DWC2 GUSBCFG layout.
  *
  * ULPI viewport protocol (DWC3 GUSB2PHYACC, per the Linux dwc3 core.h and
  * the Versal DWC3 register map):
@@ -44,11 +49,18 @@
 
 #define USB_BASE	((UINTPTR)XPAR_XUSBPSU_0_BASEADDR)
 
-/* DWC3 global register offsets (words, from xusbpsu_hw.h). */
+/* DWC3 global register offsets (from xusbpsu_hw.h). */
 #define USB_GUSB2PHYCFG	0xC200U	/* GUSB2PHYCFG(0) */
 #define USB_GUSB2PHYACC	0xC280U	/* GUSB2PHYACC(0) */
 #define USB_GSNPSID	0xC120U	/* Global SNPS ID */
-#define USB_PORTSC	0x430U	/* Port Status and Control (host) */
+
+/* xHCI capability/operational register layout (DWC3 host space at +0x0). */
+#define USB_XHCI_CAPLENGTH	0x000U
+#define USB_XHCI_HCSPARAMS1	0x004U
+#define XHCI_PORTSC_BASE	0x400U
+#define XHCI_PORTSC_STRIDE	0x10U
+#define XHCI_MIN_CAPLENGTH	0x10U
+#define XHCI_DEFAULT_CAPLENGTH	0x20U
 
 /* GUSB2PHYACC bit fields (DWC3 / Versal USB3 controller layout). */
 #define PHYACC_NEWREGREQ	(1U << 25)
@@ -58,15 +70,24 @@
 #define PHYACC_ADDR_MASK	(0x3FU << PHYACC_ADDR_SHIFT)
 #define PHYACC_DATA_MASK	0xFFU
 
-/* PORTSC bit fields (host mode). */
-#define PORTSC_CONNECT		(1U << 0U)	/* connect change / status */
-#define PORTSC_CONNECT_CHANGE	(1U << 1U)
-#define PORTSC_PORT_ENABLE	(1U << 1U)	/* host: port enable */
-#define PORTSC_PORT_ENABLE_CH	(1U << 2U)
-#define PORTSC_PORT_RESET	(1U << 8U)
-#define PORTSC_POWER		(1U << 12U)
-#define PORTSC_SPEED_SHIFT	26U
-#define PORTSC_SPEED_MASK	(0x3U << PORTSC_SPEED_SHIFT)
+/* xHCI PORTSC bit fields (standard xHCI layout, non-overlapping). */
+#define PORTSC_CCS		(1U << 0U)	/* current connect status */
+#define PORTSC_PED		(1U << 1U)	/* port enabled/disabled */
+#define PORTSC_PR		(1U << 4U)	/* port reset */
+#define PORTSC_PLS_SHIFT	5U
+#define PORTSC_PLS_MASK		(0xFU << PORTSC_PLS_SHIFT)
+#define PORTSC_PP		(1U << 9U)	/* port power (VBUS) */
+#define PORTSC_SPEED_SHIFT	10U
+#define PORTSC_SPEED_MASK	(0xFU << PORTSC_SPEED_SHIFT)
+#define PORTSC_CSC		(1U << 17U)	/* connect status change */
+#define PORTSC_PRC		(1U << 21U)	/* port reset change */
+
+/* xHCI protocol speed IDs (PORTSC[13:10]). */
+#define XHCI_SPEED_FULL		1U
+#define XHCI_SPEED_LOW		2U
+#define XHCI_SPEED_HIGH		3U
+#define XHCI_SPEED_SUPER	4U
+#define XHCI_SPEED_SUPER_PLUS	5U
 
 /* USB3320 ULPI register addresses (read-only IDs). */
 #define ULPI_VID_LOW		0x00U
@@ -132,6 +153,87 @@ static int UlpiRegRead(u8 reg, u16 *value)
 	return 0;
 }
 
+/* Map an xHCI PORTSC speed ID (bits 13:10) to a readable name. */
+static const char *Usb_SpeedName(u32 id)
+{
+	switch (id) {
+	case XHCI_SPEED_FULL:
+		return "full-speed (12 Mb/s)";
+	case XHCI_SPEED_LOW:
+		return "low-speed (1.5 Mb/s)";
+	case XHCI_SPEED_HIGH:
+		return "high-speed (480 Mb/s)";
+	case XHCI_SPEED_SUPER:
+		return "SuperSpeed (5 Gb/s)";
+	case XHCI_SPEED_SUPER_PLUS:
+		return "SuperSpeed+ (10 Gb/s)";
+	default:
+		return "unknown/not-debounced";
+	}
+}
+
+/*
+ * Decode the xHCI host ports.  The operational base is base + CAPLENGTH; port
+ * registers start at operational offset 0x400 with a 0x10 stride.  Returns
+ * 0 if the host register space answers, -1 on an all-ones (dead) read.
+ */
+static int Usb_ReportPorts(void)
+{
+	u32 cap = UsbReg(USB_XHCI_CAPLENGTH);
+	u32 caplen = cap & 0xFFU;
+	u32 hcs1;
+	u32 max_ports;
+	u32 port;
+	int fail = 0;
+
+	if (caplen < XHCI_MIN_CAPLENGTH || caplen > 0x100U) {
+		caplen = XHCI_DEFAULT_CAPLENGTH;
+	}
+
+	hcs1 = UsbReg(USB_XHCI_HCSPARAMS1);
+	max_ports = (hcs1 >> 24U) & 0xFFU;
+	if (max_ports == 0U || max_ports > 16U) {
+		max_ports = 1U;
+	}
+
+	xil_printf("  xHCI CAPLENGTH 0x");
+	I2c_PrintHex8((u8)caplen);
+	xil_printf(" MaxPorts %u\r\n", (unsigned int)max_ports);
+
+	for (port = 1U; port <= max_ports; port++) {
+		u32 off = caplen + XHCI_PORTSC_BASE +
+			  (port - 1U) * XHCI_PORTSC_STRIDE;
+		u32 portsc = UsbReg(off);
+		u32 speed = (portsc & PORTSC_SPEED_MASK) >> PORTSC_SPEED_SHIFT;
+
+		if (portsc == 0xFFFFFFFFU) {
+			xil_printf("  port%u: FAIL (PORTSC window not answering)\r\n",
+				   (unsigned int)port);
+			fail = 1;
+			continue;
+		}
+
+		xil_printf("  port%u PORTSC ", (unsigned int)port);
+		PrintHex32(portsc);
+		xil_printf(": VBUS=%s attach=%s enabled=%s",
+			   ((portsc & PORTSC_PP) != 0U) ? "present" : "off",
+			   ((portsc & PORTSC_CCS) != 0U) ? "yes" : "no",
+			   ((portsc & PORTSC_PED) != 0U) ? "yes" : "no");
+		if ((portsc & (PORTSC_CCS | PORTSC_PED)) != 0U) {
+			xil_printf(" speed=%s", Usb_SpeedName(speed));
+		}
+		if ((portsc & PORTSC_CSC) != 0U) {
+			xil_printf(" CSC");
+		}
+		if ((portsc & PORTSC_PRC) != 0U) {
+			xil_printf(" PRC");
+		}
+		xil_printf("\r\n");
+	}
+
+	return (fail != 0) ? -1 : 0;
+}
+
 int Test_Usb(void)
 {
 	u32 phycfg;
@@ -139,7 +241,6 @@ int Test_Usb(void)
 	u16 regs[4];
 	u16 vendor;
 	u16 product;
-	u32 portsc;
 	u32 i;
 	int fail = 0;
 
@@ -196,45 +297,11 @@ int Test_Usb(void)
 		fail = 1;
 	}
 
-	/* 3) Host port state: VBUS / device attach / speed. */
+	/* 3) Host port state from the xHCI PORTSC registers. */
 	xil_printf("\r\n--- USB host port: VBUS + device attach ---\r\n");
 
-	portsc = UsbReg(USB_PORTSC);
-	if (portsc == 0xFFFFFFFFU) {
-		xil_printf("  PORTSC: FAIL (controller not answering)\r\n");
+	if (Usb_ReportPorts() != 0) {
 		return TEST_FAIL;
-	}
-
-	if ((portsc & PORTSC_POWER) != 0U) {
-		xil_printf("  VBUS: present (PORTSC ");
-		PrintHex32(portsc);
-		xil_printf(")\r\n");
-	} else {
-		xil_printf("  VBUS: INFO (PORTSC power bit not set)\r\n");
-	}
-
-	if ((portsc & PORTSC_PORT_ENABLE) != 0U) {
-		const char *speed;
-		u32 sp = (portsc & PORTSC_SPEED_MASK) >> PORTSC_SPEED_SHIFT;
-
-		switch (sp) {
-		case 0U:
-			speed = "full-speed";
-			break;
-		case 1U:
-			speed = "low-speed";
-			break;
-		case 2U:
-			speed = "high-speed (480 Mb/s)";
-			break;
-		default:
-			speed = "reserved";
-			break;
-		}
-		xil_printf("  port enabled, %s\r\n", speed);
-	} else {
-		xil_printf("  port: INFO (no device attached; plug a device to"
-			   " test attach)\r\n");
 	}
 
 	if (fail != 0) {

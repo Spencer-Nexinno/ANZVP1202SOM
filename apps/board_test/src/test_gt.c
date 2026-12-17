@@ -17,17 +17,23 @@
  *   Serdes2/QSFP1 fabric PRBS  -> 0xA4130000 (PRBS_AXI)
  *
  * gt_prbs_quad AXI-Lite register map (byte addresses):
- *   +0x000  CTRL     bit0 = tx_en, bit1 = rx_en, bit2 = clr_cnt (self-clear),
- *                    bits[7:4] = per-lane one-shot inject
- *   +0x004  STATUS   bits[3:0] = per-lane rx_synced (locked)
+ *   +0x000  CTRL       bit0 = tx_en, bit1 = rx_en, bit2 = clr_cnt (self-clear),
+ *                      bits[7:4] = per-lane one-shot inject
+ *   +0x004  STATUS     bits[3:0] = per-lane rx_synced (locked)
+ *   +0x008  GT_STATUS0 bit0 = gtpowergood, bits[2:1] = lcpll1/lcpll0 lock,
+ *                      bits[4:3] = rpll1/rpll0 lock
+ *   +0x00C  GT_STATUS1 bits[3:0] = txresetdone, bits[7:4] = rxresetdone,
+ *                      bits[11:8] = txmstresetdone, bits[15:12] = rxmstresetdone
  *   +0x010  LANE0_BIT_LO / +0x014 BIT_HI / +0x018 ERR_LO / +0x01C ERR_HI
  *   +0x020  LANE1_*  (stride +0x10)
  *   +0x030  LANE2_*
  *   +0x040  LANE3_*
+ *   +0x050  TXCLK_CNT  32-bit txusrclk cycle count snapshot
+ *   +0x054  SNAPSHOT   write bit0 to request snapshot; read bit0 = busy
  *
- * Counters advance in the checker clock domain.  Software reads HI then LO; a
- * read straddling an increment yields at most a 1-LSB discrepancy, which is
- * immaterial to the pass/fail decision.
+ * Counters live in the rxusrclk/txusrclk domains.  The SNAPSHOT toggle
+ * handshake freezes all four lane counters and TXCLK_CNT before the CPU reads
+ * them, so the 64-bit pairs come from one coherent instant (no torn reads).
  *
  * Loopback: the test runs in EXTERNAL loopback (the QSFP cage is expected to
  * carry a physical loopback module).  No near-end PMA/PCS loopback is used, so
@@ -63,6 +69,10 @@
 /* gt_prbs_quad AXI-Lite register offsets (bytes). */
 #define PRBS_REG_CTRL		0x000U
 #define PRBS_REG_STATUS		0x004U
+#define PRBS_REG_GT_STATUS0	0x008U
+#define PRBS_REG_GT_STATUS1	0x00CU
+#define PRBS_REG_TXCLK_CNT	0x050U
+#define PRBS_REG_SNAPSHOT	0x054U
 #define PRBS_REG_LANE_BASE	0x010U
 #define PRBS_REG_LANE_STRIDE	0x010U
 #define PRBS_LANE_BIT_LO	0x00U
@@ -120,6 +130,26 @@ static void Prbs_Write(const GtQuad *quad, u32 reg, u32 val)
 	Xil_Out32(quad->prbs_base + reg, val);
 }
 
+/*
+ * Request a coherent snapshot of the rx-domain lane counters and the
+ * tx-domain TXUSRCLK cycle counter.  The write toggles the request and the
+ * read returns bit0=busy until both clock-domain acknowledgements match.
+ */
+static int Prbs_Snapshot(const GtQuad *quad)
+{
+	unsigned int i;
+
+	Prbs_Write(quad, PRBS_REG_SNAPSHOT, 1U);
+	for (i = 0U; i < 1000U; i++) {
+		if ((Prbs_Read(quad, PRBS_REG_SNAPSHOT) & 1U) == 0U) {
+			return 0;
+		}
+		usleep(10U);
+	}
+
+	return -1;
+}
+
 static u64 Prbs_LaneCounter(const GtQuad *quad, unsigned int ch,
 			    u32 lo_off, u32 hi_off)
 {
@@ -171,13 +201,16 @@ static int Gt_AxiLive(const GtQuad *quad)
 
 static int Gt_PrbsRun(const GtQuad *quad)
 {
-	unsigned int ch;
+	unsigned int ch, i;
 	u32 status;
+	u32 gt0, gt1;
+	u32 c0, c1, txclk_delta, txclk_khz;
 	u64 err_before[GT_QUAD_LANES];
 	u64 err_after[GT_QUAD_LANES];
 	u64 bit_after[GT_QUAD_LANES];
 	u64 err_inj[GT_QUAD_LANES];
 	int pass = TEST_PASS;
+	int snap_ok = 1;
 	u32 waited;
 
 	if (!Gt_AxiLive(quad)) {
@@ -187,22 +220,95 @@ static int Gt_PrbsRun(const GtQuad *quad)
 	}
 
 	/*
-	 * Bring the quad out of reset first.  The fabric PRBS core needs a full
-	 * reset before it will seed/lock; the per-lane resets are the only reset
-	 * control software has (axi_gpio_1 bit0 -> proc_sys_reset_1 ->
-	 * ch*_gtrxreset/gttxreset).
+	 * Bring the quad out of reset first.  The reset domain now drives the
+	 * per-lane resets, the quad master/datapath resets and the PLL resets
+	 * (axi_gpio_1 bit0 -> proc_sys_reset_1 -> per_reset), and ~per_reset
+	 * asserts the PMA user-ready inputs in gt_quad_base.
 	 */
 	Board_Reset_Assert();
 	usleep(10000U);
 	Board_Reset_Release();
 	usleep(100000U);
+	Prbs_Write(quad, PRBS_REG_CTRL, 0U);
+
+	/* Wait for GT powergood / PLL lock / resetdone and report link status. */
+	gt0 = 0U;
+	gt1 = 0U;
+	for (i = 0U; i < 500U; i++) {
+		gt0 = Prbs_Read(quad, PRBS_REG_GT_STATUS0);
+		gt1 = Prbs_Read(quad, PRBS_REG_GT_STATUS1);
+		/*
+		 * Wait for: powergood (bit 0), LCPLL0 or LCPLL1 locked (bits 1-2),
+		 * RX PLL0 and RX PLL1 locked (bits 3-4), and all reset done bits
+		 * (TX resetdone[3:0], RX resetdone[3:0], TX master resetdone[3:0],
+		 * RX master resetdone[3:0]).
+		 *
+		 * The RX PLL lock check is critical: without it, the RX CDR cannot
+		 * synchronize to the incoming data, resulting in rpll=0/0 and
+		 * massive bit errors.
+		 */
+		if ((gt0 & 0x1U) != 0U &&			/* powergood */
+		    ((gt0 & 0x6U) != 0U) &&			/* LCPLL0 or LCPLL1 */
+		    ((gt0 & 0x18U) == 0x18U) &&		/* rpll0 AND rpll1 */
+		    ((gt1 & 0xFU) == 0xFU) &&		/* txresetdone */
+		    (((gt1 >> 4) & 0xFU) == 0xFU) &&	/* rxresetdone */
+		    (((gt1 >> 8) & 0xFU) == 0xFU) &&	/* txmstresetdone */
+		    (((gt1 >> 12) & 0xFU) == 0xFU)) {	/* rxmstresetdone */
+			break;
+		}
+		usleep(1000U);
+	}
+	xil_printf("      GT status: pgood=%u lcpll=%u/%u rpll=%u/%u\r\n",
+		   gt0 & 1U, (gt0 >> 1) & 1U, (gt0 >> 2) & 1U,
+		   (gt0 >> 3) & 1U, (gt0 >> 4) & 1U);
+	xil_printf("      resetdone: tx=0x%x rx=0x%x txm=0x%x rxm=0x%x\r\n",
+		   gt1 & 0xFU, (gt1 >> 4) & 0xFU,
+		   (gt1 >> 8) & 0xFU, (gt1 >> 12) & 0xFU);
+
+	/*
+	 * Measure TXUSRCLK from the snapshotted txclk counter over 100 ms.
+	 *
+	 * The delta is a raw cycle count over the wall-clock sleep, so the
+	 * frequency is delta / elapsed_seconds.  The old code divided by 100
+	 * and labelled the result "kHz": delta/100 is delta per 0.1 s = Hz,
+	 * so the printed number was 1000x too small (319058 "kHz" for a real
+	 * 319.058 MHz).  Divide by the actual elapsed cycles instead and print
+	 * kHz properly, using a longer window to amortise usleep() slop.
+	 *
+	 * Expected for GTYP-Ethernet_25G_RAW at 80 bits @ 322.266 MHz:
+	 *   line rate 25.78125 Gb/s / 80 = 322265.625 kHz
+	 * A ratio near 0.99 was seen with the /100 formula and is exactly the
+	 * 1% the short window under-counts, not a wrong line rate.
+	 */
+#define TXCLK_MEASURE_MS 500U
+	if (Prbs_Snapshot(quad) == 0) {
+		c0 = Prbs_Read(quad, PRBS_REG_TXCLK_CNT);
+		usleep(TXCLK_MEASURE_MS * 1000U);
+		if (Prbs_Snapshot(quad) == 0) {
+			c1 = Prbs_Read(quad, PRBS_REG_TXCLK_CNT);
+			txclk_delta = c1 - c0;
+			/* cycles / ms * 1000 = Hz ; /1000 = kHz */
+			txclk_khz = txclk_delta / TXCLK_MEASURE_MS;
+			xil_printf("      TXUSRCLK: %u cycles/%ums"
+				   " (~%u kHz, expect ~322266)\r\n",
+				   txclk_delta, (u32)TXCLK_MEASURE_MS,
+				   txclk_khz);
+		}
+	}
 
 	/* Idle the core and clear any stale counters/lock. */
 	Prbs_Write(quad, PRBS_REG_CTRL, CTRL_CLR_CNT);
 	usleep(1000U);
 	Prbs_Write(quad, PRBS_REG_CTRL, 0U);
 
-	/* Enable TX generator and RX checker. */
+	/*
+	 * Enable TX first so the loopback stream is established, then the RX
+	 * checker.  The checker seeds from the FIRST word received after
+	 * rx_en; enabling both together can seed on the reset value before
+	 * tx_data is valid.
+	 */
+	Prbs_Write(quad, PRBS_REG_CTRL, CTRL_TX_EN);
+	usleep(1000U);
 	Prbs_Write(quad, PRBS_REG_CTRL, CTRL_TX_EN | CTRL_RX_EN);
 
 	xil_printf("  %s: running fabric PRBS-31 in external loopback\r\n",
@@ -221,6 +327,9 @@ static int Gt_PrbsRun(const GtQuad *quad)
 	}
 
 	/* Snapshot per-lane counters before error injection. */
+	if (Prbs_Snapshot(quad) != 0) {
+		snap_ok = 0;
+	}
 	for (ch = 0; ch < GT_QUAD_LANES; ch++) {
 		err_before[ch] = Prbs_ErrCnt(quad, ch);
 	}
@@ -243,6 +352,9 @@ static int Gt_PrbsRun(const GtQuad *quad)
 
 	status = Prbs_Read(quad, PRBS_REG_STATUS);
 
+	if (Prbs_Snapshot(quad) != 0) {
+		snap_ok = 0;
+	}
 	for (ch = 0; ch < GT_QUAD_LANES; ch++) {
 		err_after[ch] = Prbs_ErrCnt(quad, ch);
 		bit_after[ch] = Prbs_BitCnt(quad, ch);
@@ -266,6 +378,12 @@ static int Gt_PrbsRun(const GtQuad *quad)
 	 *   - zero errors before injection,
 	 *   - exactly one error counted after the injected bit error.
 	 */
+	if (!snap_ok) {
+		xil_printf("  %s: FAIL (counter snapshot handshake timeout;"
+			   " txusrclk/rxusrclk not running?)\r\n", quad->name);
+		pass = TEST_FAIL;
+	}
+
 	for (ch = 0; ch < GT_QUAD_LANES; ch++) {
 		int locked = (status >> ch) & 1U;
 

@@ -1,0 +1,29 @@
+# Build artifacts and caches
+build/
+.Xil/
+.vivado-ai/
+*.jou
+*.log
+
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+
+# OS artifacts
+&1
+
+# IDE workspace journals
+workspace/_ide/workspace_journal.py
+workspace/Board_Test/compile_commands.json
+workspace/Board_Test/src/compile_commands.json
+workspace/Board_Test/_ide/
+
+# Vitis platform regenerated outputs (large, reproducible)
+workspace/anzvp1202_platform/export/
+
+# Test output logs (keep representative samples manually if needed)
+results/
+
+# Temp files
+*.pdi.tmp
+*.bif.tmp
