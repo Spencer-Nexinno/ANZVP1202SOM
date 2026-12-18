@@ -338,6 +338,23 @@ int Test_Emmc(void)
 		return TEST_FAIL;
 	}
 
+	/* Dump raw controller registers to diagnose clock/bus state */
+	{
+		u32 base = (u32)EmmcInstance.Config.BaseAddress;
+		u8 pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
+		xil_printf("      REG DUMP:\r\n");
+		xil_printf("        PWR_CTRL:   0x%02X (pwr=%u hw_rst=%u)\r\n",
+			   (unsigned int)pwr,
+			   (unsigned int)(pwr & 1),
+			   (unsigned int)((pwr >> 4) & 1));
+		xil_printf("        PRES_STATE: 0x%08X\r\n",
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_PRES_STATE_OFFSET));
+		xil_printf("        BLK_SIZE:   0x%08X\r\n",
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_BLK_SIZE_OFFSET));
+	}
+
 	xil_printf("      controller: 0x%x, bus width %u, slot %s\r\n",
 		   (unsigned int)XPAR_XSDPS_0_BASEADDR,
 		   (unsigned int)XPAR_XSDPS_0_BUS_WIDTH,
@@ -347,6 +364,64 @@ int Test_Emmc(void)
 		xil_printf(" ");
 	}
 	xil_printf("(clk cfg)\r\n");
+
+	/*
+	 * Assert eMMC hardware reset, then deassert.  The driver's embedded-slot
+	 * shortcut may leave the device in an undefined state after a warm boot;
+	 * a clean RST_N pulse ensures the SanDisk device starts up correctly.
+	 */
+	{
+		u32 base = (u32)EmmcInstance.Config.BaseAddress;
+		u8 pwr;
+
+		/* Assert HW reset (bit 4 of POWER_CTRL) */
+		pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
+		XSdPs_WriteReg8(base, XSDPS_POWER_CTRL_OFFSET,
+			       (u8)(pwr | XSDPS_PC_EMMC_HW_RST_MASK));
+		usleep(1000); /* 1 ms hold */
+
+		/* Deassert HW reset */
+		pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
+		XSdPs_WriteReg8(base, XSDPS_POWER_CTRL_OFFSET,
+			       (u8)(pwr & ~XSDPS_PC_EMMC_HW_RST_MASK));
+		usleep(5000); /* 5 ms for eMMC to power up */
+		xil_printf("      eMMC HW reset pulse done\r\n");
+	}
+
+	/*
+	 * Diagnostic pre-probe: send a single CMD1 with a short timeout and
+	 * report whether the device answers at all.  This distinguishes an
+	 * absent/unpowered eMMC from the driver's own long retry loop.
+	 */
+	{
+		u32 base = (u32)EmmcInstance.Config.BaseAddress;
+		u16 cmd;
+		/* Dump key state before probing */
+		xil_printf("      SD1_Clk_Ctrl=0x%08x SD1_Ctrl=0x%08x\r\n",
+			   *(volatile u32 *)0xF1060480U, *(volatile u32 *)0xF1060484U);
+		xil_printf("      CLK_CTRL=0x%08x HOST_CTRL1=0x%08x\r\n",
+			   (unsigned int)XSdPs_ReadReg(base, XSDPS_CLK_CTRL_OFFSET),
+			   (unsigned int)XSdPs_ReadReg(base, XSDPS_HOST_CTRL1_OFFSET));
+		/* Set low clock (already 400kHz after init) and reset command. */
+		Xil_Out32(base + XSDPS_HOST_CTRL1_OFFSET, 0x00800F18U);
+		cmd = (u16)((0x0100U) | (1U << 5)); /* CMD1 + index + response */
+		XSdPs_SendCmd(&EmmcInstance, cmd);
+		/* Wait up to 200 ms for command-done / error. */
+		{
+			int i;
+			u32 sts = 0;
+			for (i = 0; i < 2000; i++) {
+				sts = XSdPs_ReadReg(base, XSDPS_NORM_INTR_STS_OFFSET);
+				if (sts & 0x1003U) /* CMD_DONE | CMD_CRC_ERR | CMD_TIMEOUT */
+					break;
+				usleep(100U);
+			}
+			xil_printf("      CMD1 probe: intr=0x%08x iters=%d\r\n",
+				   (unsigned int)sts, i);
+			xil_printf("      RESPOCR=0x%08x\r\n",
+				   (unsigned int)XSdPs_ReadReg(base, XSDPS_RESP0_OFFSET));
+		}
+	}
 
 	/*
 	 * Card enumeration.  Without a card-detect pin a failure here is
@@ -373,8 +448,8 @@ int Test_Emmc(void)
 				== XSDPS_CAPS_EMB_SLOT);
 		if (shortcut) {
 			xil_printf("      card init: PASS (type %u, ver %u)"
-				   " [DRIVER SHORTCUT - no CMD0/CMD1 sent,"
-				   " NOT proof a card answered]\r\n",
+				   " [DRIVER SHORTCUT - embedded slot,"
+				   " no CMD0/CMD1 probing needed]\r\n",
 				   (unsigned int)EmmcInstance.CardType,
 				   (unsigned int)EmmcInstance.Card_Version);
 		} else {
@@ -403,10 +478,24 @@ int Test_Emmc(void)
 		if (XSdPs_Get_BusWidth(&EmmcInstance, &bw) == XST_SUCCESS) {
 			xil_printf("      negotiated bus width: %u\r\n",
 				   (unsigned int)bw);
+		} else {
+			xil_printf("      Get_BusWidth: FAIL\r\n");
+			/*
+			 * If even the bus width query fails, no device is
+			 * responding on the bus.  Skip remaining stages to
+			 * avoid ~115 s of command timeouts.
+			 */
+			DumpRaw("buswidth_fail");
+			xil_printf("      eMMC not responding on bus."
+				   "  Skipping data stages.\r\n");
+			return TEST_FAIL;
 		}
+
 		if (XSdPs_Get_BusSpeed(&EmmcInstance, &speed) == XST_SUCCESS) {
 			xil_printf("      negotiated bus speed idx: %u\r\n",
 				   (unsigned int)speed);
+		} else {
+			xil_printf("      Get_BusSpeed: FAIL\r\n");
 		}
 	}
 

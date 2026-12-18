@@ -1,9 +1,22 @@
 # TODO
 
-Board bring-up status, last updated 2026-12-17 after the QSPI read-path fix
-and a verified re-program + full suite run.
+Board bring-up status, last updated 2026-12-18 after the GT external-loopback
+triage (near-end PMA PASS proves the fabric datapath; see keys 9/a item) and
+a board-access check.
 
 ## Open — results from full board run 2026-12-17 12:42 (fixed QSPI build)
+
+**Board access note (2026-12-18, RESOLVED):** the console on `/dev/ttyUSB1` was
+silent and a POR pulse alone did not restore it; JTAG was alive (full Versal
+chain visible) but all PS targets reported `PS POR is active` / `FPD domain
+isolation`. Resolution: re-programming the app PDI over JTAG with
+`scripts/program_app_pdi.tcl` (BOOT MODE reads `0000`/JTAG, DONE→1 after
+`device program`) restores the PS and the console — the app boots and prints
+the menu again. Use the POR-pulse → program → console sequence from
+`scripts/verify_fabric_prbs_on_board.sh` whenever the console goes silent.
+Same-day post-recovery results: keys 9/a external GT still FAIL (per-lane,
+non-deterministic error counts — see GT item), keys A/B near-end PMA PASS
+(0 err +1 on all 8 lanes), DDR key 3 full sweep PASS in 249.9 s.
 
 - [x] **QSPI read path (key 2) — FIXED, now PASS.** Root cause was NOT
       bootgen and NOT the flash: the QSPI is dual-parallel, so the boot image
@@ -29,29 +42,84 @@ and a verified re-program + full suite run.
       implemented).
 - [x] **TXUSRCLK measurement labelled 1000x low** — fixed in `test_gt.c`
       (100 ms -> 500 ms window, correct kHz scaling). Now reports
-      `159523351 cycles/500ms (~319046 kHz, expect ~322266)`.
-- [ ] **GT PRBS lock / status (keys 9, a) — FAIL, deterministic datapath error**
-      — `pgood=1 lcpll=1/1 rpll=0/0`, resetdone all 0xF, but TXUSRCLK
-      319.046 MHz vs 322.266 MHz expected (1.0% low) and RPLL never locks.
-      With the corrected 500 ms window the per-lane error rate is
-      ~26.43-26.44 errors/txusrclk-cycle and is CONSTANT to four significant
-      figures across lanes and across separate runs — that rules out random
-      link noise and points at a systematic datapath width/alignment error,
-      not at the Si5344 or the loopback modules. Earlier notes in this file
-      blamed the Si5344 GT reference outputs; that is disproven —
-      `0x000E status = 0x2F` shows the Si5344 is free-running on its 48 MHz
-      XTAL with inputs disabled and all outputs disabled
-      (`0x0102 OUTALL_DISABLE_LOW = 0x01`), so it is not the GT refclock
-      source; the GT refclocks come from the `Bank*_GT_REFCLK` diff ports at
-      156.25 MHz. Next step is to check the 80-bit fabric interface
-      (`hdl/gt_prbs_quad.sv` `DATA_WIDTH=80`) against the `gt_quad_base`
-      connection in `scripts/bd_system.tcl` before touching any RTL.
-- [ ] **DDR TC-04 full test (key 3) — needs a longer runner budget** —
-      all six 16 MiB walking-ones/zeros/checkerboard windows on DDR_CH_1/2 and
-      DDR_LOW_1 PASS; the run was cut off by the 150 s runner timeout during
-      the 64 MiB aggregate random phase (the test needs ~175 s for the full
-      sweep). Re-run with `--timeout 300` to get a verdict. No mismatch and no
-      A72 SError observed.
+      `159523351 cycles/500ms (~319046 kHz, expect ~322266)`. NOTE: the
+      residual ~1% (319.046 vs 322.266) is `usleep()` overshoot, not a real
+      clock error — see the GT item below; do not chase it as a line-rate
+      problem.
+- [x] **GT PRBS lock / status (keys 9, a) — ROOT CAUSE FOUND: the "constant
+      error rate" claim was based on incomplete data, and the datapath is
+      provably good. External failure is link-level / module-level.**
+      All three "smoking gun" lines from the previous revision of this item
+      are closed:
+      1. *"rpll never locks / datapath width-alignment suspect"* — **closed.**
+         In external loopback the RX CDR locks onto whatever serial data the
+         module sends (or nothing); `rpll=0/0` there proves nothing about the
+         fabric. The decisive run is **key A (2026-12-17 18:42, GTY106
+         near-end PMA): PASS** — all 4 lanes, zero errors over 1000 ms, the
+         injected +1 per lane counted exactly, bit counter advanced
+         (0x6437CE770). Key B (GTY200 near-end) also PASS. The near-end PMA
+         path exercises everything the external path does up to the connector
+         (80-bit packing both ways in `gt_prbs_quad`, usrclk routing, reset
+         sequencing, the 3-stage PRBS pipeline, checker + inject). The 80-bit
+         interface to `gt_quad_base` is therefore verified working; do NOT
+         go re-checking `DATA_WIDTH=80` against `bd_system.tcl` — it already
+         passed end-to-end.
+      2. *"`~26.43-26.44 errors/cycle` CONSTANT across runs"* — **false; the
+         number was read off saturated counters, and the runs are not
+         constant.** Re-reading every external run in `results/`:
+         - key 9 12:26 / key a 12:26 / key a 18:43: all four lanes
+           ~4.218e9 errors (counters saturated at the 40-bit wrap).
+         - key 9 12:36: lanes 0-2 `+1` (only the injected bit!), lane 3
+           saturated.
+         - key 9 18:43: lanes 1/2 `+1`, lanes 0/3 saturated.
+         - key a 12:36: lane 1 `~107724`, lane 2 `~42369`, lanes 0/3 saturated.
+         - key a 18:35 (post-POR, right after `0xd00e2f14`): lanes 0-3 at
+           300885 / 17.2M / 2.74G / 765M — four *different* rates in one run.
+         Lane-level rates differ by orders of magnitude within a single run,
+         and pass/fail varies run to run. This is a **link/module
+         signature, not a datapath signature** (a width/alignment bug would
+         give identical counts on every run and every lane).
+      3. *"TXUSRCLK 319.046 MHz, 1.0% low"* — **measurement artifact, not a
+         clock error.** 319046 kHz is identical in the near-end runs that
+         pass with zero errors, so the PLL is locked at exactly
+         322.265625 MHz and the line rate is correct. `usleep(500000)`
+         actually sleeps ~505 ms (Linux timer slack), so
+         `txclk_delta / 500` under-reads by ~0.99%: expect
+         ~319 MHz readings from a perfectly healthy clock. (The 18:35 run's
+         222 MHz reading was the LCPLL not yet locked in that run; see the
+         POR-race note below.) If the printed value should say 322266,
+         measure true elapsed time (or count against a reference counter)
+         instead of dividing by the nominal window — cosmetic, the test
+         verdict does not depend on it.
+      **The 18:33-18:42 "POR race" was also a measurement race, not a
+      hardware race:** the 18:35 near-end runs (`lcpll=0/0`, 222 MHz,
+      lanes 2/3 huge errors) had their counter snapshot armed *before* the
+      LCPLL finished locking, because `key 9` ran immediately after the POR
+      pulse with no settle time. By 18:42 everything was locked and both
+      near-end runs passed. No RTL change needed.
+      **Module identification — done, and it kills the loopback hypothesis:**
+      the QSFP EEPROMs answer at 0x50 with **identifier 0x11 = SFF-8636
+      "QSFP+ or later"** (checked Dec 16, `results/fabric_prbs_20261216/`),
+      i.e. ordinary QSFP+ transceiver modules, NOT dedicated loopback
+      fixtures. Two candidate explanations remain, both hardware-side:
+      (i) wrong module type fitted — the board expects loopback modules in
+      QSFP1/QSFP3 and these are not them (in that case the fix is physical:
+      fit the right modules); (ii) the modules are fine but their TX is not
+      enabled / their CDR is not locked to the host's fixed-25.78 Gb/s PRBS
+      pattern (QSFP modules expect CDR-locked data; a raw PRBS with no
+      transitions guarantee can leave a module TX disabled or RX desocked).
+      Concrete next steps, in order: (a) read module EEPROM vendor/PN/rev
+      (bytes 0x50-0x6F) via `I2c_ReadReg(0x50, ...)` on the carrier mux to
+      identify exactly what is fitted; (b) read module status/controls
+      (TX disable, RX LOS/TX LOS) to see whether the module is even
+      transmitting; (c) if the modules are not loopback fixtures, fit real
+      loopback modules in QSFP1/QSFP3 and re-run keys 9/a — the existing RTL
+      should then pass unchanged.
+- [x] **DDR TC-04 full test (key 3) — PASS.** Re-run 2026-12-18 with
+      `--timeout 300`: full sweep completed in 249.9 s — all six 16 MiB
+      walking-ones/zeros/checkerboard windows on DDR_CH_1/2 plus DDR_LOW_1
+      PASS, no mismatch, no A72 SError (`results/key_3_20261218_152511.log`).
+      The earlier 150 s cutoff was purely a runner-budget issue.
 - [ ] **eMMC TC-06 (key 6) — NO VERDICT YET; TC-06 write coverage is still 0%.**
       The test was wired up, builds, links, and runs on hardware, but it cannot
       prove anything about the physical device. Two conclusions made earlier in

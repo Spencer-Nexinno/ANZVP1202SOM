@@ -57,6 +57,11 @@
 #include "thermal_guard.h"
 #include "tests.h"
 
+/* Si5344 clock generator — must be programmed before GT tests so the LCPLL
+ * has a valid 156.25 MHz reference clock.  Silently succeeds if already
+ * programmed; idempotent re-writes from the register image are benign. */
+extern int ProgramSi5344(void);
+
 /*
  * Hardware base addresses.  Kept as macros so the module stays independent of
  * the BSP xparameters.h instance table.
@@ -65,6 +70,23 @@
 #define GT_BASE_GTY200	0xA4080000U	/* Serdes2 / QSFP1 gt_quad_base */
 #define PRBS_BASE_GTY106 0xA4120000U	/* Serdes1 fabric PRBS (PRBS_AXI) */
 #define PRBS_BASE_GTY200 0xA4130000U	/* Serdes2 fabric PRBS (PRBS_AXI) */
+
+/* PRBS control GPIO (axi_gpio_2).  Bits [11:0] = Serdes1, [23:12] = Serdes2.
+ * Per-quad sub-fields: txsel[3:0], rxsel[3:0], lpbk[2:0], rxcntreset(1).
+ * Loopback encoding (Versal GTY ch*_loopback[2:0]):
+ *   3'b000 = no loopback (external)
+ *   3'b001 = near-end PMA loopback (serial → deserialize internally)
+ *   3'b010 = near-end PCS loopback
+ */
+#define PRBS_CTRL_GPIO		0xA4110000U
+#define PRBS_GPIO_S1_TXSEL_SHIFT	0U
+#define PRBS_GPIO_S1_RXSEL_SHIFT	4U
+#define PRBS_GPIO_S1_LPBK_SHIFT		8U
+#define PRBS_GPIO_S1_RXCNT_SHIFT	11U
+#define PRBS_GPIO_S2_TXSEL_SHIFT	12U
+#define PRBS_GPIO_S2_RXSEL_SHIFT	16U
+#define PRBS_GPIO_S2_LPBK_SHIFT		20U
+#define PRBS_GPIO_S2_RXCNT_SHIFT	23U
 
 /* gt_prbs_quad AXI-Lite register offsets (bytes). */
 #define PRBS_REG_CTRL		0x000U
@@ -97,6 +119,11 @@
 #define PRBS_RUN_WINDOW_MS	1000U
 #define PRBS_INJECT_SETTLE_MS	50U
 
+typedef enum {
+	PRBS_LB_EXTERNAL = 0,	/* requires physical QSFP loopback module */
+	PRBS_LB_NEAR_END_PMA	/* GT internal serial→parallel (no external HW) */
+} Prbs_LoopbackMode;
+
 /* ------------------------------------------------------------------------ */
 /* Quad descriptors                                                         */
 /* ------------------------------------------------------------------------ */
@@ -105,10 +132,11 @@ typedef struct {
 	u32 gt_base;		/* gt_quad_base AXI-Lite base (live check) */
 	u32 prbs_base;		/* fabric PRBS AXI-Lite base */
 	const char *name;	/* printed in result lines */
+	u32 lpbk_shift;		/* bit position of lpbk[2:0] in PRBS_CTRL_GPIO */
 } GtQuad;
 
-static const GtQuad QuadGty106 = { GT_BASE_GTY106, PRBS_BASE_GTY106, "GTY106 (QSFP3)" };
-static const GtQuad QuadGty200 = { GT_BASE_GTY200, PRBS_BASE_GTY200, "GTY200 (QSFP1)" };
+static const GtQuad QuadGty106 = { GT_BASE_GTY106, PRBS_BASE_GTY106, "GTY106 (QSFP3)", PRBS_GPIO_S1_LPBK_SHIFT };
+static const GtQuad QuadGty200 = { GT_BASE_GTY200, PRBS_BASE_GTY200, "GTY200 (QSFP1)", PRBS_GPIO_S2_LPBK_SHIFT };
 
 /* ------------------------------------------------------------------------ */
 /* Fabric PRBS register access                                              */
@@ -199,7 +227,7 @@ static int Gt_AxiLive(const GtQuad *quad)
 /* PRBS run                                                                 */
 /* ------------------------------------------------------------------------ */
 
-static int Gt_PrbsRun(const GtQuad *quad)
+static int Gt_PrbsRun(const GtQuad *quad, Prbs_LoopbackMode lb_mode)
 {
 	unsigned int ch, i;
 	u32 status;
@@ -217,6 +245,33 @@ static int Gt_PrbsRun(const GtQuad *quad)
 		xil_printf("  %s: AXI-Lite window not answering (fabric down?)\r\n",
 			   quad->name);
 		return TEST_FAIL;
+	}
+
+	/*
+	 * Ensure Si5344 clock generator is programmed so the GT LCPLL has a
+	 * valid 156.25 MHz reference.  Without this the PLL cannot lock and
+	 * the usrclk runs at an incorrect sub-multiple frequency.  The call
+	 * is idempotent: if already programmed, the rewrite is harmless.
+	 */
+	{
+		int ret = ProgramSi5344();
+		if (ret != 0) {
+			xil_printf("  %s: WARNING: Si5344 programming returned %d"
+				   " (continuing)\r\n", quad->name, ret);
+		}
+	}
+
+	/*
+	 * Configure loopback mode BEFORE releasing the GT from reset.
+	 * The ch*_loopback[2:0] port is live — drives the GT PMA/PCS
+	 * multiplexer immediately.  3'b001 = near-end PMA loopback.
+	 */
+	{
+		u32 gpio = Xil_In32(PRBS_CTRL_GPIO);
+		u32 mask = 0x7U << quad->lpbk_shift;
+		gpio &= ~mask;
+		gpio |= ((u32)lb_mode & 0x7U) << quad->lpbk_shift;
+		Xil_Out32(PRBS_CTRL_GPIO, gpio);
 	}
 
 	/*
@@ -311,8 +366,12 @@ static int Gt_PrbsRun(const GtQuad *quad)
 	usleep(1000U);
 	Prbs_Write(quad, PRBS_REG_CTRL, CTRL_TX_EN | CTRL_RX_EN);
 
-	xil_printf("  %s: running fabric PRBS-31 in external loopback\r\n",
-		   quad->name);
+	if (lb_mode == PRBS_LB_NEAR_END_PMA)
+		xil_printf("  %s: running fabric PRBS-31 in near-end PMA loopback\r\n",
+			   quad->name);
+	else
+		xil_printf("  %s: running fabric PRBS-31 in external loopback\r\n",
+			   quad->name);
 
 	/* Measurement window, sampled in 100 ms slices for thermal abort. */
 	waited = 0U;
@@ -430,7 +489,7 @@ int Test_GtQspl1(void)
 		return TEST_FAIL;
 	}
 
-	return Gt_PrbsRun(&QuadGty200);
+	return Gt_PrbsRun(&QuadGty200, PRBS_LB_EXTERNAL);
 }
 
 int Test_GtQspl3(void)
@@ -442,7 +501,31 @@ int Test_GtQspl3(void)
 		return TEST_FAIL;
 	}
 
-	return Gt_PrbsRun(&QuadGty106);
+	return Gt_PrbsRun(&QuadGty106, PRBS_LB_EXTERNAL);
+}
+
+int Test_GtQspl1_NearEndLpbk(void)
+{
+	xil_printf("--- GT PRBS test (fabric): GTY200 (QSFP1) [near-end PMA lpbk] ---\r\n");
+
+	if (Thermal_Checkpoint("gt qsfp1 ne") != 0) {
+		xil_printf("      ABORT (thermal)\r\n");
+		return TEST_FAIL;
+	}
+
+	return Gt_PrbsRun(&QuadGty200, PRBS_LB_NEAR_END_PMA);
+}
+
+int Test_GtQspl3_NearEndLpbk(void)
+{
+	xil_printf("--- GT PRBS test (fabric): GTY106 (QSFP3) [near-end PMA lpbk] ---\r\n");
+
+	if (Thermal_Checkpoint("gt qsfp3 ne") != 0) {
+		xil_printf("      ABORT (thermal)\r\n");
+		return TEST_FAIL;
+	}
+
+	return Gt_PrbsRun(&QuadGty106, PRBS_LB_NEAR_END_PMA);
 }
 
 /*

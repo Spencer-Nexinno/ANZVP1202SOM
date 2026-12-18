@@ -103,6 +103,36 @@ linked.  The ELF ends up at `workspace/Board_Test/build/Board_Test.elf`.
 
 ## Program FPGA
 
+### Recovering a silent board over JTAG (verified 2026-12-18)
+
+When the Versal PS stops running — the board-test console on `/dev/ttyUSB1`
+goes silent and a POR pulse alone does not bring it back — the device is not
+bricked. Over JTAG the full chain is still visible, but every PS target
+reports `PS POR is active` / `FPD domain isolation`; that simply means the
+PS was never booted. Re-programming the app PDI over JTAG bypasses the boot
+ROM entirely, and one successful program restores the PS and the console:
+
+```bash
+# 1. Pulse POR so the boot ROM/PLM is not wedged (issue log item 10).
+python3 scripts/ft4232_por.py --pulse
+sleep 2
+
+# 2. Program the app PDI over JTAG.  With BOOTMODE switches in JTAG (0x0)
+#    the script reads BOOT MODE = 0000 and programs directly; it also forces
+#    the JTAG-boot recovery override automatically if the ROM is in another
+#    mode or reports "ROM in error state".
+cd <repo root>
+PDI="$PWD/release/hardware/ANZVP1202SOM_01_app.pdi" \
+    timeout 180 /opt/Xilinx/2026.1/Vitis/bin/xsdb scripts/program_app_pdi.tcl
+#    -> "== programmed successfully =="
+```
+
+The console prints the Board Test Menu again within seconds of the program
+completing. No power cycle is required. The same sequence is wrapped
+end-to-end in `scripts/verify_fabric_prbs_on_board.sh` (POR -> program ->
+run GT keys). A JTAG-loaded PDI is volatile: it is replaced by the QSPI image
+on the next POR (see "Pulse FPGA power-on reset from FT4232" below).
+
 ### JTAG boot (verified with boot-mode switches in JTAG mode, BOOTMODE 0x0)
 
 `write_device_image` produces a hardware-only PDI.  To also boot the
