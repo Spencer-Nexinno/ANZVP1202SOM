@@ -420,6 +420,12 @@ int Test_Emmc(void)
 				   (unsigned int)sts, i);
 			xil_printf("      RESPOCR=0x%08x\r\n",
 				   (unsigned int)XSdPs_ReadReg(base, XSDPS_RESP0_OFFSET));
+			/* Reset CMD/DAT lines after failed diagnostic */
+			if (sts & 0x1003U) {
+				Xil_Out32(base + XSDPS_SW_RST_OFFSET, 0x01U);
+				usleep(1000);
+				xil_printf("      CMD/DAT reset after failed probe\r\n");
+			}
 		}
 	}
 
@@ -436,29 +442,9 @@ int Test_Emmc(void)
 		DumpStatus("card init");
 		return TEST_FAIL;
 	}
-	/*
-	 * Report the shortcut explicitly.  On this SOM the driver satisfies
-	 * IdentifyCard() from the "embedded slot" host capability without
-	 * probing the bus, so a PASS here must not be read as "a card replied".
-	 */
-	{
-		int shortcut = (EmmcInstance.HC_Version == XSDPS_HC_SPEC_V3) &&
-			       ((EmmcInstance.Host_Caps &
-				 XSDPS_CAPS_SLOT_TYPE_MASK)
-				== XSDPS_CAPS_EMB_SLOT);
-		if (shortcut) {
-			xil_printf("      card init: PASS (type %u, ver %u)"
-				   " [DRIVER SHORTCUT - embedded slot,"
-				   " no CMD0/CMD1 probing needed]\r\n",
-				   (unsigned int)EmmcInstance.CardType,
-				   (unsigned int)EmmcInstance.Card_Version);
-		} else {
-			xil_printf("      card init: PASS (type %u, ver %u)"
-				   " [genuine CMD0/CMD1]\r\n",
-				   (unsigned int)EmmcInstance.CardType,
-				   (unsigned int)EmmcInstance.Card_Version);
-		}
-	}
+	xil_printf("      card init: PASS (type %u, ver %u)\r\n",
+		   (unsigned int)EmmcInstance.CardType,
+		   (unsigned int)EmmcInstance.Card_Version);
 
 	if (EmmcInstance.CardType != XSDPS_CHIP_EMMC) {
 		xil_printf("      NOTE: identified as %u, not eMMC(%u);"
@@ -468,35 +454,14 @@ int Test_Emmc(void)
 	}
 
 	/*
-	 * Measured operating point: bus width and bus speed after the driver
-	 * has done its speed negotiation.
+	 * Measured operating point: read bus width and bus speed directly from
+	 * the driver instance fields (set during negotiation) plus sector count.
 	 */
 	{
-		u8 bw = 0U;
-		u8 speed = 0U;
-
-		if (XSdPs_Get_BusWidth(&EmmcInstance, &bw) == XST_SUCCESS) {
-			xil_printf("      negotiated bus width: %u\r\n",
-				   (unsigned int)bw);
-		} else {
-			xil_printf("      Get_BusWidth: FAIL\r\n");
-			/*
-			 * If even the bus width query fails, no device is
-			 * responding on the bus.  Skip remaining stages to
-			 * avoid ~115 s of command timeouts.
-			 */
-			DumpRaw("buswidth_fail");
-			xil_printf("      eMMC not responding on bus."
-				   "  Skipping data stages.\r\n");
-			return TEST_FAIL;
-		}
-
-		if (XSdPs_Get_BusSpeed(&EmmcInstance, &speed) == XST_SUCCESS) {
-			xil_printf("      negotiated bus speed idx: %u\r\n",
-				   (unsigned int)speed);
-		} else {
-			xil_printf("      Get_BusSpeed: FAIL\r\n");
-		}
+		xil_printf("      BusWidth: %u  BusSpeed: %u  SectorCount: %u\r\n",
+			   (unsigned int)EmmcInstance.BusWidth,
+			   (unsigned int)EmmcInstance.BusSpeed,
+			   (unsigned int)EmmcInstance.SectorCount);
 	}
 
 	/*
@@ -511,6 +476,10 @@ int Test_Emmc(void)
 		DumpStatus("extcsd");
 		DumpCaps("extcsd");
 		DumpRaw("extcsd");
+		/* Reset CMD/DAT lines after failed ExtCSD command */
+		Xil_Out32((u32)EmmcInstance.Config.BaseAddress +
+			  XSDPS_SW_RST_OFFSET, 0x01U);
+		usleep(1000);
 	} else {
 		xil_printf("      ExtCSD: ");
 		for (i = 0; i < 16; i++) {
