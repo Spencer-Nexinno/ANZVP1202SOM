@@ -366,15 +366,83 @@ int Test_Emmc(void)
 	xil_printf("(clk cfg)\r\n");
 
 	/*
-	 * Assert eMMC hardware reset, then deassert.  The driver's embedded-slot
-	 * shortcut may leave the device in an undefined state after a warm boot;
-	 * a clean RST_N pulse ensures the SanDisk device starts up correctly.
+	 * Enable the controller clock at 400 kHz and pulse eMMC HW reset.
+	 *
+	 * XSdPs_CfgInitialize() leaves the controller clock disabled.  The
+	 * Versal PMC may also not have the SD1 clock gate enabled after a
+	 * JTAG program (vs QSPI boot where PLM sets it up).  Enable the PMC
+	 * clock mux, then program the controller clock divider and enable the
+	 * output clock, THEN pulse RST_N so the eMMC sees a valid clock during
+	 * its power-up phase.
 	 */
 	{
 		u32 base = (u32)EmmcInstance.Config.BaseAddress;
 		u8 pwr;
+		s32 clk_ret;
 
-		/* Assert HW reset (bit 4 of POWER_CTRL) */
+		/*
+		 * 1) Ensure the SDIO1_REF clock gate is open.
+		 *    The CRP.SDIO1_REF_CTRL register (0xF1260128) controls the
+		 *    reference clock to the SD1 controller.  Reset value is
+		 *    0x01000600 = {CLKACT=1, DIVISOR0=6, SRCSEL=PPLL}, giving
+		 *    200 MHz.  Under QSPI boot the PLM may change the divider,
+		 *    but the gate is always open.  Under JTAG boot the gate should
+		 *    also be open from reset, but we verify and re-enable just in
+		 *    case a previous test left it disabled.
+		 */
+		{
+			volatile u32 *sdio1_ref_ctrl = (volatile u32 *)0xF1260128U;
+			u32 val = *sdio1_ref_ctrl;
+			if (!(val & (1U << 24))) {
+				/* CLKACT=0: enable the gate, keep existing div/src */
+				*sdio1_ref_ctrl = val | (1U << 24);
+			}
+			xil_printf("      SDIO1_REF_CTRL=0x%08X (gate=%u)\r\n",
+				   val, (val >> 24) & 1);
+		}
+
+		/*
+		 * 2) Configure PMC SD1 IO clock path.  The SD1_CLK_CTRL register
+		 *    (0xF1060480) selects the feedback clock source for SD1:
+		 *      Bit 1: SD1_FBCLK_SEL (0=MIO, 1=EMIO)
+		 *      Bit 0: SD1_RX_SRC_SEL (0=MIO[0], 1=MIO[26])
+		 *    For eMMC on MIO 26..36, write 0x1 (feedback from MIO 26).
+		 *    SD1_CTRL (0xF1060484): bit 0 = EMMC_SEL (1=EMMC, 0=SD).
+		 */
+		{
+			volatile u32 *sd1_clk_ctrl = (volatile u32 *)0xF1060480U;
+			volatile u32 *sd1_ctrl      = (volatile u32 *)0xF1060484U;
+			*sd1_clk_ctrl = 0x00000001U; /* RX_SRC_SEL=1: FBCLK from MIO26 */
+			*sd1_ctrl     = 0x00000001U; /* EMMC_SEL = 1 */
+		}
+
+		/*
+		 * 3) Configure PMC MIO pins 26..36 for SD1/eMMC function.
+		 *    MIO_PIN_N is at PMC_IOP_SLCR base + N*4.
+		 *    L0_SEL[2:1] = 01 selects the SD1/EMMC alternative.
+		 *    Value: set bits [2:1] = 0b01 => write 0x00000002.
+		 *    Also set L1/L2/L3 to 0 (pass-through to L0).
+		 *    This ensures pins are muxed regardless of boot mode.
+		 *
+		 *    MIO 26 = EMMC_CLK, MIO 27 = EMMC_CMD,
+		 *    MIO 28..35 = EMMC_DATA[0..7], MIO 36 = EMMC_RST_N
+		 */
+		{
+			volatile u32 *mio_pin = (volatile u32 *)0xF1060000U;
+			int pin;
+			for (pin = 26; pin <= 36; pin++) {
+				mio_pin[pin] = 0x00000002U; /* L0_SEL=01: SD1/EMMC */
+			}
+			xil_printf("      MIO 26-36 muxed to eMMC\r\n");
+		}
+
+		/* Enable controller clock at 400 kHz (init speed for eMMC) */
+		clk_ret = XSdPs_Change_ClkFreq(&EmmcInstance, XSDPS_CLK_400_KHZ);
+		xil_printf("      CLK enable: %s (CLK_CTRL=0x%08x)\r\n",
+			   (clk_ret == XST_SUCCESS) ? "OK" : "FAIL",
+			   (unsigned int)XSdPs_ReadReg(base, XSDPS_CLK_CTRL_OFFSET));
+
+		/* Assert eMMC HW reset (bit 4 of POWER_CTRL) */
 		pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
 		XSdPs_WriteReg8(base, XSDPS_POWER_CTRL_OFFSET,
 			       (u8)(pwr | XSDPS_PC_EMMC_HW_RST_MASK));
@@ -384,49 +452,13 @@ int Test_Emmc(void)
 		pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
 		XSdPs_WriteReg8(base, XSDPS_POWER_CTRL_OFFSET,
 			       (u8)(pwr & ~XSDPS_PC_EMMC_HW_RST_MASK));
-		usleep(5000); /* 5 ms for eMMC to power up */
+		usleep(10000); /* 10 ms: eMMC spec requires up to 1 ms + margin */
 		xil_printf("      eMMC HW reset pulse done\r\n");
-	}
 
-	/*
-	 * Diagnostic pre-probe: send a single CMD1 with a short timeout and
-	 * report whether the device answers at all.  This distinguishes an
-	 * absent/unpowered eMMC from the driver's own long retry loop.
-	 */
-	{
-		u32 base = (u32)EmmcInstance.Config.BaseAddress;
-		u16 cmd;
-		/* Dump key state before probing */
-		xil_printf("      SD1_Clk_Ctrl=0x%08x SD1_Ctrl=0x%08x\r\n",
-			   *(volatile u32 *)0xF1060480U, *(volatile u32 *)0xF1060484U);
-		xil_printf("      CLK_CTRL=0x%08x HOST_CTRL1=0x%08x\r\n",
-			   (unsigned int)XSdPs_ReadReg(base, XSDPS_CLK_CTRL_OFFSET),
-			   (unsigned int)XSdPs_ReadReg(base, XSDPS_HOST_CTRL1_OFFSET));
-		/* Set low clock (already 400kHz after init) and reset command. */
-		Xil_Out32(base + XSDPS_HOST_CTRL1_OFFSET, 0x00800F18U);
-		cmd = (u16)((0x0100U) | (1U << 5)); /* CMD1 + index + response */
-		XSdPs_SendCmd(&EmmcInstance, cmd);
-		/* Wait up to 200 ms for command-done / error. */
-		{
-			int i;
-			u32 sts = 0;
-			for (i = 0; i < 2000; i++) {
-				sts = XSdPs_ReadReg(base, XSDPS_NORM_INTR_STS_OFFSET);
-				if (sts & 0x1003U) /* CMD_DONE | CMD_CRC_ERR | CMD_TIMEOUT */
-					break;
-				usleep(100U);
-			}
-			xil_printf("      CMD1 probe: intr=0x%08x iters=%d\r\n",
-				   (unsigned int)sts, i);
-			xil_printf("      RESPOCR=0x%08x\r\n",
-				   (unsigned int)XSdPs_ReadReg(base, XSDPS_RESP0_OFFSET));
-			/* Reset CMD/DAT lines after failed diagnostic */
-			if (sts & 0x1003U) {
-				Xil_Out32(base + XSDPS_SW_RST_OFFSET, 0x01U);
-				usleep(1000);
-				xil_printf("      CMD/DAT reset after failed probe\r\n");
-			}
-		}
+		/* Dump state after reset for diagnostics */
+		xil_printf("      PWR_CTRL=0x%02X CLK_CTRL=0x%08x\r\n",
+			   (unsigned int)XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET),
+			   (unsigned int)XSdPs_ReadReg(base, XSDPS_CLK_CTRL_OFFSET));
 	}
 
 	/*
