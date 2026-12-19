@@ -2,7 +2,194 @@
 
 Board bring-up status, last updated 2026-12-18 after the GT external-loopback
 triage (near-end PMA PASS proves the fabric datapath; see keys 9/a item) and
-a board-access check.
+a board-access check. A follow-up commit review of `0a44d33` / `235c7a6`
+(2026-12-18) found new bugs and unverified claims — recorded below.
+
+## Open — commit review 2026-12-18 (`0a44d33`, `235c7a6`)
+
+### 1.0 New bugs in `0a44d33` (eMMC "SMC/CRP/MIO" commit)
+
+Files in question: `workspace/Board_Test/src/test_emmc.c` and
+`release/hardware/ANZVP1202SOM_01_app.pdi` (inspect with
+`bootgen -dump` / `coutil -annotate`).
+
+- [x] The PLM already writes `SD1_REF_CTRL=0x01000000` (CLNACTRL, 200 MHz),
+      `SD1_CLK_CTRL.RX_SRC_SEL=1`, `SD1_CTRL.EMMC_SEL=1`, and the MIO
+      pin group 26,27,29..36 = L0_SEL. Re-writing these from the app
+      changes nothing. — Confirmed and removed (see item below).
+- [x] The app also forces **MIO_PIN_28** to **`0x2`**. The PLM leaves MIO28 at
+      `L3_SEL7` because CIPS has it Unassigned and SD1 CD is disabled.
+      In the SD1 pin group MIO28 is **SD1_CD_N**, so this connects an
+      unused, pulled-up pin to the controller's card-detect input.
+      **Remove the write.** — DONE 2026-12-19: the whole CRP/SCLR/MIO block
+      is gone from `test_emmc.c` in both trees; the new reset path is
+      HW RST pulse + read-only SD1_CLK_CTRL/SD1_CTRL read-back, plus a
+      bounded CMD1 pre-probe with SW_RST on timeout. (An app-side
+      `XSdPs_Change_ClkFreq(400 kHz)` was added here in the first pass but
+      hung the board and has been removed again — see the 2026-12-19
+      section below.)
+- [ ] The commit's pin map is wrong: schematic and CIPS say MIO26 CCLK,
+      **MIO27 DAT7**, MIO28 (CD, n/c), **MIO29 CD_N**, MIO30-36 DAT0-6,
+      **MIO5130** (not MIO5136). (Moot after the block removal; kept for
+      the record.)
+- [x] Fix: drop the whole CRP/SCLR/MIO block; it is not a fix. The eMMC
+      change that matters is the removal of the SD-only write in `235c7a6`.
+- [ ] **eMMC is still unverified on the board.** Neither commit contains a
+      board log and `todo.md` was not updated. The committed
+      `release/hardware/ANZVP1202SOM_01_app.pdi` is still `235c7a6`,
+      before `0a44d33`. Re-run key 6 with `235c7a6` plus the SW RST fix.
+      NOTE: the latest board run (2026-12-18, `0a44d33` build) FAILED
+      eMMC (PRES_STATE=0x1FFF0000, CMD1 probe timeout ~20 s) — board
+      verification of the corrected `test_emmc.c` + rebuilt PDI is pending.
+      UPDATE 2026-12-19: the corrected firmware hung on an app-side
+      `XSdPs_Change_ClkFreq` call (removed — see the 2026-12-19 section
+      below); after the fix the test runs past the clock stage but board
+      power dropped before the eMMC verdict was reached. Still unverified.
+
+### 1.1 Si5344: only 7 of the 87 differing registers were patched by hand (`235c7a6`)
+
+- [ ] `235c7a6` sets `0x052A`, `0x0949`, `0x094A`, `0x821C`, `0x8222` to 0
+      and `0x0535`/`0x0536` to `01`/`06`. IN2 is now off, so the DSPLL
+      should free-run on the 48 MHz XTAL (MUXA 286.458, N0 44, R /2,
+      giving 156.25 MHz). The registers that still differ from the
+      known-good free-run export include:
+      - the IN2 LOL/OOF monitor setup
+        (`0x0018`, `0x001A`, `0x802C`, `0x8064`, `0x0092`, `0x00AA`);
+      - loop-bandwidth and fast-lock parameters
+        (`0x0508`, `0x8513`, `0x0598`, `0x05A6`);
+      - the input-mode mux divider (`0x0515`, `0x051F`);
+      - `0x052C`, `0x0533`, `0x0530`, `0x0E03E5`, `0x0004`,
+        `0x0847`/`0x0848`.
+      This hybrid is not a ClockBuilder Pro output, so nothing guarantees
+      it is valid.
+- [ ] Fix: copy the `Docs/Si5344-RevD-VP1202-Registers.txt`
+      in whole, regenerate the header, then check on the board: `LOL=0`,
+      `0x0024` reads back `0xC3`, TXUSRCLK = 322.266 MHz ±200 ppm.
+      Then re-run keys 9/a. — PARTIAL (2026-12-19): the golden file in this
+      repo's `Docs/` already contains all seven `235c7a6` patches, and
+      `si5344_registers.h` was regenerated from it (diff clean against the
+      build copy); the generator unit tests pass. The referenced
+      `~/FPGA_proj/ANZVP1202SOM/Docs/` "known-good free-run export" does not
+      exist in this environment, so the wholesale copy was done from the
+      repo's own golden file. Board check (LOL / 0x0024 / TXUSRCLK /
+      keys 9-a) still pending.
+
+### 1.2 The fixes went into only one of the two app trees
+
+- [x] `235c7a6` / `0a44d33` changed only `workspace/Board_Test/src/`.
+      FIXED 2026-12-19: `apps/board_test/src/` is now the source of truth
+      and synced to match `workspace/Board_Test/src/` (verified identical:
+      `test_emmc.c`, `test_power.c`, `UserConfig.cmake`; `test_ddr.c` kept
+      at 2 GiB in both — matches the documented 16Gb x32 = 2 GiB population
+      and the 2026-12-17 full-sweep PASS run). `USER_COMPILE_DEFINITIONS`
+      gained `VERSAL_NET` in both trees (with the caveat that `libxil.a` is
+      prebuilt, so only an app-side use of the macro takes effect without
+      a BSP rebuild; the tap-programming fix actually needs the BSP's own
+      `versal` macro, which is already defined in `bspconfig.h`). Tree
+      duplication itself is still open (see 3.1, not yet present in this
+      file).
+
+### 1.3 Confirm the 50 MHz regulators are programmed before trusting DDR/eMMC/thermal results
+
+- [ ] Per the known-good `90e980b`, new 50 MHz boards ship with LTM4673
+      at 1.0/1.2/1.8/0.9 V instead of **1.1 (VCCINT_LPD) / 1.0 (UTIL_1V8) /
+      1.5 / 0.9 V**. The LTM4681 also has `TON_MAX` = 1 ms and 0x4F
+      ch3/4 on.
+- [ ] The current logs show VCCINT 0.799 V and one LTM4673 PAGE 0 rail at
+      0.800 V. LTM4673 pages 0-2 have never been logged.
+- [x] Fix (READ-ONLY variant, per user directive — never change regulator
+      config): `ReadRailPage()` in `test_power.c` now reads all 4 LTM4673
+      pages and, for LTM4681, `TON_MAX` (any page) and `OPERATION` (page 0),
+      printing the values and warning (WARNING only, never FAIL and never a
+      write) when a LTM4673 page is outside +/-5 % of the known-good targets
+      1.1 / 1.0 / 1.5 / 0.9 V. The `PAGE` register write is used only to
+      select which measurement page to read; no PMBus write touches a
+      configuration register. The known-good `release/publish/` differ and
+      `scripts/usb2dpi/*.ps1` referenced below DO NOT EXIST in this repo, so
+      the compare-with-publish step and any re-programming path cannot be
+      done here — flag to the board owner.
+      (Original note kept: program with `scripts/usb2dpi/*.ps1` if a
+      re-program is ever authorized; `test_power.c` should set `PAGE` and
+      check all four rails against their targets.)
+
+## Open — board verification session 2026-12-19 (corrected firmware)
+
+Problems found while verifying the corrected firmware on the board. All
+items above that this section supersedes are cross-referenced.
+
+- [ ] **REGRESSION FOUND: app-side `XSdPs_Change_ClkFreq(400 kHz)` hung the
+      CPU.** After the todo 1.0 fix, the corrected `test_emmc.c` called
+      `XSdPs_Change_ClkFreq(&EmmcInstance, XSDPS_CLK_400_KHZ)` before the
+      HW-reset pulse, on the theory that `XSdPs_CfgInitialize()` leaves the
+      controller clock off. On hardware the test printed the register dump
+      (PWR_CTRL / PRES_STATE / BLK_SIZE / clk cfg) and then **never printed
+      the next line** ("CLK enable: ..."), with the console going silent —
+      the runner timed out with no verdict. Reproduced twice
+      (`results/key_6_20261219_083051.log`, and a re-run that produced no
+      verdict at all).
+      Diagnosis: the hang is inside `XSdPs_Change_ClkFreq` → `XSdPs_SetClock`
+      → `XSdPs_EnableClock`, which polls `XSDPS_CC_INT_CLK_STABLE` (bit 1 of
+      `SD_CLK_CTRL`) with a 150 000-count timeout in `Xil_WaitForEvent`. If
+      the SD1 internal-clock reference never reports stable, the poll burns
+      its full budget and the surrounding `usleep`/printf chain never runs —
+      which matches the log stopping exactly between the dump and the first
+      post-clock-enable print. **`XSdPs_CardInitialize()` already calls
+      `XSdPs_Change_ClkFreq(400 kHz)` itself** (xsdps.c:261), so the
+      app-side call was redundant as well as fatal.
+      **Fix applied:** removed the app-side `Change_ClkFreq` call from
+      `test_emmc.c` (both trees); the block is now HW-reset pulse + read-only
+      register prints + bounded CMD1 pre-probe, and enumeration is left to
+      `XSdPs_CardInitialize()`. Rebuilt, repackaged and re-flashed.
+- [ ] **Verified after the fix — the hang is gone.** With the call removed,
+      the same board build printed past the clock stage:
+      `eMMC HW reset pulse done` / `PWR_CTRL=0x0F CLK_CTRL=0x00000000` /
+      `SD1_Clk_Ctrl=0x00000001 SD1_Ctrl=0x00000001` /
+      `CLK_CTRL=0x00000000 HOST_CTRL1=0x00800F18`. Two things this shows:
+      (a) the CPU is no longer stuck, and (b) `CLK_CTRL` reads **0x00000000**
+      with the controller clock genuinely disabled at that point (it is
+      `CardInitialize` that enables it later), and the PLM left
+      `SD1_Clk_Ctrl=0x1` / `SD1_Ctrl=0x1` (eMMC select + RX source) as
+      expected.
+      **eMMC TC-06 verdict is still not achieved** — the run was cut short
+      when board power dropped (see next item) before the enumeration/scratch
+      phase finished. `PRES_STATE=0x1FFF0000` and zero command completion
+      remain the open hardware question (see the 2026-12-17/18 eMMC
+      root-cause item above).
+- [ ] **BOARD POWER DROPPED mid-verification (2026-12-19).** After the
+      corrected eMMC run, the console went silent and JTAG reported
+      `whole scan chain (board power off)` — `xsdb` could no longer see any
+      Versal target. This is a power/physical issue, not a firmware one: the
+      board must be re-powered before key 6 (and any DDR/thermal re-run) can
+      be completed. **Next step when power is restored:** POR pulse →
+      `scripts/program_app_pdi.tcl` → `run_board_tests.py --keys 6 --timeout
+      300` and record the verdict.
+- [x] **Power read-out verified on hardware (todo 1.3) — PASS, read-only.**
+      `key p` on the corrected build printed every LTM4673 page and the
+      LTM4681 config registers without writing anything:
+      `0x41` pages 0/1 = 0.799 V (TON_MAX=0xF200, OPERATION=0x80 on page 0);
+      `0x4F` pages 0/1 ≈ 0.80 V (TON_MAX=0xF200, OPERATION=0x00);
+      `0x5C` pages 0..3 = 1.099 / 1.800 / 1.500 / 0.799 V, with **VOUT TARGET
+      MISMATCH** warnings on page 1 (1.800 V vs 1.0 V target) and page 3
+      (0.799 V vs 0.9 V target). So the board is **not** programmed to the
+      known-good `90e980b` LTM4673 set (1.1 / 1.0 / 1.5 / 0.9 V) — pages 1
+      and 3 differ. Per the user directive this is reported, **not
+      programmed**; a deliberate regulator re-program is a separate,
+      authorized operation. `key c` (Si5344) also PASSed (462 registers
+      written, postamble read-back 0x0B24=0xC3 / 0x0B25=0x02, 0x000E=0x2F
+      LOL/HOLD as expected in free-run).
+- [ ] **Si5344 key c PASS does not close todo 1.1.** The PASS only proves the
+      postamble markers read back; the 80-odd registers that still differ
+      from the ClockBuilder Pro free-run export (IN2 LOL/OOF monitor,
+      loop-bandwidth/fast-lock, input mux divider) are unverified, and the
+      reference export is not present in this environment. TXUSRCLK =
+      322.266 MHz ±200 ppm has not been measured.
+- [x] **Trees re-synced and build re-verified.** `apps/board_test/src` and
+      `workspace/Board_Test/src` are identical again (source diff clean);
+      `test_ddr.c` kept at **2 GiB** in both trees (matches the documented
+      16Gb x32 = 2 GiB population and the 2026-12-17 full-sweep PASS). Full
+      Vitis/ninja build succeeds and links `Board_Test.elf` (425 KB text);
+      `VERSAL_NET` is present in the compile flags. App PDI repackaged with
+      `bootgen -arch versal -image app.bif`.
 
 ## Open — results from full board run 2026-12-17 12:42 (fixed QSPI build)
 

@@ -13,6 +13,13 @@ set(USER_COMPILE_DEFINITIONS
 "BOARD_TEST_DIRECT_ETHERNET"
 "BOARD_TEST_SI5344"
 "EMMC_FORCE_SCRATCH=1"
+# VERSAL_NET selects the Versal PHY tap/PHYCTRLREG1 paths inside the XSdPs
+# driver (todo.md eMMC root-cause item).  CAVEAT: these gates live in
+# libxil.a, which is PREBUILT - this define only affects the application
+# translation units.  The driver paths it guards (XSdPs_Change_ClkFreq()
+# tap programming, HS400 tuning, DLL control) only take effect after the
+# BSP itself is rebuilt with the define (Vitis platform/BSP setting).
+"VERSAL_NET"
 )
 
 # Undefine any previously specified compiler definitions, either built in or provided with a -D option

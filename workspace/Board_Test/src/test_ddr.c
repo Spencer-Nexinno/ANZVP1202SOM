@@ -3,8 +3,10 @@
  *
  * The image, heap and stacks of this application live in the axi_noc_DDR_CH_1
  * region at 0x50000000000 (see lscript.ld).  Each of the three DDR controller
- * subsystems is a 4 GiB LPDDR4 device (MC_MEMORY_DENSITY=4GB in the
- * axi_noc configuration).
+ * subsystems is a 16Gb x32 LPDDR4 device = 2 GiB (MC_MEMORY_DENSITY=2GB in the
+ * axi_noc configuration), although the NoC address segment is mapped as 4 GiB.
+ * Addresses above +2 GiB in a segment are not backed by DRAM and must not be
+ * touched (that produces a bus error / A72 SError).
  *
  * TC-04 coverage implemented here:
  *   - first 16 MiB and last 16 MiB of each controller, with walking-ones,
@@ -36,7 +38,7 @@
 #include "thermal_guard.h"
 #include "tests.h"
 
-#define DDR_CONTROLLER_BYTES	(4ULL * 1024ULL * 1024ULL * 1024ULL)
+#define DDR_CONTROLLER_BYTES	(2ULL * 1024ULL * 1024ULL * 1024ULL)
 #define DDR_BLOCK_BYTES		(16U * 1024U * 1024U)
 #define DDR_APP_RESERVED_BYTES	(12U * 1024U * 1024U)
 #define DDR_AGGREGATE_OFFSET	(64U * 1024U * 1024U)
@@ -192,9 +194,9 @@ static const struct {
 
 /*
  * The three DDR controller subsystems exposed to this domain (base addresses
- * from xparameters.h).  Each is a distinct 4 GiB memory controller channel.
+ * from xparameters.h).  Each is a distinct 2 GiB memory controller channel.
  * `first_bytes` is the testable part of the first 16 MiB block (DDR_CH_1
- * reserves the first 12 MiB for the running image); `agg_bytes` is this
+ * reserves the first 8 MiB for the running image); `agg_bytes` is this
  * subsystem's share of the 64 MiB aggregate random test.
  */
 static const struct {
@@ -251,7 +253,7 @@ int Test_Ddr(void)
 
 	xil_printf("--- LPDDR4 test (TC-04: first/last 16 MiB per controller"
 		   " + 64 MiB aggregate random) ---\r\n");
-	xil_printf("      controller capacity 4096 MiB; DDR_CH_1 reserves"
+	xil_printf("      controller capacity 2048 MiB; DDR_CH_1 reserves"
 		   " first %u MiB for app image\r\n",
 		   (unsigned int)(DDR_APP_RESERVED_BYTES / (1024U * 1024U)));
 	xil_printf("      ECC/controller error nodes: INFO (owned by PSM)\r\n");

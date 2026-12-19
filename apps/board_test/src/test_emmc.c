@@ -366,9 +366,20 @@ int Test_Emmc(void)
 	xil_printf("(clk cfg)\r\n");
 
 	/*
-	 * Assert eMMC hardware reset, then deassert.  The driver's embedded-slot
-	 * shortcut may leave the device in an undefined state after a warm boot;
-	 * a clean RST_N pulse ensures the SanDisk device starts up correctly.
+	 * Pulse eMMC HW reset.  No app-side clock enabling here: the driver
+	 * (XSdPs_CardInitialize -> Change_ClkFreq(400 kHz) -> SetClock ->
+	 * EnableClock) performs the clock setup itself, and calling it ahead
+	 * of the enumeration was found to hang the CPU inside EnableClock's
+	 * INT_CLK_STABLE poll on this board (2026-12-19 board log key 6: the
+	 * test stopped between the register dump and any command output).
+	 *
+	 * NOTE (todo.md 1.0): this test deliberately does NOT reprogram the
+	 * PMC CRP.SDIO1_REF_CTRL clock gate, SD1_CLK_CTRL/SD1_CTRL or the MIO
+	 * pin mux (MIO26..36).  The PLM has already programmed these for the
+	 * CIPS SD1/eMMC1 pin group, so app-side re-writes change nothing -
+	 * and the old loop over MIO26..36 additionally forced MIO28 (unused,
+	 * pulled up) onto the controller's card-detect input.  Reverted; see
+	 * todo.md item 1.0 for the commit context.
 	 */
 	{
 		u32 base = (u32)EmmcInstance.Config.BaseAddress;
@@ -384,8 +395,62 @@ int Test_Emmc(void)
 		pwr = XSdPs_ReadReg8(base, XSDPS_POWER_CTRL_OFFSET);
 		XSdPs_WriteReg8(base, XSDPS_POWER_CTRL_OFFSET,
 			       (u8)(pwr & ~XSDPS_PC_EMMC_HW_RST_MASK));
-		usleep(5000); /* 5 ms for eMMC to power up */
+		usleep(10000); /* 10 ms: eMMC start-up needs up to 1 ms + margin */
 		xil_printf("      eMMC HW reset pulse done\r\n");
+		xil_printf("      PWR_CTRL=0x%02X CLK_CTRL=0x%08X\r\n",
+			   (unsigned int)XSdPs_ReadReg8(base,
+				XSDPS_POWER_CTRL_OFFSET),
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_CLK_CTRL_OFFSET));
+	}
+
+	{
+		u32 base = (u32)EmmcInstance.Config.BaseAddress;
+		u16 cmd;
+		u32 sts;
+		int i;
+
+		/* Read-back only: the PMC SD1 control registers the PLM left
+		 * programmed.  Printed for diagnostics; never written here. */
+		xil_printf("      SD1_Clk_Ctrl=0x%08x SD1_Ctrl=0x%08x\r\n",
+			   *(volatile u32 *)0xF1060480U,
+			   *(volatile u32 *)0xF1060484U);
+
+		/*
+		 * Diagnostic pre-probe: send a single CMD1 with a bounded wait
+		 * and report whether the device answers at all.  This
+		 * distinguishes an absent/unpowered eMMC from the driver's own
+		 * long retry loop, and the result is printed before any data
+		 * stage that would burn the full command timeout.
+		 */
+		xil_printf("      CLK_CTRL=0x%08x HOST_CTRL1=0x%08x\r\n",
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_CLK_CTRL_OFFSET),
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_HOST_CTRL1_OFFSET));
+
+		/* Software reset of the command/DAT state machines only. */
+		Xil_Out32(base + XSDPS_SW_RST_OFFSET, 0x01U);
+		usleep(1000);
+
+		cmd = (u16)(0x0100U | (1U << 5)); /* CMD1 + index + response */
+		XSdPs_SendCmd(&EmmcInstance, cmd);
+		sts = 0U;
+		for (i = 0; i < 2000; i++) {
+			sts = XSdPs_ReadReg(base, XSDPS_NORM_INTR_STS_OFFSET);
+			if ((sts & 0x0001U) != 0U) {
+				break; /* command complete */
+			}
+			usleep(100); /* 200 ms total bound */
+		}
+		xil_printf("      CMD1 probe: intr=0x%08x iters=%d\r\n",
+			   (unsigned int)sts, i);
+		if ((sts & 0x0001U) == 0U) {
+			xil_printf("      CMD1: no response within 200 ms -"
+				   " resetting bus state\r\n");
+			Xil_Out32(base + XSDPS_SW_RST_OFFSET, 0x01U);
+			usleep(1000);
+		}
 	}
 
 	/*
@@ -433,36 +498,18 @@ int Test_Emmc(void)
 	}
 
 	/*
-	 * Measured operating point: bus width and bus speed after the driver
-	 * has done its speed negotiation.
+	 * Measured operating point: read bus width and bus speed directly from
+	 * the driver instance fields (set during negotiation) plus sector count.
+	 * The old XSdPs_Get_BusWidth() call was removed: on this embedded slot
+	 * the shortcut path means its result says nothing about the bus, and
+	 * its failure branch wrongly skipped the data stages that are the real
+	 * test (todo.md 1.2).
 	 */
 	{
-		u8 bw = 0U;
-		u8 speed = 0U;
-
-		xil_printf("      [dbg] Get_BusWidth...\r\n");
-		if (XSdPs_Get_BusWidth(&EmmcInstance, &bw) == XST_SUCCESS) {
-			xil_printf("      negotiated bus width: %u\r\n",
-				   (unsigned int)bw);
-		} else {
-			xil_printf("      Get_BusWidth: FAIL\r\n");
-			/*
-			 * If even the bus width query fails, no device is
-			 * responding on the bus.  Skip remaining stages to
-			 * avoid ~115 s of command timeouts.
-			 */
-			DumpRaw("buswidth_fail");
-			xil_printf("      eMMC not responding on bus."
-				   "  Skipping data stages.\r\n");
-			return TEST_FAIL;
-		}
-
-		if (XSdPs_Get_BusSpeed(&EmmcInstance, &speed) == XST_SUCCESS) {
-			xil_printf("      negotiated bus speed idx: %u\r\n",
-				   (unsigned int)speed);
-		} else {
-			xil_printf("      Get_BusSpeed: FAIL\r\n");
-		}
+		xil_printf("      BusWidth: %u  BusSpeed: %u  SectorCount: %u\r\n",
+			   (unsigned int)EmmcInstance.BusWidth,
+			   (unsigned int)EmmcInstance.BusSpeed,
+			   (unsigned int)EmmcInstance.SectorCount);
 	}
 
 	/*
@@ -471,13 +518,17 @@ int Test_Emmc(void)
 	 * CMD8 here must not abort the test - continue on to the read/verify
 	 * stages, which are what actually exercise the data path.
 	 */
-	xil_printf("      [dbg] ReadExtCsd...\r\n");
+	xil_printf("      ReadExtCsd...\r\n");
 	if (Emmc_ReadExtCsd() != XST_SUCCESS) {
 		xil_printf("      ExtCSD read: FAIL (continuing; card is "
 			   "already initialised)\r\n");
 		DumpStatus("extcsd");
 		DumpCaps("extcsd");
 		DumpRaw("extcsd");
+		/* Reset CMD/DAT lines after the failed ExtCSD command */
+		Xil_Out32((u32)EmmcInstance.Config.BaseAddress +
+			  XSDPS_SW_RST_OFFSET, 0x01U);
+		usleep(1000);
 	} else {
 		xil_printf("      ExtCSD: ");
 		for (i = 0; i < 16; i++) {

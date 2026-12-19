@@ -12,6 +12,12 @@
  * schematic limits are added here once Docs/ANZVP1202SOM-20260811.pdf values
  * are transcribed - until then an out-of-datasheet value is a FAIL and a
  * nominal-range violation is printed as a WARNING.
+ *
+ * STRICTLY READ-ONLY (user directive, todo.md 1.3): the test reads every
+ * LTM4673 page, and the LTM4681 TON_MAX / OPERATION configuration registers,
+ * and compares with the known-good setpoints - but it never programs the
+ * regulators.  A setpoint mismatch is reported as a WARNING; fixing it is a
+ * separate, deliberate operation.
  */
 
 #include "xil_printf.h"
@@ -37,10 +43,24 @@
 #define PMBUS_REG_READ_VOUT		0x8BU
 #define PMBUS_REG_READ_IOUT		0x8CU
 #define PMBUS_REG_READ_TEMPERATURE_1	0x8DU
+/* LTM4681-specific configuration registers (todo.md 1.3). */
+#define PMBUS_REG_TON_MAX		0x4FU	/* max soft-start time */
+#define PMBUS_REG_OPERATION		0x01U	/* On/Off + margin */
 
 #define LTM_MUX_SOM			I2C_ADDR_MUX_SOM
 
 enum ltm_kind { LTM4673, LTM4681 };
+
+/*
+ * Expected VOUT per PAGE for the LTM4673 rail (todo.md 1.3).  Per the
+ * known-good 90e980b configuration the four pages are 1.1 V
+ * (VCCINT_LPD), 1.0 V (UTIL_1V8), 1.5 V and 0.9 V.  A page whose measured
+ * value is outside +/-5% of its target is reported as a PROGRAMMING
+ * WARNING (not a hard FAIL): the rail still has to stay inside the
+ * datasheet window for the hard check to trip.
+ */
+#define LTM4673_PAGE_TARGETS_MV	{ 1100, 1000, 1500, 900 }
+#define LTM4673_PAGE_COUNT		4U
 
 struct rail {
 	u16 addr;
@@ -167,16 +187,22 @@ static void PrintDeci(s64 deci)
 }
 
 /* One line per PAGE, as the reference prints it. Returns 1 when every
- * reading of this page is a successful read inside the datasheet window. */
+ * reading of this page is a successful read inside the datasheet window.
+ * This function is READ-ONLY: the PAGE write selects the measurement page,
+ * nothing is ever programmed into the regulator (todo.md 1.3 clarification). */
 static int ReadRailPage(const struct rail *r, unsigned int page)
 {
 	u8 cmd[2];
 	u8 vmode = 0xFFU;
 	u16 vout = 0xFFFFU, iout = 0xFFFFU, temp1 = 0xFFFFU;
 	u16 vin = 0xFFFFU, status = 0xFFFFU;
+	u16 ton_max = 0xFFFFU;
+	u8 operation = 0xFFU;
 	int comm_err = 0;
 	int out_of_range = 0;
+	int target_warn = 0;
 	s32 vexp;
+	s64 vout_mv;
 
 	/* PAGE is a byte-write PMBus command: the command code 0x00 has to go
 	 * on the bus ahead of the page number, otherwise the module never
@@ -208,6 +234,20 @@ static int ReadRailPage(const struct rail *r, unsigned int page)
 	if (I2c_ReadReg16(r->addr, PMBUS_REG_STATUS_WORD, &status) != XST_SUCCESS) {
 		comm_err = 1;
 	}
+	/* LTM4681 configuration read-back only (todo.md 1.3): TON_MAX on any
+	 * page, OPERATION on page 0.  Pure reads; the regulator config is NOT
+	 * modified by this test. */
+	if (r->kind == LTM4681) {
+		if (I2c_ReadReg16(r->addr, PMBUS_REG_TON_MAX, &ton_max) !=
+		    XST_SUCCESS) {
+			comm_err = 1;
+		}
+		if ((page == 0U) &&
+		    (I2c_ReadReg(r->addr, PMBUS_REG_OPERATION, &operation) !=
+		     XST_SUCCESS)) {
+			comm_err = 1;
+		}
+	}
 
 	xil_printf("  ");
 	I2c_PrintHex8((u8)r->addr);
@@ -218,16 +258,40 @@ static int ReadRailPage(const struct rail *r, unsigned int page)
 	}
 
 	vexp = vout_mode_exponent(vmode);
+	vout_mv = linear16_to_milli(vout, vexp);
 	xil_printf("VOUT_MODE=");
 	I2c_PrintHex8(vmode);
 	xil_printf(" V=");
-	PrintMilli(linear16_to_milli(vout, vexp));
+	PrintMilli(vout_mv);
 	xil_printf(" A=");
 	PrintMilli(linear11_to_milli(iout));
 	xil_printf(" C=");
 	PrintDeci(linear11_to_milli(temp1) / 100);
 	xil_printf(" STATUS=");
 	I2c_PrintHex16(status);
+	if (r->kind == LTM4681) {
+		xil_printf(" TON_MAX=");
+		I2c_PrintHex16(ton_max);
+		if (page == 0U) {
+			xil_printf(" OPERATION=");
+			I2c_PrintHex8(operation);
+		}
+	}
+	/* Per-page target check for the LTM4673 rail (todo.md 1.3): outside
+	 * +/-5% of the known-good setpoint is a WARNING only - the hard check
+	 * below is the datasheet window.  Reported, never programmed. */
+	if ((r->kind == LTM4673) && (r->off_by_design == 0) &&
+	    (page < LTM4673_PAGE_COUNT)) {
+		static const s32 page_targets_mv[LTM4673_PAGE_COUNT] =
+			LTM4673_PAGE_TARGETS_MV;
+		s32 target = page_targets_mv[page];
+		s64 dev = (vout_mv > target) ? (vout_mv - target)
+					     : (target - vout_mv);
+
+		if ((dev * 100) > (target * 5)) {
+			target_warn = 1;
+		}
+	}
 
 	/* Only these two are hard TC-02 criteria; current and die temperature
 	 * depend on the load and are reported for information only.  Rails that
@@ -240,17 +304,18 @@ static int ReadRailPage(const struct rail *r, unsigned int page)
 		out_of_range = 1;	/* carrier input rail is 12 V */
 	}
 	if ((r->kind == LTM4673) && (r->off_by_design == 0) &&
-	    ((linear16_to_milli(vout, vexp) < 600) ||
-	     (linear16_to_milli(vout, vexp) > 5300))) {
+	    ((vout_mv < 600) || (vout_mv > 5300))) {
 		out_of_range = 1;
 	}
 	if ((r->kind == LTM4681) && (r->off_by_design == 0) &&
-	    ((linear16_to_milli(vout, vexp) < 594) ||
-	     (linear16_to_milli(vout, vexp) > 1800))) {
+	    ((vout_mv < 594) || (vout_mv > 1800))) {
 		out_of_range = 1;
 	}
 	if (out_of_range != 0) {
 		xil_printf(" OUT OF DATASHEET RANGE");
+	}
+	if (target_warn != 0) {
+		xil_printf(" VOUT TARGET MISMATCH");
 	}
 	xil_printf("\r\n");
 
