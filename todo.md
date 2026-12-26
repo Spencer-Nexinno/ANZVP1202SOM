@@ -1,9 +1,56 @@
 # TODO
 
-Board bring-up status, last updated 2026-12-18 after the GT external-loopback
-triage (near-end PMA PASS proves the fabric datapath; see keys 9/a item) and
-a board-access check. A follow-up commit review of `0a44d33` / `235c7a6`
-(2026-12-18) found new bugs and unverified claims — recorded below.
+Board bring-up status, last updated 2026-12-26 after the `e789421` design
+review (known-good eMMC flow restored; see below). Earlier 2026-12-18 GT
+external-loopback triage and commit reviews are recorded below.
+
+## Open — review of `e789421` (2026-12-26)
+
+The last board run (`results/key_6_20261226_082238.log`, `082806.log`,
+`083205.log`) confirmed the review's eMMC diagnosis: `CMD1 probe: intr=0
+iters=2000`, then `card init: FAIL (1)` after the full reset, and a CPU hang
+in `XSdPs_Change_ClkFreq(400 kHz)`. The hardware side (SD1 settings in the BD
+and `xparameters`, BSP driver, PLM clock/pin setup) matches the known-good
+design; the failures were caused by extra steps in the test code.
+
+- [x] **eMMC: restore the known-good flow** in `test_emmc.c` (both trees).
+      `Test_Emmc` is now exactly `CfgInitialize -> CardInitialize -> report
+      capacity -> write/verify/restore the last 1 MB`. Removed the HW reset
+      pulse, the app-side 400 kHz clock calls (`XSdPs_Change_ClkFreq`), the
+      hand-sent CMD0/CMD1 probes, the `XSdPs_Reset(...,
+      XSDPS_SWRST_ALL_MASK)` before `XSdPs_CardInitialize()` (clears
+      `POWER_CTRL` / status-enable so every command times out with "no
+      completion, no error"), the `0x01` full reset after a failed ExtCSD
+      read, and the raw register / SD1_CLK_CTRL / SD1_CTRL dumps. Capacity is
+      now printed from `EmmcInstance.SectorCount` (filled from EXT_CSD
+      SEC_COUNT in `XSdPs_EmmcModeInit`) and the scratch window is placed in
+      the last 1 MiB derived from that value, not a fixed LBA. The bogus
+      "DRIVER SHORTCUT" and "capacity not readable" messages are gone.
+      **Next:** program the rebuilt PDI and re-run key 6; if card init still
+      fails with this flow, it is a board problem.
+- [x] **Remove `VERSAL_NET` from `USER_COMPILE_DEFINITIONS`** in
+      `UserConfig.cmake` (both trees). It targets Versal Net, not this Versal
+      Premium part; app code was being compiled with a different
+      interrupt-controller layout than the prebuilt driver library.
+- [x] **Power test targets** (`test_power.c`, both trees): `LTM4673_PAGE_TARGETS_MV`
+      corrected from `1.1 / 1.0 / 1.5 / 0.9 V` to `1.1 / 1.8 / 1.5 / 0.8 V`,
+      matching the board's `1.099 / 1.800 / 1.500 / 0.799 V` read-out. The two
+      mismatch warnings were false; the regulators are correctly programmed
+      and the earlier todo.md note claiming the board isn't programmed was
+      wrong.
+- [x] **DDR controller capacity** (`test_ddr.c`, both trees): restored
+      `DDR_CONTROLLER_BYTES` to 4 GiB per controller (the NoC segment size,
+      matching the known-good design's full 4 GiB/controller PASS with the
+      same DDR settings). The earlier 2 GiB clamp had no new evidence; the
+      observed SError was a transient fault state that recovered after POR.
+- [ ] **Si5344 register file:** our `Docs/Si5344-RevD-VP1202-Registers.txt`
+      (VP1202) matches the generated `si5344_registers.h` exactly (465 writes,
+      0 diffs). The review's reference `SI5344-RevD-VP1282-Registers.txt`
+      (VP1282, 80 registers differing) is not present in this environment.
+      If that golden export is supplied, copy it in, regenerate the header,
+      and measure TXUSRCLK (322.266 MHz ±200 ppm) / `LOL` / `0x0024=0xC3`.
+
+## Open — commit review 2026-12-18 (`0a44d33`, `235c7a6`)
 
 ## Open — commit review 2026-12-18 (`0a44d33`, `235c7a6`)
 
