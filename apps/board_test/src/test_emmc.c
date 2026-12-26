@@ -406,9 +406,8 @@ int Test_Emmc(void)
 
 	{
 		u32 base = (u32)EmmcInstance.Config.BaseAddress;
-		u16 cmd;
-		u32 sts;
-		int i;
+		u32 sts, err, ps, resp;
+		int i, rc;
 
 		/* Read-back only: the PMC SD1 control registers the PLM left
 		 * programmed.  Printed for diagnostics; never written here. */
@@ -416,41 +415,98 @@ int Test_Emmc(void)
 			   *(volatile u32 *)0xF1060480U,
 			   *(volatile u32 *)0xF1060484U);
 
-		/*
-		 * Diagnostic pre-probe: send a single CMD1 with a bounded wait
-		 * and report whether the device answers at all.  This
-		 * distinguishes an absent/unpowered eMMC from the driver's own
-		 * long retry loop, and the result is printed before any data
-		 * stage that would burn the full command timeout.
-		 */
 		xil_printf("      CLK_CTRL=0x%08x HOST_CTRL1=0x%08x\r\n",
 			   (unsigned int)XSdPs_ReadReg(base,
 				XSDPS_CLK_CTRL_OFFSET),
 			   (unsigned int)XSdPs_ReadReg(base,
 				XSDPS_HOST_CTRL1_OFFSET));
 
-		/* Software reset of the command/DAT state machines only. */
-		Xil_Out32(base + XSDPS_SW_RST_OFFSET, 0x01U);
-		usleep(1000);
+		/*
+		 * Diagnostic probes with the card clock actually running.
+		 * The earlier version sent CMD1 before any clock was enabled
+		 * (CLK_CTRL==0), so it could never see a response.  Here the
+		 * driver API enables the 400 kHz clock first, then CMD0 (no
+		 * response expected: controller must still raise CC) and CMD1
+		 * (R3 response) are issued with a bounded 200 ms wait.
+		 *
+		 * SW_RST is a byte register at offset 0x2F, so it must be
+		 * written with an 8-bit access: a 32-bit Xil_Out32 there is an
+		 * unaligned Device store and raises a synchronous abort on A72
+		 * (observed: CPU spins in Xil_SyncErrorHandler).
+		 */
+		xil_printf("      diag: clk400...\r\n");
+		rc = XSdPs_Change_ClkFreq(&EmmcInstance, XSDPS_CLK_400_KHZ);
+		xil_printf("      clk400 rc=%d CLK_CTRL=0x%08x PRES_STATE=0x%08x\r\n",
+			   rc,
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_CLK_CTRL_OFFSET),
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_PRES_STATE_OFFSET));
 
-		cmd = (u16)(0x0100U | (1U << 5)); /* CMD1 + index + response */
-		XSdPs_SendCmd(&EmmcInstance, cmd);
+		/* CMD0: no response expected. */
+		rc = XSdPs_SetupCmd(&EmmcInstance, 0U, 0U);
+		if (rc == XST_SUCCESS) {
+			rc = XSdPs_SendCmd(&EmmcInstance, CMD0);
+		}
 		sts = 0U;
+		err = 0U;
 		for (i = 0; i < 2000; i++) {
-			sts = XSdPs_ReadReg(base, XSDPS_NORM_INTR_STS_OFFSET);
-			if ((sts & 0x0001U) != 0U) {
-				break; /* command complete */
+			sts = XSdPs_ReadReg16(base,
+					      XSDPS_NORM_INTR_STS_OFFSET);
+			err = XSdPs_ReadReg16(base,
+					      XSDPS_ERR_INTR_STS_OFFSET);
+			if (((sts & 0x8001U) != 0U) || (err != 0U)) {
+				break;
 			}
-			usleep(100); /* 200 ms total bound */
+			usleep(100);
 		}
-		xil_printf("      CMD1 probe: intr=0x%08x iters=%d\r\n",
-			   (unsigned int)sts, i);
-		if ((sts & 0x0001U) == 0U) {
-			xil_printf("      CMD1: no response within 200 ms -"
-				   " resetting bus state\r\n");
-			Xil_Out32(base + XSDPS_SW_RST_OFFSET, 0x01U);
-			usleep(1000);
+		ps = XSdPs_ReadReg(base, XSDPS_PRES_STATE_OFFSET);
+		xil_printf("      CMD0 rc=%d intr=0x%04x err=0x%04x "
+			   "ps=0x%08x xfer=0x%08x iters=%d\r\n",
+			   rc, (unsigned int)sts, (unsigned int)err,
+			   (unsigned int)ps,
+			   (unsigned int)XSdPs_ReadReg(base,
+				XSDPS_XFER_MODE_OFFSET), i);
+
+		/* Reset the command state machine (with reset-done wait),
+		 * re-enable the clock and try CMD1 (R3 response,
+		 * 0x40FF8080 = HCS | 3.3V window). */
+		rc = XSdPs_Reset(&EmmcInstance, XSDPS_SWRST_CMD_LINE_MASK);
+		xil_printf("      cmd-line reset rc=%d\r\n", rc);
+		if (rc == XST_SUCCESS) {
+			rc = XSdPs_Change_ClkFreq(&EmmcInstance,
+						  XSDPS_CLK_400_KHZ);
 		}
+		if (rc == XST_SUCCESS) {
+			rc = XSdPs_SetupCmd(&EmmcInstance,
+					    XSDPS_ACMD41_HCS |
+					    XSDPS_CMD1_HIGH_VOL, 0U);
+		}
+		if (rc == XST_SUCCESS) {
+			rc = XSdPs_SendCmd(&EmmcInstance, CMD1);
+		}
+		sts = 0U;
+		err = 0U;
+		for (i = 0; i < 2000; i++) {
+			sts = XSdPs_ReadReg16(base,
+					      XSDPS_NORM_INTR_STS_OFFSET);
+			err = XSdPs_ReadReg16(base,
+					      XSDPS_ERR_INTR_STS_OFFSET);
+			if (((sts & 0x8001U) != 0U) || (err != 0U)) {
+				break;
+			}
+			usleep(100);
+		}
+		ps = XSdPs_ReadReg(base, XSDPS_PRES_STATE_OFFSET);
+		resp = XSdPs_ReadReg(base, XSDPS_RESP0_OFFSET);
+		xil_printf("      CMD1 rc=%d intr=0x%04x err=0x%04x "
+			   "ps=0x%08x resp0=0x%08x iters=%d\r\n",
+			   rc, (unsigned int)sts, (unsigned int)err,
+			   (unsigned int)ps, (unsigned int)resp, i);
+
+		/* Leave the controller clean for CardInitialize. */
+		rc = XSdPs_Reset(&EmmcInstance, XSDPS_SWRST_ALL_MASK);
+		xil_printf("      final reset rc=%d\r\n", rc);
 	}
 
 	/*
@@ -463,6 +519,7 @@ int Test_Emmc(void)
 		xil_printf("      card init: FAIL (%d)\r\n", (int)status);
 		xil_printf("      no card-detect line: cannot distinguish"
 			   " absent from failing\r\n");
+		DumpRaw("card init");
 		DumpStatus("card init");
 		return TEST_FAIL;
 	}
@@ -525,9 +582,10 @@ int Test_Emmc(void)
 		DumpStatus("extcsd");
 		DumpCaps("extcsd");
 		DumpRaw("extcsd");
-		/* Reset CMD/DAT lines after the failed ExtCSD command */
-		Xil_Out32((u32)EmmcInstance.Config.BaseAddress +
-			  XSDPS_SW_RST_OFFSET, 0x01U);
+		/* Reset CMD/DAT lines after the failed ExtCSD command
+		 * (8-bit access: SW_RST at 0x2F is a byte register). */
+		XSdPs_WriteReg8((u32)EmmcInstance.Config.BaseAddress,
+				XSDPS_SW_RST_OFFSET, 0x01U);
 		usleep(1000);
 	} else {
 		xil_printf("      ExtCSD: ");
