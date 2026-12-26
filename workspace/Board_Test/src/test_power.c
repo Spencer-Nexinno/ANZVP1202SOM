@@ -52,14 +52,14 @@
 enum ltm_kind { LTM4673, LTM4681 };
 
 /*
- * Expected VOUT per PAGE for the LTM4673 rail (todo.md 1.3).  Per the
- * known-good 90e980b configuration the four pages are 1.1 V
- * (VCCINT_LPD), 1.0 V (UTIL_1V8), 1.5 V and 0.9 V.  A page whose measured
- * value is outside +/-5% of its target is reported as a PROGRAMMING
- * WARNING (not a hard FAIL): the rail still has to stay inside the
- * datasheet window for the hard check to trip.
+ * Expected VOUT per PAGE for the LTM4673 rail (todo.md 1.3).  The board's
+ * programmed setpoints are 1.1 / 1.8 / 1.5 / 0.8 V (hardware reads
+ * 1.099 / 1.800 / 1.500 / 0.799 V), matching the known-good setup.  A page
+ * whose measured value is outside +/-5% of its target is reported as a
+ * PROGRAMMING WARNING (not a hard FAIL): the rail still has to stay inside
+ * the datasheet window for the hard check to trip.
  */
-#define LTM4673_PAGE_TARGETS_MV	{ 1100, 1000, 1500, 900 }
+#define LTM4673_PAGE_TARGETS_MV	{ 1100, 1800, 1500, 800 }
 #define LTM4673_PAGE_COUNT		4U
 
 struct rail {

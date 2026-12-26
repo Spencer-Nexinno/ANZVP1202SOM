@@ -26,16 +26,26 @@ design; the failures were caused by extra steps in the test code.
       SEC_COUNT in `XSdPs_EmmcModeInit`) and the scratch window is placed in
       the last 1 MiB derived from that value, not a fixed LBA. The bogus
       "DRIVER SHORTCUT" and "capacity not readable" messages are gone.
-      **Re-ran on board 2026-12-26 (09:15):** with this clean flow the test
-      now hangs inside `XSdPs_CardInitialize()` (no verdict in 240 s) instead
-      of FAILing fast. `CardOpCond` retries CMD1 up to 10000× with a
-      10 000 000-iteration timeout per transfer → effectively infinite hang
-      when the device never answers. This is a **HARDWARE problem**, not
-      firmware: the firmware/BD/BSP now provably match the known-good
-      reference, but `PRES_STATE=0x1FFF0000` (no card-inserted / CMD-DAT line
-      state bits) and no CMD1 response show the eMMC is not on the bus.
-      **Next:** verify the eMMC is physically populated and its VCC/VCCQ and
-      MIO26-36/MIO51 wiring are present (carrier schematic/BOM).
+      **CORRECTION (improve.md review, 2026-12-26):** the "HARDWARE problem"
+      conclusion above was WRONG. The hang was caused by an app-side
+      `XSdPs_Change_ClkFreq()` call still present in `test_emmc.c` (the
+      "post-clk" diagnostic). It hangs in `XSdPs_EnableClock()`'s
+      `INT_CLK_STABLE` poll (150000 iterations) because the SD1 internal-clock
+      reference never reports stable — a redundant + fatal call, since
+      `XSdPs_CardInitialize()` performs its own 400 kHz clock setup. The
+      device-side evidence (`PRES_STATE` CARD_INSRT/CARD_STABLE idle-high,
+      `ERR_INTR=0`) actually points to a **populated, powered device**, not an
+      empty socket. **Fix applied:** removed the app-side
+      `XSdPs_Change_ClkFreq()` call from `test_emmc.c` (both trees). The flow
+      is now exactly CfgInitialize -> read-only pre-init CLK_CTRL dump ->
+      CardInitialize -> capacity -> write/verify/restore last 1 MiB.
+      `UserConfig.cmake` and the BSP standalone domain are confirmed free of
+      `VERSAL_NET` (`bspconfig.h` = `/* #undef VERSAL_NET */`,
+      `proc_extra_compiler_flags` has no `-DVERSAL_NET`).
+      **Next:** rebuild `Board_Test.elf` + repackage the app PDI from current
+      build outputs (NOT the stale `release/hardware/extracted/...` 2024.2
+      files), then re-run key 6; expect `card init: PASS (type=5 … 8 bits)`,
+      `capacity: 122142720 sectors (59640 MiB)`, pattern PASS, restore PASS.
 - [x] **Remove `VERSAL_NET` from `USER_COMPILE_DEFINITIONS`** in
       `UserConfig.cmake` (both trees). It targets Versal Net, not this Versal
       Premium part; app code was being compiled with a different
