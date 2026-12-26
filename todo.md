@@ -26,8 +26,16 @@ design; the failures were caused by extra steps in the test code.
       SEC_COUNT in `XSdPs_EmmcModeInit`) and the scratch window is placed in
       the last 1 MiB derived from that value, not a fixed LBA. The bogus
       "DRIVER SHORTCUT" and "capacity not readable" messages are gone.
-      **Next:** program the rebuilt PDI and re-run key 6; if card init still
-      fails with this flow, it is a board problem.
+      **Re-ran on board 2026-12-26 (09:15):** with this clean flow the test
+      now hangs inside `XSdPs_CardInitialize()` (no verdict in 240 s) instead
+      of FAILing fast. `CardOpCond` retries CMD1 up to 10000× with a
+      10 000 000-iteration timeout per transfer → effectively infinite hang
+      when the device never answers. This is a **HARDWARE problem**, not
+      firmware: the firmware/BD/BSP now provably match the known-good
+      reference, but `PRES_STATE=0x1FFF0000` (no card-inserted / CMD-DAT line
+      state bits) and no CMD1 response show the eMMC is not on the bus.
+      **Next:** verify the eMMC is physically populated and its VCC/VCCQ and
+      MIO26-36/MIO51 wiring are present (carrier schematic/BOM).
 - [x] **Remove `VERSAL_NET` from `USER_COMPILE_DEFINITIONS`** in
       `UserConfig.cmake` (both trees). It targets Versal Net, not this Versal
       Premium part; app code was being compiled with a different
