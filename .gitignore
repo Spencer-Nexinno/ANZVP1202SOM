@@ -27,3 +27,13 @@ results/
 # Temp files
 *.pdi.tmp
 *.bif.tmp
+
+# Vendor documentation / tools kept locally, not tracked in git
+Docs/*.chm
+Docs/*.doc
+Docs/*.DOC
+Docs/Library/
+Docs/*.slabtimeproj
+
+# Local AI workspace data
+.workbuddy-ai/
