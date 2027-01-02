@@ -15,9 +15,26 @@ if {![file exists $pdi]} {
     exit 1
 }
 
+# Line-buffer stdout/stderr so the shell wrapper can watch the log for the
+# success marker while xsdb is still attached.
+catch {fconfigure stdout -buffering line}
+catch {fconfigure stderr -buffering none}
+
+proc finish {code} {
+    # Explicit exit path after programming.  xsdb can still block in teardown
+    # (especially when its stdin is a TTY and rlwrap is in the pipeline), so
+    # the shell wrapper terminates the xsdb process tree once it has seen the
+    # success marker.  Flush first so the marker is in the log before exit.
+    flush stdout
+    flush stderr
+    catch {exit $code}
+}
+
 proc die {msg} {
     puts stderr "ERROR: $msg"
-    exit 1
+    flush stdout
+    flush stderr
+    catch {exit 1}
 }
 
 proc get_boot_mode {status} {
@@ -121,12 +138,9 @@ if {[catch {device program $pdi} err]} {
 if {$programmed} {
     puts "== programmed successfully =="
 }
-# Do not call disconnect here.  After `device program` the Versal target can
-# be briefly busy re-enumerating, and xsdb `disconnect` has been observed to
-# hang.  We no longer need JTAG after programming; let xsdb close the
-# connection at natural end-of-script.  The shell wrapper also enforces a
-# timeout in case teardown still stalls.
+# Do not call disconnect here: after `device program` the Versal target can
+# be briefly busy re-enumerating and xsdb `disconnect` has been observed to
+# hang.  The wrapper script watches this log for the success marker and kills
+# the xsdb process tree, so this script always returns control to the shell.
 puts "== programming flow complete =="
-# Let xsdb terminate naturally at end-of-script.  An explicit `exit` after a
-# device program can block on hw_server/target teardown; natural end-of-script
-# has been verified to return cleanly.
+finish 0
