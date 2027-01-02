@@ -1,6 +1,6 @@
 {
     "schema":  "anzvp1202som-pmbus-golden-v1",
-    "captured":  "2027-01-02T19:13:16",
+    "captured":  "2027-01-02T21:26:58",
     "source":  "ANZVP1202SOM ANZVP1202C006",
     "kind":  "LTM4681",
     "address":  "0x4F",
@@ -510,7 +510,7 @@
                           "program":  true,
                           "writable":  true,
                           "note":  "",
-                          "value":  "0x3D10"
+                          "value":  "0x5D2A"
                       },
                       {
                           "page":  0,
@@ -1147,7 +1147,7 @@
                           "program":  true,
                           "writable":  true,
                           "note":  "",
-                          "value":  "0x2B1D"
+                          "value":  "0x0AB0"
                       },
                       {
                           "page":  1,

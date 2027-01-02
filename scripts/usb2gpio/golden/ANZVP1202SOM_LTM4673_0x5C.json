@@ -1,6 +1,6 @@
 {
     "schema":  "anzvp1202som-pmbus-golden-v1",
-    "captured":  "2027-01-02T19:13:15",
+    "captured":  "2027-01-02T21:26:57",
     "source":  "ANZVP1202SOM ANZVP1202C006",
     "kind":  "LTM4673",
     "address":  "0x5C",
