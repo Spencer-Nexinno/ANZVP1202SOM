@@ -18,10 +18,18 @@ Usage examples:
     python3 scripts/run_board_tests.py --keys 1 --timeout 120
     python3 scripts/run_board_tests.py --por           # pulse POR first
 
-Implemented menu keys: 1 IIC map, 2 QSPI read-only, 3 DDR patterns,
-4 Ethernet PHY link (needs cable), 7 SPI JEDEC, 8 PL UART, c Si5344,
-p Power, d PMBus dump, t Temp.  Key 2 (QSPI) is the only one with a
-theoretical hang path - run it last on first contact with silicon.
+Implemented menu keys: 1 IIC map, 2 QSPI scratch (confirm), 3 DDR patterns,
+4 Ethernet PHY link (needs cable), 6 eMMC scratch (confirm), 7 SPI JEDEC,
+8 PL UART, c Si5344, p Power, d PMBus dump, t Temp.
+
+The firmware's console reads ONE character at a time (Console_GetChar), so
+keys and yes/no answers are sent bare, and prompt sync wakes the idle menu
+with a silent NUL instead of CR.  The runner never transmits a CR: any CR
+appended to a key or answer (or used as a wake-up) would sit in the UART RX
+FIFO and be eaten by the next "(y/n)" prompt as a "no".
+Keys 2 and 6 both gate their write/verify/restore scratch phase behind such a
+prompt; by default the runner watches for it and answers a bare 'y' so those
+tests actually run their data path (use --no-confirm to decline).
 """
 
 import argparse
@@ -38,12 +46,21 @@ PORT_DEFAULT = "/dev/ttyUSB1"
 BAUD = 115200
 PROMPT = b"Select:"
 BANNER = b"Select"  # menu prints the table then "Select: "
+# BoardMenu_Run() prints the menu then blocks in Console_GetChar() forever;
+# a parked menu emits nothing until a byte arrives.  NUL is an unknown,
+# unechoed key there, so it reprints the menu without transmitting a CR that
+# a "(y/n)" prompt could consume as a decline.
+WAKE = b"\x00"
 
 # Every test prints exactly one verdict line, e.g.
 #   ==== Si5344 : PASS (0.012 s) ====
 # or the guard refuses the run with "[guard] ... test refused".
 VERDICT_RE = re.compile(rb"====\s+[^:\r\n]+?:\s+(PASS|FAIL|INFO)\b")
 GUARD_RE = re.compile(rb"\[guard\][^\r\n]*(refused|stopped)[^\r\n]*")
+# Both confirm-gated scratch tests (2 QSPI, 6 eMMC) end their prompt with
+# "(y/n): ".  The answer must be a bare 'y' - no CR - for the same reason
+# the menu key itself is sent bare.
+CONFIRM_RE = re.compile(rb"\(y/n\)\s*:")
 
 
 def read_until(ser, marker, timeout):
@@ -86,13 +103,17 @@ def drain(ser, quiet=0.35, max_time=5.0):
     return buf
 
 
-def read_verdict(ser, timeout):
+def read_verdict(ser, timeout, auto_confirm=True):
     """Read until this test's own verdict line (or a guard refusal) appears.
 
     The verdict is the only reliable per-test boundary: the menu prompt
     "Select:" is echoed back *before* the next test starts, so matching on it
-    shifts every log by one key.  Returns (verdict_bytes, timed_out)."""
+    shifts every log by one key.  If *auto_confirm* is set, every "(y/n): "
+    confirmation prompt gets a bare 'y' so destructive scratch tests run
+    their write/verify/restore phase instead of silently declining.
+    Returns (verdict_bytes, timed_out)."""
     buf = b""
+    answered = 0
     deadline = time.time() + timeout
     while time.time() < deadline:
         chunk = ser.read(256)
@@ -102,6 +123,12 @@ def read_verdict(ser, timeout):
             buf += chunk
             if VERDICT_RE.search(buf) or GUARD_RE.search(buf):
                 return buf, False
+            prompts = len(CONFIRM_RE.findall(buf))
+            if auto_confirm and prompts > answered:
+                answered = prompts
+                sys.stdout.write("[runner] answering confirm with 'y'\n")
+                sys.stdout.flush()
+                ser.write(b"y")
         else:
             time.sleep(0.01)
     return buf, True
@@ -114,10 +141,11 @@ def sync_prompt(ser, timeout):
     iteration makes the runner read the *previous* test's output and silently
     shifts every log by one keystroke.
 
-    The app only prints the menu in response to a keystroke - it never
-    re-prompts on its own - so each attempt wakes it with a CR first.  A
-    stray CR that is consumed by a test is harmless: unknown keys make the
-    menu print nothing and loop."""
+    Wakes an idle menu with WAKE (NUL), never CR.  BoardMenu_Run() prints
+    the menu then blocks forever, so a byte is needed to provoke a fresh
+    "Select: ".  CR must not be used: Console_GetChar() eats one character,
+    so a CR arriving while a test sits at "(y/n): " is consumed as a decline.
+    NUL is unechoed and is not a menu key, so it just reprints the menu."""
     deadline = time.time() + timeout
     idle_since = time.time()
     tail = b""
@@ -125,7 +153,7 @@ def sync_prompt(ser, timeout):
     next_wake = 0.0
     while time.time() < deadline:
         if time.time() >= next_wake:
-            ser.write(b"\r")
+            ser.write(WAKE)
             next_wake = time.time() + 1.0
         chunk = ser.read(256)
         if chunk:
@@ -171,6 +199,12 @@ def main():
                     help="seconds to wait for the menu banner")
     ap.add_argument("--por", action="store_true",
                     help="pulse the POR line via ft4232 before starting")
+    ap.add_argument("--confirm", dest="confirm", action="store_true",
+                    default=True,
+                    help="auto-answer '(y/n)' confirm prompts with bare 'y' "
+                         "(default; needed by keys 2 and 6)")
+    ap.add_argument("--no-confirm", dest="confirm", action="store_false",
+                    help="decline '(y/n)' confirm prompts instead")
     ap.add_argument("--out", default=os.path.join(REPO, "results"))
     args = ap.parse_args()
 
@@ -191,14 +225,13 @@ def main():
     all_output = []
     try:
         ser.reset_input_buffer()
-        # Wake the menu: it may already be sitting at the prompt.
-        ser.write(b"\r")
+        # sync_prompt probes for the menu with WAKE (NUL), never CR.
         if not sync_prompt(ser, args.boot_timeout):
             print("\n!! No menu prompt within %.0f s. Is the PDI programmed?"
                   % args.boot_timeout)
             return 2
-        # Swallow the remainder of the banner and the echoed CR so the first
-        # key's log starts with that key's own output.
+        # Swallow the remainder of the banner so the first key's log starts
+        # with that key's own output.
         drain(ser)
 
         verdicts = {}
@@ -210,8 +243,10 @@ def main():
             print("\n\n== sending key '%s' ==" % key)
             t0 = time.time()
             ser.reset_input_buffer()
-            ser.write(("%s\r" % key).encode())
-            out, timed_out = read_verdict(ser, args.timeout)
+            # Bare key: Console_GetChar() consumes one char; a CR would linger
+            # and be read as "no" by a confirmation prompt.
+            ser.write(key.encode())
+            out, timed_out = read_verdict(ser, args.timeout, args.confirm)
             # Consume the menu that follows the verdict so the next key's log
             # is not polluted by this test's tail.
             tail = read_until(ser, PROMPT, args.idle_timeout)
