@@ -1,0 +1,80 @@
+{
+  "_readme": [
+    "ANZVP1202SOM PMBus regulator targets for scripts/usb2gpio/program_regulators.ps1",
+    "",
+    "Fields:",
+    "  vout         target output voltage in volts. VOUT_COMMAND is encoded with the",
+    "               device VOUT_MODE exponent: LTM4673 0x13 -> 2^-13 V/LSB (122.07 uV),",
+    "               LTM4681 0x14 -> 2^-12 V/LSB (244.14 uV).",
+    "  operation    expected OPERATION byte: 0x80 = output ON, 0x00 = output OFF.",
+    "  program      true  -> VOUT_COMMAND / OPERATION are written when they differ from",
+    "                        the target, then verified.",
+    "               false -> read-only rail: nothing is written and VOUT is not enforced",
+    "                        (only 'operation' is checked when given).",
+    "  ton_max_ms   null -> TON_MAX_FAULT_LIMIT (0x62) is only reported. Set a number (ms)",
+    "                        to program and verify it (LINEAR11, e.g. 5.0 -> 0xCA80).",
+    "  ton_max_default_ms  datasheet default, only used for the report.",
+    "  pmbus_revision  expected PMBUS_REVISION (0x98): LTM4673 0x11, LTM4681 0x22.",
+    "  mfr_model    expected MFR_MODEL (0x9A) block string, or null to skip the block read.",
+    "               Measured: the LTM4673 NACKs the MFR_MODEL block read and latches a CML",
+    "               bit, so it is identified by PMBUS_REVISION only.",
+    "",
+    "Sources: Docs/I2C_BUS.xlsx (addresses, mux channels, rail names), SOM schematic p.35/36",
+    "         (LTM4681 0.8V/100A -> VCCINT group, LTM4673 1.1V/12A + 1.8V/5A + 0.8V/12A +",
+    "         1.5V/5A), todo.md 1.3 / test_power.c (known-good setpoints 1.1/1.8/1.5/0.8 V,",
+    "         VCCINT 0.8 V, 0x4F off by design).",
+    "",
+    "Note: the LTM4681 is one 4-phase part with two rail addresses (ASEL_01 -> 0x41,",
+    "      ASEL_23 -> 0x4F). 0x4F is OFF by design on this board, so it is listed with",
+    "      program=false and operation=0x00. If the board owner decides 0x4F must be ON,",
+    "      set program=true, operation=0x80 and ton_max_ms as required."
+  ],
+  "vout_tolerance_pct": 2.5,
+  "devices": [
+    {
+      "name": "LTM4673 (0x5C)",
+      "kind": "LTM4673",
+      "address": "0x5C",
+      "mux_channel": 2,
+      "pmbus_revision": "0x11",
+      "mfr_model": null,
+      "vout_mode": "0x13",
+      "ton_max_ms": null,
+      "ton_max_default_ms": 15.0,
+      "pages": [
+        { "page": 0, "rail": "VCC1V1_LP4",        "vout": 1.100, "operation": "0x80", "program": true },
+        { "page": 1, "rail": "UTIL_1V8",          "vout": 1.800, "operation": "0x80", "program": true },
+        { "page": 2, "rail": "VCCAUX_PMC",        "vout": 1.500, "operation": "0x80", "program": true },
+        { "page": 3, "rail": "VCC_RAM_VCCINT_GT", "vout": 0.800, "operation": "0x80", "program": true }
+      ]
+    },
+    {
+      "name": "LTM4681 (0x41, VCCINT rail)",
+      "kind": "LTM4681",
+      "address": "0x41",
+      "mux_channel": 1,
+      "pmbus_revision": "0x22",
+      "mfr_model": "LTM4681",
+      "vout_mode": "0x14",
+      "ton_max_ms": null,
+      "ton_max_default_ms": 5.0,
+      "pages": [
+        { "page": 0, "rail": "VCCINT", "vout": 0.800, "operation": "0x80", "program": true }
+      ]
+    },
+    {
+      "name": "LTM4681 (0x4F, off by design)",
+      "kind": "LTM4681",
+      "address": "0x4F",
+      "mux_channel": 1,
+      "pmbus_revision": "0x22",
+      "mfr_model": "LTM4681",
+      "vout_mode": "0x14",
+      "ton_max_ms": null,
+      "ton_max_default_ms": 5.0,
+      "pages": [
+        { "page": 0, "rail": "unused rail (OFF)", "vout": 0.800, "operation": "0x00", "program": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,562 @@
+{
+ "0X00": {
+  "name": "PAGE",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0X01": {
+  "name": "OPERATION",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X02": {
+  "name": "ON_OFF_CONFIG",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X10": {
+  "name": "WRITE_PROTECT",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X21": {
+  "name": "VOUT_COMMAND",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X24": {
+  "name": "VOUT_MAX",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X25": {
+  "name": "VOUT_MARGIN_HIGH",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X26": {
+  "name": "VOUT_MARGIN_LOW",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X35": {
+  "name": "VIN_ON",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X36": {
+  "name": "VIN_OFF",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X40": {
+  "name": "VOUT_OV_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X41": {
+  "name": "VOUT_OV_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X42": {
+  "name": "VOUT_OV_WARN_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X43": {
+  "name": "VOUT_UV_WARN_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X44": {
+  "name": "VOUT_UV_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X45": {
+  "name": "VOUT_UV_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X46": {
+  "name": "IOUT_OC_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X47": {
+  "name": "IOUT_OC_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X4A": {
+  "name": "IOUT_OC_WARN_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X4B": {
+  "name": "IOUT_UC_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X4C": {
+  "name": "IOUT_UC_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X4F": {
+  "name": "OT_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X50": {
+  "name": "OT_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X51": {
+  "name": "OT_WARN_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X52": {
+  "name": "UT_WARN_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X53": {
+  "name": "UT_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X54": {
+  "name": "UT_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X55": {
+  "name": "VIN_OV_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X56": {
+  "name": "VIN_OV_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X57": {
+  "name": "VIN_OV_WARN_LIMIT",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X58": {
+  "name": "VIN_UV_WARN_LIMIT",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X59": {
+  "name": "VIN_UV_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X5A": {
+  "name": "VIN_UV_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X5E": {
+  "name": "POWER_GOOD_ON",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X5F": {
+  "name": "POWER_GOOD_OFF",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L16",
+  "nvm": "Y"
+ },
+ "0X60": {
+  "name": "TON_DELAY",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X61": {
+  "name": "TON_RISE",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X62": {
+  "name": "TON_MAX_FAULT_LIMIT",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0X63": {
+  "name": "TON_MAX_FAULT_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0X64": {
+  "name": "TOFF_DELAY",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XB0": {
+  "name": "USER_DATA_00",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XB1": {
+  "name": "USER_DATA_01",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XB2": {
+  "name": "USER_DATA_02",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XB3": {
+  "name": "USER_DATA_03",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XB4": {
+  "name": "USER_DATA_04",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XB5": {
+  "name": "MFR_LTC_RESERVED_1",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XB9": {
+  "name": "MFR_IOUT_CAL_GAIN_TAU_INV",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XBA": {
+  "name": "MFR_IOUT_CAL_GAIN_THETA",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XBC": {
+  "name": "MFR_LTC_RESERVED_2",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XBD": {
+  "name": "MFR_EE_UNLOCK",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XBE": {
+  "name": "MFR_EE_ERASE",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XBF": {
+  "name": "MFR_EE_DATA",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XC1": {
+  "name": "MFR_EIN_CONFIG",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XC3": {
+  "name": "MFR_IIN_CAL_GAIN_TC",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "CF",
+  "nvm": "Y"
+ },
+ "0XC8": {
+  "name": "MFR_COMMAND_PLUS",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XC9": {
+  "name": "MFR_DATA_PLUS0",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XCA": {
+  "name": "MFR_DATA_PLUS1",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XD0": {
+  "name": "MFR_CONFIG_LTM4673",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XD1": {
+  "name": "MFR_CONFIG_ALL_LTM4673",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XD2": {
+  "name": "MFR_FAULTB0_PROPAGATE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XD3": {
+  "name": "MFR_FAULTB1_PROPAGATE",
+  "type": "R/W Byte",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XD4": {
+  "name": "MFR_PWRGD_EN",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XD5": {
+  "name": "MFR_FAULTB0_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XD6": {
+  "name": "MFR_FAULTB1_RESPONSE",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XD9": {
+  "name": "MFR_CONFIG2_LTM4673",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XDA": {
+  "name": "MFR_CONFIG3_LTM4673",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XDB": {
+  "name": "MFR_RETRY_DELAY",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XDC": {
+  "name": "MFR_RESTART_DELAY",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XE0": {
+  "name": "MFR_DAC",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XE1": {
+  "name": "MFR_POWERGOOD_ASSERTION_DELAY",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XE2": {
+  "name": "MFR_WATCHDOG_T_FIRST",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XE3": {
+  "name": "MFR_WATCHDOG_T",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XE4": {
+  "name": "MFR_PAGE_FF_MASK",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XE5": {
+  "name": "MFR_PADS",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": ""
+ },
+ "0XE6": {
+  "name": "MFR_I2C_BASE_ADDRESS",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XE8": {
+  "name": "MFR_IIN_CAL_GAIN",
+  "type": "R/W Word",
+  "paged": "N",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XE9": {
+  "name": "MFR_VOUT_DISCHARGE_THRESHOLD",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ },
+ "0XF7": {
+  "name": "MFR_RETRY_COUNT",
+  "type": "R/W Byte",
+  "paged": "N",
+  "fmt": "Reg",
+  "nvm": "Y"
+ },
+ "0XF8": {
+  "name": "MFR_TEMP_1_GAIN",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "CF",
+  "nvm": "Y"
+ },
+ "0XF9": {
+  "name": "MFR_TEMP_1_OFFSET",
+  "type": "R/W Word",
+  "paged": "Y",
+  "fmt": "L11",
+  "nvm": "Y"
+ }
+}
