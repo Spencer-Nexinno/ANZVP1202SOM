@@ -1,8 +1,66 @@
 # TODO
 
-Board bring-up status, last updated 2026-12-26 after the `e789421` design
-review (known-good eMMC flow restored; see below). Earlier 2026-12-18 GT
-external-loopback triage and commit reviews are recorded below.
+Board bring-up status, last updated 2027-01-02 (eMMC runner fix + board
+verification; see below). Earlier 2026-12-26 `e789421` review and 2026-12-18
+GT external-loopback triage are recorded below.
+
+## Resolved 2027-01-02 — eMMC runner bug, verified on board
+
+- [x] **eMMC key-6 hang at `(clk cfg)` — root cause: BSP `sdps` compiled with
+      `-DVERSAL_NET`.** `workspace/anzvp1202_platform/psv_cortexa72_0/
+      standalone_domain/bsp/libsrc/sdps/src/CMakeLists.txt` had an uncommitted
+      `target_compile_definitions(sdps PRIVATE VERSAL_NET)`. With that define,
+      `XSdPs_Change_ClkFreq()` writes PHY registers `PHYCTRLREG1/2`
+      (`0x270`/`0x274`), which are blocked on XCVP1202 (Versal Premium);
+      the access raises an A72 SError and the core spins in
+      `Xil_SErrorHandler`. Debug trail: `bt` on halted A72 showed
+      `XSdPs_MmcCardEnum -> XSdPs_MmcCardInitialize -> XSdPs_CardInitialize ->
+      Test_Emmc` at the 26 MHz `Change_ClkFreq` call. **Fix:** removed the
+      define, reconfigured the BSP (`0` `VERSAL_NET` defines), rebuilt
+      `libsdps.a`/`libxil.a` (`ninja libsrc/combined`), copied `libxil.a` to
+      the export sw/standalone_domain/lib, relinked `Board_Test.elf` (md5
+      `22287ba03375ca43f8a8aea9cb9003f7`), repackaged the PDI (md5
+      `db80972332ce0594ec47257de195468b`, backup `.pre_20270102_1320`) and
+      programmed via `scripts/program_fpga.sh`
+      (`results/program_fpga_20270102_132003.log`).
+      **On-board result: `results/key_6_20270102_132749.log` — `==== eMMC :
+      PASS (0.133 s) ====`**: `card init: PASS (type 5, ver 4)`,
+      `BusWidth: 3  BusSpeed: 200000000` (8-bit, HS200), `capacity: 122142720
+      sectors (59640 MiB)`, `ExtCSD` read OK, scratch blocks
+      `122140672..122140735` (32 KiB, last 1 MiB), `pattern write/read-back:
+      PASS`, `restore + verify: PASS (device unchanged)`.
+      Note: `minicom -D /dev/ttyUSB1` on the host competes for the serial port
+      and silently eats console bytes (first post-fix run looked garbled and
+      "TIMEOUT" although the board had passed and returned to the menu —
+      confirmed by halting A72, PC in `Console_ReadChar`); close minicom
+      before automated board-test runs.
+- [x] **eMMC TC-06 (key 6) — PASS on board.** With the known-good eMMC PDI
+      (`PMC_SD1_SLOT_TYPE {eMMC}`, `PMC_SD1 RESET_ENABLE 1`), key 6 completes
+      the full data path: `Card: SDHC/SDXC, bus width 3, 122142720 sectors
+      (59640 MB)`, `pattern verify: OK (0 errors)`, `restore verify: OK (0
+      errors)`, `==== eMMC : PASS (0.114 s) ====`
+      (`results/key_6_20270102_112020.log`, also `111112.log`).
+      `bus width 3` is `XSDPS_8_BIT_WIDTH` and `SDHC/SDXC` is OCR bit 30,
+      which a >2 GiB eMMC also sets — the "golden SD card" evidence was a
+      misread of the on-board eMMC. Therefore **revert `db2115b`**
+      (eMMC -> SD 2.0, RESET_ENABLE 1 -> 0): both lines are restored in the
+      working tree of `scripts/bd_system.tcl` and `scripts/bd_system.TXT`,
+      and `scripts/run_key6.sh` is back to `--timeout 240`. Do **not**
+      regenerate hardware/PDI with the SD 2.0 settings.
+- [x] **Root cause of repeated `eMMC : FAIL (0.019 s)` was our test runner,
+      not the board.** `scripts/run_board_tests.py` sent `"6\r"`, but the
+      firmware's `Console_GetChar()` consumes a single character, leaving the
+      CR in the UART RX FIFO; that CR was then eaten as a "no" at the
+      `Continue? (y/n): ` prompt (and the runner never answered the prompt).
+      Fix: send bare keys, watch for `\(y/n\):` and answer a bare `y` once
+      (`--confirm` default, `--no-confirm` to decline), and wake the idle menu
+      with a silent NUL (`0x00`) instead of CR so the runner never transmits a
+      CR at all. Verified via `scripts/run_key6.sh` on `/dev/ttyUSB1` —
+      unattended PASS (`key_6_20270102_112717.log`), plus `--keys 6,t,p`
+      all PASS (`112740.log`).
+      The earlier "no command reaches silicon / rebuild BSP with VERSAL_NET"
+      diagnosis (`d9296d3`, `todo.md` lines below) was based on these
+      runner-induced declines and is superseded.
 
 ## Open — review of `e789421` (2026-12-26)
 
